@@ -3547,7 +3547,10 @@
     /* ===== Avatar page redesign ===== */
     body[data-page="closet"] header h1, body[data-page="closet"] .page-head { display: none; }
     body[data-page="pet"] header h1, body[data-page="pet"] .page-head { display: none; }
+    body[data-page="color"] header h1, body[data-page="color"] .page-head { display: none; }
     .pet-card { max-width: 40rem; margin: 0 auto; color: #fff; display: flex; flex-direction: column; gap: 12px; padding-bottom: 2rem; }
+    .ci-card { max-width: 60rem; }
+    @media (min-width: 760px) { body[data-page="color"] main { max-width: 62rem; } }
     .pet-bar { position: relative; z-index: 6; display: flex; align-items: center; gap: .5rem; min-height: 56px; }
     .pet-back { position: relative; z-index: 7; flex: none; min-height: 48px; padding: 0 14px; border-radius: 14px; border: 0; background: rgba(255,255,255,.16); color: #fff; font: 900 1.15rem/1 var(--ui-font); cursor: pointer; touch-action: manipulation; }
     .pet-ttl { flex: 1; min-width: 0; font: 900 1.4rem/1.1 var(--ui-font); }
@@ -4098,6 +4101,8 @@
     .home-fc-row > .home-pet .hb-label { text-shadow: none; }
     .home-fc-row > .home-hw { background: linear-gradient(135deg, #fff6c8 0%, #7ec8ff 48%, #3d6dff 100%); color: #102048; box-shadow: 0 4px 0 #1a4e9a, 0 0 16px rgba(80, 160, 255, .45), inset 0 1px 0 rgba(255,255,255,.65); }
     .home-fc-row > .home-hw .hb-label { text-shadow: none; }
+    .home-fc-row > .home-ci { background: linear-gradient(135deg, #ffe08a 0%, #ff6b5a 50%, #c94bdf 100%); color: #2a1020; box-shadow: 0 4px 0 #7a2458, 0 0 16px rgba(255, 100, 90, 0.45), inset 0 1px 0 rgba(255,255,255,0.55); }
+    .home-fc-row > .home-ci .hb-label { text-shadow: none; }
     body[data-page="hand"] header h1, body[data-page="hand"] .page-head { display: none; }
     .hw-card { max-width: 40rem; margin: 0 auto; color: #fff; display: flex; flex-direction: column; gap: 12px; padding-bottom: 2rem; }
     .hw-bar { position: relative; z-index: 6; display: flex; align-items: center; gap: .5rem; min-height: 56px; }
@@ -9540,6 +9545,7 @@
       if (page === "leaders") { stack.appendChild(leaderboardCard()); app.appendChild(stack); return; }
       if (page === "pet") { stack.appendChild(petCard()); app.appendChild(stack); return; }
       if (page === "hand") { stack.appendChild(hwCard()); app.appendChild(stack); return; }
+      if (page === "color") { stack.appendChild(colorCard()); app.appendChild(stack); return; }
       const opsCard = operationCard();
       if (page === "games" && learnList.length) stack.appendChild(learnCard());
       stack.appendChild(opsCard);
@@ -10492,14 +10498,22 @@
     // ---- Avatar + Closet. Saved on this device (not cleared by Reset Challenge); synced to the class sheet when a leaderboard name is set. ----
     // AVATAR-RENDER-START (print.html loads this block to draw avatars; keep it free of page code)
     const AV_KEY = "mad-facts-avatar";
-    const AV_STYLES = [["buddy", "Buddy"], ["robot", "Robot"], ["animal", "Animal"], ["pixel", "Pixel"], ["alien", "Alien"], ["dino", "Dino"], ["monster", "Monster"]];
+    const AV_STYLES = [["buddy", "Buddy"], ["robot", "Robot"], ["animal", "Animal"], ["pixel", "Pixel"], ["alien", "Alien"], ["dino", "Dino"], ["monster", "Monster"], ["hawaii", "Hawaii"]];
     const AV_ANIMALS = [["cat", "Cat"], ["dog", "Dog"], ["bunny", "Bunny"], ["panda", "Panda"], ["fox", "Fox"], ["owl", "Owl"], ["turtle", "Turtle"], ["bear", "Bear"], ["mouse", "Mouse"]];
     const AV_COLORS = ["#ff8a5c", "#ffd34e", "#7ee07a", "#4fd1e8", "#6f8cff", "#b47cff", "#ff7ab8", "#c9c9d6",
       "#ff5a5a", "#f2a65a", "#b8e05a", "#2fbf9f", "#a0785a", "#f5e6c8"];
     const AV_FACES = [["smile", "Smile"], ["grin", "Big grin"], ["wow", "Wow"], ["wink", "Wink"], ["happy", "Happy"], ["tongue", "Tongue"], ["sleepy", "Sleepy"], ["silly", "Silly"]];
-    const AV_HAIRS = [["none", "None"], ["spiky", "Spiky"], ["curly", "Curly"], ["long", "Long"], ["bun", "Bun"], ["pony", "Ponytail"], ["mohawk", "Mohawk"], ["bob", "Bob"], ["afro", "Puffy"]];
+    const AV_HAIRS = [["none", "None"], ["spiky", "Spiky"], ["curly", "Curly"], ["long", "Long"], ["bun", "Bun"], ["pony", "Ponytail"], ["mohawk", "Mohawk"], ["bob", "Bob"], ["afro", "Puffy"], ["hplain", "Plain"], ["hflower", "Hair flower"], ["shaka", "Shaka"], ["hboth", "Flower + shaka"]];
+    const AV_HW_HAIRS = ["hplain", "hflower", "shaka", "hboth"];
     const AV_HAIR_COLORS = ["#2a1d1a", "#6b3e1f", "#e8c25a", "#d2552a", "#ff7ab8", "#4f8cff", "#9b5cff", "#f4f4f8"];
-    function avHasHair(a) { return a.style === "buddy" || a.style === "pixel" || a.style === "alien" || a.style === "monster"; }
+    function avHasHair(a) { return a.style === "buddy" || a.style === "pixel" || a.style === "alien" || a.style === "monster" || a.style === "hawaii"; }
+    // Hawaii has its own hair choices (plain / hair flower / shaka); other styles use the usual hair list.
+    function avHairFits(it, a) {
+      if (it.cat !== "hair") return true;
+      const hw = a.style === "hawaii", mine = it.key === "hair" && AV_HW_HAIRS.indexOf(it.val) >= 0;
+      if (it.key === "hairColor") return !hw;
+      return hw ? mine : !mine;
+    }
     const AV_SLOTS = [["hat", "Hats"], ["shirt", "Shirts"], ["glasses", "Glasses"], ["shoes", "Shoes"], ["pet", "Pets"], ["hand", "Hand items"]];
     const AV_ITEMS = [
       { id: "cap", slot: "hat", name: "Red cap" }, { id: "beanie", slot: "hat", name: "Beanie" }, { id: "party", slot: "hat", name: "Party hat" },
@@ -10589,7 +10603,7 @@
       AV_FACES.map(function (x) { return { id: "f." + x[0], cat: "face", key: "face", val: x[0], name: x[1] }; }),
       AV_HAIRS.filter(function (x) { return x[0] !== "none"; }).map(function (x) { return { id: "h." + x[0], cat: "hair", key: "hair", val: x[0], name: x[1] }; }),
       AV_HAIR_COLORS.map(function (c, i) { return { id: "k" + i, cat: "hair", key: "hairColor", val: c, name: "Hair color", swatch: c }; }));
-    const AV_FREE = ["s.buddy", "a.cat", "c0", "c1", "c2", "c3", "f.smile", "f.grin", "h.spiky", "h.curly", "k0", "k1"];
+    const AV_FREE = ["s.buddy", "a.cat", "c0", "c1", "c2", "c3", "f.smile", "f.grin", "h.spiky", "h.curly", "k0", "k1", "h.hplain", "h.hflower", "h.shaka", "h.hboth"];
     function avLook(id) { return AV_LOOK.find(function (i) { return i.id === id; }) || null; }
     function avLookId(key, val) { const it = AV_LOOK.find(function (i) { return i.key === key && i.val === val; }); return it ? it.id : ""; }
     // An avatar exists once the kid has made one, won anything, or opened their look in the Closet.
@@ -11628,7 +11642,7 @@
     }
     const AV_CATS = [["style", "Styles"], ["animal", "Animals"], ["color", "Colors"], ["face", "Faces"], ["hair", "Hair"]].concat(AV_SLOTS.filter(function (c) { return c[0] !== "hand"; })); // hand items are shop-only
     function avAll(cat) {
-      return AV_LOOK.filter(function (i) { return i.cat === cat; }).concat(AV_ITEMS.filter(function (i) { return i.slot === cat && !i.pack; }));
+      return AV_LOOK.filter(function (i) { return i.cat === cat && avHairFits(i, avatar); }).concat(AV_ITEMS.filter(function (i) { return i.slot === cat && !i.pack; }));
     }
     function avCanWin(it) { return !avOwns(it.id); }
     function avAnyToWin() { return AV_CATS.some(function (c) { return avAll(c[0]).some(avCanWin); }); }
@@ -11638,7 +11652,8 @@
       a.wear = {};
       a[it.key] = it.val;
       if (it.key === "animal") a.style = "animal";
-      if (it.cat === "hair" && !avHasHair(a)) a.style = "buddy";
+      if (it.cat === "hair" && it.key === "hair" && AV_HW_HAIRS.indexOf(it.val) >= 0) a.style = "hawaii";
+      else if (it.cat === "hair" && !avHasHair(a)) a.style = "buddy";
       if (it.key === "hairColor" && a.hair === "none") a.hair = "curly";
       return a;
     }
@@ -11647,6 +11662,7 @@
       const p = avPreview(it);
       ["style", "animal", "hair"].forEach(function (k) { if (p[k] !== avatar[k] && avOwns(avLookId(k, p[k]) || "")) avatar[k] = p[k]; });
       avatar[it.key] = it.val;
+      if (it.key === "style" && it.val !== "hawaii" && AV_HW_HAIRS.indexOf(avatar.hair) >= 0) avatar.hair = "none";
     }
     // The tabbed item grid, shared by the prize screen (win mode) and the Closet's All items view (look only).
     let avTab = "style";
@@ -11910,6 +11926,7 @@
         if (it.cat === "animal" && avatar.style !== "animal") return false;
         if (it.cat === "hair" && !avHasHair(avatar)) return false;
         if (it.key === "hairColor" && avatar.hair === "none") return false;
+        if (!avHairFits(it, avatar)) return false;
         return true;
       });
     }
@@ -11948,7 +11965,7 @@
     // ---- Avatar Shop page: stage + 8 tabs + Shop / My Closet. Buying updates in place (no page jump). ----
     let shopTab = "hat", shopMode = "shop", shopTry = "", shopPack = "", shopBought = [];
     const SHOP_TABS = [["pack", "\u2B50", "Packs"], ["hat", "\uD83C\uDFA9", "Hats"], ["shirt", "\uD83D\uDC55", "Shirts"], ["glasses", "\uD83D\uDD76\uFE0F", "Glasses"],
-      ["shoes", "\uD83D\uDC5F", "Shoes"], ["pet", "\uD83D\uDC36", "Pets"], ["look", "\uD83C\uDFA8", "Looks"], ["hand", "\u270B", "Hand items"], ["color", "\uD83D\uDD8D", "Color It"],
+      ["shoes", "\uD83D\uDC5F", "Shoes"], ["pet", "\uD83D\uDC36", "Pets"], ["look", "\uD83C\uDFA8", "Looks"], ["hand", "\u270B", "Hand items"],
       ["names", "\u2728", "Name styles"], ["sounds", "\uD83D\uDD0A", "Sound packs"]];
     const SHOP_PACK_BG = { hw: "#ff8a1f,#5b2a8a", bh: "#1fb5a8,#ff8a3d", sp: "#22308a,#6f8cff", sw: "#3550c8,#e8414f", tg: "#a0522d,#f2a65a",
       wz: "#5a1020,#c9a24a", bb: "#e8414f,#ffb703", ft: "#ff7ab8,#6f8cff", jg: "#2f7d3a,#9ccc3a" };
@@ -11968,6 +11985,116 @@
       if (hdOn()) { const ch = (hdItem(avatar.hd.b) || HD_ITEMS[0]).ch; return HD_ITEMS.filter(function (i) { return i.slot === tab && (tab === "look" || i.ch === ch); }); }
       if (tab === "look") return AV_LOOK.slice();
       return AV_ITEMS.filter(function (i) { return i.slot === tab && (!i.pack || shopPackOpen(i.pack) || avOwns(i.id)); });
+    }
+    let ciPick = "", ciSceneId = CI_SCENES[0].id, ciCelebrateUntil = 0, ciTimer = 0;
+    function ciRefresh() {
+      if (currentPage() === "color" && state.phase === "setup") render();
+    }
+    function ciOpen(scene) {
+      if (avatar.ci.o.indexOf(scene.id) >= 0) return;
+      if (coinGet() < scene.cost) { say("You need $" + scene.cost + " to open this picture. You have $" + coinGet() + "."); return; }
+      avConfirm("Open " + scene.name + " for $" + scene.cost + "?", "Then each part is $" + scene.part + " to color. You have $" + coinGet() + ".", function () {
+        if (avatar.ci.o.indexOf(scene.id) >= 0) return;
+        if (!coinSpend(scene.cost)) return;
+        avatar.ci.o.push(scene.id);
+        if (!avatar.ci.c[scene.id]) avatar.ci.c[scene.id] = {};
+        avatar.made = true; avSaveSoon(); say(scene.name + " is open!"); ciRefresh();
+      }, "Yes, open it!");
+    }
+    function ciArmCelebrate() {
+      if (ciTimer || Date.now() >= ciCelebrateUntil) return;
+      ciTimer = setTimeout(function () { ciTimer = 0; ciRefresh(); }, ciCelebrateUntil - Date.now() + 40);
+    }
+    function ciFill(scene, partId) {
+      const part = scene.parts.find(function (p) { return p.id === partId; });
+      if (!part) return;
+      if (!ciPick) { say("Pick a color first."); return; }
+      const map = avatar.ci.c[scene.id] || (avatar.ci.c[scene.id] = {});
+      const paid = !!map[partId];
+      if (!paid && coinGet() < scene.part) { say("You need $" + scene.part + " to color " + part.name + ". You have $" + coinGet() + "."); return; }
+      const wasDone = scene.parts.every(function (p) { return !!map[p.id]; });
+      if (!paid && !coinSpend(scene.part)) return;
+      map[partId] = ciPick;
+      avatar.made = true; avSaveSoon();
+      const done = scene.parts.every(function (p) { return !!map[p.id]; });
+      if (done && !wasDone) ciCelebrateUntil = Date.now() + 1600;
+      say(done && !wasDone ? "Finished!" : paid ? part.name + " recolored!" : "You colored " + part.name + "!");
+      ciRefresh();
+    }
+    function ciPanel() {
+      const scene = ciScene(ciSceneId) || CI_SCENES[0];
+      ciSceneId = scene.id;
+      const open = avatar.ci.o.indexOf(scene.id) >= 0;
+      const map = (avatar.ci.c && avatar.ci.c[scene.id]) || {};
+      const colored = scene.parts.filter(function (p) { return !!map[p.id]; }).length;
+      const box = el("div", { class: "ci-box" });
+      if (CI_SCENES.length > 1) {
+        const picks = el("div", { class: "ci-scenes", role: "tablist" });
+        CI_SCENES.forEach(function (s) {
+          picks.appendChild(el("button", { type: "button", role: "tab", class: "shp-tab" + (s.id === scene.id ? " on" : ""), "aria-selected": String(s.id === scene.id), onClick: function () { ciSceneId = s.id; ciPick = ""; ciRefresh(); } }, [el("span", { text: s.name })]));
+        });
+        box.appendChild(picks);
+      }
+      const hint = !open ? "A coloring-book picture. Open it, then color each part." : colored === scene.parts.length ? "Finished! You colored every part." : ciPick ? "Tap the picture. A new part is $" + scene.part + ". Coloring it again is free." : "Pick a color, then tap a part of the picture.";
+      box.appendChild(el("p", { class: "ci-hint", text: hint }));
+      const pic = el("div", { class: "ci-pic" + (open ? "" : " locked") });
+      pic.innerHTML = ciSVG(scene, open ? map : {});
+      if (!open) {
+        pic.appendChild(el("span", { class: "ci-lock", "aria-hidden": "true", text: "\uD83D\uDD12" }));
+        pic.addEventListener("click", function () { ciOpen(scene); });
+      } else {
+        const svg = pic.querySelector("svg");
+        const tap = function (g) { if (g) ciFill(scene, g.getAttribute("data-ci")); };
+        svg.addEventListener("click", function (ev) { const g = ev.target.closest && ev.target.closest("[data-ci]"); if (g && svg.contains(g)) tap(g); });
+        if (Date.now() < ciCelebrateUntil) {
+          const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          const fin = el("div", { class: "ci-fin", "aria-hidden": "true" });
+          fin.appendChild(el("b", { text: "Finished!" }));
+          if (!reduce) {
+            [["-70px", "-46px", "#ffe14a"], ["74px", "-30px", "#e8741f"], ["-40px", "36px", "#d23b3b"], ["64px", "42px", "#e0a43a"], ["0px", "-70px", "#fff"], ["-90px", "8px", "#3f8a3a"], ["96px", "4px", "#7ec8e8"]].forEach(function (s, i) {
+              const bit = el("i", { class: "ci-spark" });
+              bit.style.setProperty("--x", s[0]); bit.style.setProperty("--y", s[1]); bit.style.background = s[2]; bit.style.animationDelay = (i * 40) + "ms";
+              fin.appendChild(bit);
+            });
+          }
+          pic.appendChild(fin);
+          ciArmCelebrate();
+        }
+      }
+      box.appendChild(pic);
+      if (!open) {
+        const btn = el("button", { type: "button", class: "shp-buy ci-open" + (coinGet() < scene.cost ? " poor" : ""), onClick: function () { ciOpen(scene); } }, [el("span", { class: "coin-ico", "aria-hidden": "true", text: "$" }), el("span", { text: scene.cost + " Open" })]);
+        btn.setAttribute("aria-label", "Open " + scene.name + " for $" + scene.cost);
+        box.appendChild(btn);
+      } else {
+        const cols = el("div", { class: "ci-cols", role: "group", "aria-label": "Colors" });
+        scene.colors.forEach(function (c) {
+          cols.appendChild(el("button", { type: "button", class: "ci-sw" + (ciPick === c[0] ? " on" : ""), style: "background:" + c[0], "aria-label": c[1], "aria-pressed": String(ciPick === c[0]), onClick: function () { ciPick = c[0]; ciRefresh(); } }));
+        });
+        box.appendChild(cols);
+        box.appendChild(el("p", { class: "ci-count", text: colored + " of " + scene.parts.length + " colored" }));
+      }
+      return box;
+    }
+    function ciGoHome() {
+      if (location.hash !== "#menu") location.hash = "#menu";
+      setTimeout(function () {
+        if ((location.hash === "#menu" || location.hash === "") && document.body.dataset.page === "color" && state.phase === "setup") {
+          render();
+          afterPageChange();
+        }
+      }, 0);
+    }
+    function colorCard() {
+      const card = el("div", { class: "card pet-card ci-card" });
+      const coins = el("p", { class: "coin-bank shp-coins", "data-short": "1", role: "status", "aria-label": coinGet() + " coins" }, [el("span", { class: "coin-ico", "aria-hidden": "true", text: "$" }), el("span", { text: String(coinGet()) })]);
+      card.appendChild(el("div", { class: "pet-bar" }, [
+        el("button", { type: "button", class: "pet-back", text: "\u2039 Back", onClick: function (ev) { if (ev) ev.stopPropagation(); ciGoHome(); } }),
+        el("span", { class: "pet-ttl", text: "Color It" }),
+        coins
+      ]));
+      card.appendChild(ciPanel());
+      return card;
     }
     function closetCard() {
       const card = el("div", { class: "card closet-card shp" });
@@ -12015,93 +12142,6 @@
         card.appendChild(el("button", { type: "button", class: "shp-sim-btn", "aria-label": "Test tools", text: "\uD83E\uDDEA", onClick: function () { if (pop.hasAttribute("hidden")) pop.removeAttribute("hidden"); else pop.setAttribute("hidden", ""); } }));
       }
       const shake = function (n) { n.classList.remove("av-shake"); void n.offsetWidth; n.classList.add("av-shake"); };
-      let ciPick = "", ciSceneId = CI_SCENES[0].id, ciCelebrateUntil = 0, ciTimer = 0;
-      function ciOpen(scene) {
-        if (avatar.ci.o.indexOf(scene.id) >= 0) return;
-        if (coinGet() < scene.cost) { say("You need $" + scene.cost + " to open this picture. You have $" + coinGet() + "."); return; }
-        avConfirm("Open " + scene.name + " for $" + scene.cost + "?", "Then each part is $" + scene.part + " to color. You have $" + coinGet() + ".", function () {
-          if (avatar.ci.o.indexOf(scene.id) >= 0) return;
-          if (!coinSpend(scene.cost)) return;
-          avatar.ci.o.push(scene.id);
-          if (!avatar.ci.c[scene.id]) avatar.ci.c[scene.id] = {};
-          avatar.made = true; avSaveSoon(); say(scene.name + " is open!"); paintAll(true);
-        }, "Yes, open it!");
-      }
-      function ciArmCelebrate() {
-        if (ciTimer || Date.now() >= ciCelebrateUntil) return;
-        ciTimer = setTimeout(function () { ciTimer = 0; if (shopTab === "color") paintAll(false); }, ciCelebrateUntil - Date.now() + 40);
-      }
-      function ciFill(scene, partId) {
-        const part = scene.parts.find(function (p) { return p.id === partId; });
-        if (!part) return;
-        if (!ciPick) { say("Pick a color first."); return; }
-        const map = avatar.ci.c[scene.id] || (avatar.ci.c[scene.id] = {});
-        const paid = !!map[partId];
-        if (!paid && coinGet() < scene.part) { say("You need $" + scene.part + " to color " + part.name + ". You have $" + coinGet() + "."); return; }
-        const wasDone = scene.parts.every(function (p) { return !!map[p.id]; });
-        if (!paid && !coinSpend(scene.part)) return;
-        map[partId] = ciPick;
-        avatar.made = true; avSaveSoon();
-        const done = scene.parts.every(function (p) { return !!map[p.id]; });
-        if (done && !wasDone) ciCelebrateUntil = Date.now() + 1600;
-        say(done && !wasDone ? "Finished!" : paid ? part.name + " recolored!" : "You colored " + part.name + "!");
-        paintAll(false);
-      }
-      function ciPanel() {
-        const scene = ciScene(ciSceneId) || CI_SCENES[0];
-        ciSceneId = scene.id;
-        const open = avatar.ci.o.indexOf(scene.id) >= 0;
-        const map = (avatar.ci.c && avatar.ci.c[scene.id]) || {};
-        const colored = scene.parts.filter(function (p) { return !!map[p.id]; }).length;
-        const box = el("div", { class: "ci-box" });
-        if (CI_SCENES.length > 1) {
-          const picks = el("div", { class: "ci-scenes", role: "tablist" });
-          CI_SCENES.forEach(function (s) {
-            picks.appendChild(el("button", { type: "button", role: "tab", class: "shp-tab" + (s.id === scene.id ? " on" : ""), "aria-selected": String(s.id === scene.id), onClick: function () { ciSceneId = s.id; ciPick = ""; paintAll(false); } }, [el("span", { text: s.name })]));
-          });
-          box.appendChild(picks);
-        }
-        const hint = !open ? "A coloring-book picture. Open it, then color each part." : colored === scene.parts.length ? "Finished! You colored every part." : ciPick ? "Tap the picture. A new part is $" + scene.part + ". Coloring it again is free." : "Pick a color, then tap a part of the picture.";
-        box.appendChild(el("p", { class: "ci-hint", text: hint }));
-        const pic = el("div", { class: "ci-pic" + (open ? "" : " locked") });
-        pic.innerHTML = ciSVG(scene, open ? map : {});
-        if (!open) {
-          pic.appendChild(el("span", { class: "ci-lock", "aria-hidden": "true", text: "\uD83D\uDD12" }));
-          pic.addEventListener("click", function () { ciOpen(scene); });
-        } else {
-          const svg = pic.querySelector("svg");
-          const tap = function (g) { if (g) ciFill(scene, g.getAttribute("data-ci")); };
-          svg.addEventListener("click", function (ev) { const g = ev.target.closest && ev.target.closest("[data-ci]"); if (g && svg.contains(g)) tap(g); });
-          if (Date.now() < ciCelebrateUntil) {
-            const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-            const fin = el("div", { class: "ci-fin", "aria-hidden": "true" });
-            fin.appendChild(el("b", { text: "Finished!" }));
-            if (!reduce) {
-              [["-70px", "-46px", "#ffe14a"], ["74px", "-30px", "#e8741f"], ["-40px", "36px", "#d23b3b"], ["64px", "42px", "#e0a43a"], ["0px", "-70px", "#fff"], ["-90px", "8px", "#3f8a3a"], ["96px", "4px", "#7ec8e8"]].forEach(function (s, i) {
-                const bit = el("i", { class: "ci-spark" });
-                bit.style.setProperty("--x", s[0]); bit.style.setProperty("--y", s[1]); bit.style.background = s[2]; bit.style.animationDelay = (i * 40) + "ms";
-                fin.appendChild(bit);
-              });
-            }
-            pic.appendChild(fin);
-            ciArmCelebrate();
-          }
-        }
-        box.appendChild(pic);
-        if (!open) {
-          const btn = el("button", { type: "button", class: "shp-buy ci-open" + (coinGet() < scene.cost ? " poor" : ""), onClick: function () { ciOpen(scene); } }, [el("span", { class: "coin-ico", "aria-hidden": "true", text: "$" }), el("span", { text: scene.cost + " Open" })]);
-          btn.setAttribute("aria-label", "Open " + scene.name + " for $" + scene.cost);
-          box.appendChild(btn);
-        } else {
-          const cols = el("div", { class: "ci-cols", role: "group", "aria-label": "Colors" });
-          scene.colors.forEach(function (c) {
-            cols.appendChild(el("button", { type: "button", class: "ci-sw" + (ciPick === c[0] ? " on" : ""), style: "background:" + c[0], "aria-label": c[1], "aria-pressed": String(ciPick === c[0]), onClick: function () { ciPick = c[0]; paintAll(false); } }));
-          });
-          box.appendChild(cols);
-          box.appendChild(el("p", { class: "ci-count", text: colored + " of " + scene.parts.length + " colored" }));
-        }
-        return box;
-      }
       function nsBuy(group, id) {
         const list = group === "c" ? NS_COLORS : group === "f" ? NS_FONTS : NS_EFFECTS;
         const ownedKey = group === "c" ? "oc" : group === "f" ? "of" : "oe";
@@ -12192,7 +12232,7 @@
       const paintHero = function (bounce) {
         hero.innerHTML = "";
         hero.appendChild(hdOn() ? hdNode(avatar.hd, wide ? 330 : 250) : avNode(shopLook(shopTry ? shopFind(shopTry) : null), wide ? 300 : 230));
-        const shopFull = shopTab === "color" || shopTab === "names" || shopTab === "sounds";
+        const shopFull = shopTab === "names" || shopTab === "sounds";
         modeBtn.hidden = avatar.pk.indexOf("hd") < 0 || shopFull;
         modeBtn.textContent = hdOn() ? "\u21BA Classic avatar" : "\u2728 HD avatar";
         stage.classList.toggle("hd", hdOn());
@@ -12276,7 +12316,6 @@
       const paintBody = function () {
         body.innerHTML = ""; seg.innerHTML = "";
         if (me && avLoading && avLoadedFor !== me.name) { body.appendChild(el("p", { class: "av-loading", text: "Loading your stuff\u2026" })); return; }
-        if (shopTab === "color") { seg.setAttribute("hidden", ""); body.appendChild(ciPanel()); return; }
         if (shopTab === "names") { seg.setAttribute("hidden", ""); body.appendChild(nsPanel()); return; }
         if (shopTab === "sounds") { seg.setAttribute("hidden", ""); body.appendChild(sndPanel()); return; }
         if (shopTab === "pack") {
@@ -12347,8 +12386,8 @@
       paintAll();
       return card;
     }
-    const PAGES = ["menu", "beats", "backgrounds", "games", "minigames", "leaders", "closet", "scene", "bricks", "h2h", "sayit", "grammar", "signin", "pet", "hand"];
-    const PAGE_TITLES = { beats: "Beats", backgrounds: "Backgrounds", games: "Fact Challenge", minigames: "Mini Games", leaders: "Leaders", closet: "Avatar", scene: "My Scene", bricks: "Brick by Brick", h2h: "Head to Head", sayit: "Say It", grammar: "Grammar", signin: "Your class", pet: "My Pet", hand: "Handwriting" };
+    const PAGES = ["menu", "beats", "backgrounds", "games", "minigames", "leaders", "closet", "scene", "bricks", "h2h", "sayit", "grammar", "signin", "pet", "hand", "color"];
+    const PAGE_TITLES = { beats: "Beats", backgrounds: "Backgrounds", games: "Fact Challenge", minigames: "Mini Games", leaders: "Leaders", closet: "Avatar", scene: "My Scene", bricks: "Brick by Brick", h2h: "Head to Head", sayit: "Say It", grammar: "Grammar", signin: "Your class", pet: "My Pet", hand: "Handwriting", color: "Color It" };
     let menuSmooth = false;
     function currentPage() {
       const h = (location.hash || "").replace(/^#/, "");
@@ -13112,6 +13151,11 @@
       fcRow.appendChild(el("button", { type: "button", class: "menu-lb home-pet", "aria-label": "My Pet", onClick: function () { goPage("pet"); } }, [
         avatar.pet && avatar.pet.kind ? petIcon(40) : el("span", { class: "menu-lb-ico", "aria-hidden": "true", text: "\uD83E\uDD5A" }),
         el("span", { class: "hb-label", text: "My Pet" }),
+        el("span", { class: "hb-go", "aria-hidden": "true", text: "\u203A" })
+      ]));
+      fcRow.appendChild(el("button", { type: "button", class: "menu-lb home-ci", "aria-label": "Color It", onClick: function () { goPage("color"); } }, [
+        el("span", { class: "menu-lb-ico", "aria-hidden": "true", text: "\uD83D\uDD8D" }),
+        el("span", { class: "hb-label", text: "Color It" }),
         el("span", { class: "hb-go", "aria-hidden": "true", text: "\u203A" })
       ]));
       // 3. Leaderboard spans the full row under them
