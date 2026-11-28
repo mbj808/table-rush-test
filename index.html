@@ -9193,15 +9193,23 @@
       const track = PLAY_TRACKS[i];
       return !!track; // Every background is open now; beats no longer unlock them.
     }
+    function themeBackgroundCount() {
+      if (siteTheme === "wizard") return WZ_SCENES.length;
+      if (siteTheme === "christmas") return XM_SCENES.length;
+      if (siteTheme === "thanksgiving" || siteTheme === "halloween2") return TG_LOOKS.length;
+      return PLAY_TRACKS.length;
+    }
     function chosenBackgroundLevel() {
+      const n = themeBackgroundCount();
       const c = state.bgChoice;
-      if (Number.isInteger(c) && c >= 0 && backgroundUnlocked(c)) return c;
+      if (Number.isInteger(c) && c >= 0 && backgroundUnlocked(c % n)) return ((c % n) + n) % n;
       return 0;
     }
-    // Every streak of BG_ROTATE_STEP in a row moves to the next background (wraps after the last one).
+    // Every streak of BG_ROTATE_STEP in a row moves to the next background (wraps after the last unique scene in this theme).
     const BG_ROTATE_STEP = 10;
     function rotateBackground() {
-      state.bgChoice = (chosenBackgroundLevel() + 1) % PLAY_TRACKS.length;
+      const n = themeBackgroundCount();
+      state.bgChoice = (chosenBackgroundLevel() + 1) % n;
       writeSave();
       applyUnlockedBackground();
     }
@@ -10666,7 +10674,7 @@
     // ---- Avatar + Closet. Saved on this device (not cleared by Reset Challenge); synced to the class sheet when a leaderboard name is set. ----
     // AVATAR-RENDER-START (print.html loads this block to draw avatars; keep it free of page code)
     const AV_KEY = "mad-facts-avatar";
-    const AV_STYLES = [["buddy", "Buddy"], ["robot", "Robot"], ["animal", "Animal"], ["pixel", "Pixel"], ["alien", "Alien"], ["dino", "Dino"], ["monster", "Monster"], ["hawaii", "Hawaii"]];
+    const AV_STYLES = [["buddy", "Buddy"], ["hawaii", "Hawaii"], ["robot", "Robot"], ["animal", "Animal"], ["pixel", "Pixel"], ["alien", "Alien"], ["dino", "Dino"], ["monster", "Monster"]];
     const AV_ANIMALS = [["cat", "Cat"], ["dog", "Dog"], ["bunny", "Bunny"], ["panda", "Panda"], ["fox", "Fox"], ["owl", "Owl"], ["turtle", "Turtle"], ["bear", "Bear"], ["mouse", "Mouse"]];
     const AV_COLORS = ["#ff8a5c", "#ffd34e", "#7ee07a", "#4fd1e8", "#6f8cff", "#b47cff", "#ff7ab8", "#c9c9d6",
       "#ff5a5a", "#f2a65a", "#b8e05a", "#2fbf9f", "#a0785a", "#f5e6c8"];
@@ -13986,7 +13994,8 @@
       card.appendChild(el("p", { class: "label", text: "Backgrounds" }));
       const grid = el("div", { class: "bg-tiles" });
       const current = chosenBackgroundLevel();
-      PLAY_TRACKS.forEach(function (track, i) {
+      const tileCount = themeBackgroundCount();
+      PLAY_TRACKS.slice(0, tileCount).forEach(function (track, i) {
         const open = backgroundUnlocked(i);
         const tile = el("button", { type: "button", class: "bg-tile" + (open ? "" : " locked") + (open && current === i ? " on" : ""), "data-bg": String(i) });
         if (siteTheme === "thanksgiving") tile.appendChild(el("img", { src: "assets/tg/" + track.id + "-t.webp", alt: "", loading: "lazy", decoding: "async", width: "160", height: "107" }));
