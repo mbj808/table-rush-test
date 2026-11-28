@@ -4269,6 +4269,85 @@
     .wz-sub { margin: 0; font: 700 1.15rem/1.3 var(--ui-font); color: #fff; }
     .wz-acts { display: flex; flex-direction: column; gap: 0.55rem; width: 100%; }
     @media (prefers-reduced-motion: reduce) { .wz-stars .pop { animation: none; } .wz-bar i, .wz-book, .wz-ans { transition: none; } }
+    /* ===== Boss Battle (own home button, boss picker, trophy shelf, multiplication fights) ===== */
+    body[data-page="boss"] header h1, body[data-page="boss"] .page-head { display: none; }
+    .home-fc-row > .home-bs { background: linear-gradient(135deg, #8dffa6 0%, #19b8a0 52%, #0e6b93 100%); color: #06303a; box-shadow: 0 4px 0 #0a4558, 0 0 16px rgba(40, 220, 190, 0.45), inset 0 1px 0 rgba(255,255,255,0.55); }
+    .home-fc-row > .home-bs .hb-label { text-shadow: none; }
+    .home-fc-row > .home-bs .menu-lb-ico svg { width: 1.9em; height: 1.9em; display: block; }
+    .bs-card { background: rgba(20, 12, 52, 0.84); border: 2px solid rgba(141, 255, 166, 0.4); border-radius: 1.3rem; padding: 0.8rem; box-sizing: border-box; overflow: hidden; position: relative; }
+    .bs-tag { margin: 0; text-align: center; font: 700 1.05rem/1.3 var(--ui-font); color: #c9ffd6; }
+    .bs-sec { margin: 0.2rem 0 0; font: 800 1.05rem/1.2 var(--ui-font); color: #ffe9a8; }
+    .bs-feat { display: flex; align-items: center; gap: 0.8rem; width: 100%; min-width: 0; padding: 0.7rem; border-radius: 1.2rem; border: 3px solid #ffd36a; background: linear-gradient(135deg, #3a2a86, #1d1250); color: #fff; cursor: pointer; font-family: var(--ui-font); text-align: left; box-shadow: 0 0 18px rgba(255, 211, 106, 0.35); }
+    .bs-feat img { width: 6.6rem; height: 6.6rem; object-fit: contain; flex: 0 0 auto; }
+    .bs-feat .bs-ft { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
+    .bs-feat .bs-badge { align-self: flex-start; font: 900 0.8rem/1 var(--ui-font); background: #ffd36a; color: #3a1800; padding: 0.25rem 0.5rem; border-radius: 1rem; }
+    .bs-feat b { font: 900 1.35rem/1.1 var(--ui-font); overflow-wrap: anywhere; }
+    .bs-feat span.d { font: 600 0.95rem/1.25 var(--ui-font); opacity: 0.9; }
+    .bs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
+    .bs-bc { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; min-width: 0; padding: 0.55rem 0.4rem; border-radius: 1.1rem; border: 2px solid rgba(255,255,255,0.45); background: #1d1736; color: #fff; cursor: pointer; font-family: var(--ui-font); position: relative; }
+    .bs-bc img { width: 5rem; height: 5rem; object-fit: contain; }
+    .bs-bc b { font: 800 1rem/1.15 var(--ui-font); text-align: center; overflow-wrap: anywhere; }
+    .bs-bc span { font: 600 0.8rem/1.2 var(--ui-font); opacity: 0.85; }
+    .bs-bc .bs-won { position: absolute; top: 0.2rem; right: 0.35rem; font-size: 1.2rem; }
+    .bs-bc:active, .bs-feat:active { transform: scale(0.98); }
+    .bs-bc:focus-visible, .bs-feat:focus-visible, .bs-ans:focus-visible, .bs-btn:focus-visible { outline: 3px solid #ffe9a8; outline-offset: 2px; }
+    .bs-shelf { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.3rem; padding: 0.5rem 0.4rem 0.2rem; border-radius: 0.9rem; background: rgba(255,255,255,0.06); border-bottom: 0.45rem solid #8a5a2b; }
+    .bs-slot { display: flex; flex-direction: column; align-items: center; gap: 0.1rem; min-width: 0; text-align: center; color: #fff; font: 700 0.7rem/1.15 var(--ui-font); }
+    .bs-slot img { width: 100%; max-width: 3.6rem; aspect-ratio: 1; object-fit: contain; }
+    .bs-slot.off img { filter: brightness(0) opacity(0.3); }
+    .bs-slot i { font-style: normal; color: #ffd36a; font-size: 0.95rem; }
+    .bs-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .bs-hearts { font-size: 1.6rem; line-height: 1; letter-spacing: 0.1em; white-space: nowrap; }
+    .bs-hearts .on { color: #ff4d6d; }
+    .bs-hearts .off { color: rgba(255,255,255,0.25); }
+    .bs-name { font: 900 1.15rem/1.1 var(--ui-font); color: #fff; min-width: 0; overflow-wrap: anywhere; }
+    .bs-hp { position: relative; height: 1.35rem; border-radius: 0.7rem; background: rgba(255,255,255,0.18); border: 2px solid rgba(255,255,255,0.55); overflow: hidden; }
+    .bs-hp i { display: block; height: 100%; background: linear-gradient(90deg, #ff4d6d, #ffb347); transition: width 0.35s; }
+    .bs-hp span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 900 0.8rem/1 var(--ui-font); color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.7); }
+    .bs-stage { position: relative; display: flex; align-items: center; justify-content: center; height: min(30vh, 14rem); min-height: 9rem; border-radius: 1rem; background: radial-gradient(circle at 50% 70%, rgba(141,255,166,0.25), rgba(255,255,255,0.04) 70%); }
+    .bs-boss { max-height: 100%; max-width: 70%; object-fit: contain; }
+    .bs-boss.hit { animation: bs-hit 0.45s ease-out; }
+    .bs-boss.lunge { animation: bs-lunge 0.5s ease-out; }
+    .bs-boss.down { transform: rotate(16deg) translateY(8%); filter: saturate(0.45) brightness(0.9); }
+    .bs-stage.hurt { animation: bs-shake 0.4s; }
+    .bs-stage.hurt::after { content: ""; position: absolute; inset: 0; border-radius: 1rem; background: rgba(255, 40, 70, 0.35); animation: bs-fade 0.5s forwards; }
+    .bs-zap { position: absolute; font-size: 4.2rem; line-height: 1; pointer-events: none; animation: bs-zapa 0.5s ease-out forwards; text-shadow: 0 0 14px #ffe85a; }
+    .bs-pop { position: absolute; top: 8%; right: 12%; font: 900 1.8rem/1 var(--ui-font); color: #fff; text-shadow: 0 2px 0 #b01030, 0 0 8px rgba(0,0,0,0.6); pointer-events: none; animation: bs-pope 0.8s ease-out forwards; }
+    .bs-dizzy { position: absolute; top: 4%; font-size: 2rem; letter-spacing: 0.2em; pointer-events: none; animation: bs-spin 1.2s linear infinite; }
+    .bs-tbar { height: 0.8rem; border-radius: 0.4rem; background: rgba(255,255,255,0.18); overflow: hidden; }
+    .bs-tbar i { display: block; height: 100%; width: 100%; background: #6dff9a; }
+    .bs-q { margin: 0; text-align: center; font: 900 2.4rem/1.1 var(--ui-font); color: #fff; text-shadow: 0 2px 3px rgba(0,0,0,0.5); }
+    .bs-answers { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
+    .bs-ans { min-width: 0; min-height: 3.6rem; padding: 0.4rem; border-radius: 1.1rem; border: 2px solid rgba(255,255,255,0.5); background: #2a1f66; color: #fff; cursor: pointer; font: 900 1.7rem/1 var(--ui-font); }
+    .bs-ans:active { transform: scale(0.97); }
+    .bs-ans.right { background: #1f8a4c; border-color: #b8ffd2; }
+    .bs-ans.wrong { background: #a23040; border-color: #ffc2ca; }
+    .bs-ans:disabled { cursor: default; }
+    .bs-ans:disabled:not(.right):not(.wrong) { opacity: 0.55; }
+    .bs-fb { margin: 0; min-height: 1.5rem; text-align: center; font: 800 1.1rem/1.3 var(--ui-font); color: #c9ffd6; }
+    .bs-fb.no { color: #ffe39a; }
+    .bs-btn { min-height: 3.4rem; padding: 0.5rem 1rem; border-radius: 1.1rem; border: 2px solid #ffe9a8; background: linear-gradient(135deg, #ffd36a, #ff9a5c); color: #3a1800; cursor: pointer; font: 900 1.2rem/1.1 var(--ui-font); box-shadow: 0 3px 0 #8a4a10; }
+    .bs-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #8a4a10; }
+    .bs-btn.alt { background: #2a1f66; color: #fff; border-color: rgba(255,255,255,0.5); box-shadow: none; }
+    .bs-mid { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; text-align: center; }
+    .bs-mid .bs-stage { width: 100%; }
+    .bs-mid img.big { max-width: 60%; max-height: 14rem; object-fit: contain; }
+    .bs-big { margin: 0; font: 900 1.8rem/1.15 var(--ui-font); color: #ffe9a8; }
+    .bs-sub { margin: 0; font: 700 1.1rem/1.3 var(--ui-font); color: #fff; }
+    .bs-acts { display: flex; flex-direction: column; gap: 0.55rem; width: 100%; }
+    .bs-cf { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .bs-cf i { position: absolute; top: -8%; width: 0.6rem; height: 0.9rem; border-radius: 0.1rem; animation: bs-fall 2.6s linear infinite; }
+    .bs-trophy { font-size: 3rem; animation: bs-pope2 0.7s ease-out both; }
+    @keyframes bs-hit { 0% { transform: translateX(0) scale(1); filter: brightness(1); } 20% { transform: translateX(-8%) scale(0.9); filter: brightness(2.2); } 45% { transform: translateX(7%) scale(0.95); filter: brightness(1.6); } 100% { transform: none; filter: brightness(1); } }
+    @keyframes bs-lunge { 0% { transform: scale(1); } 35% { transform: scale(1.22) translateY(6%); } 100% { transform: scale(1); } }
+    @keyframes bs-shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+    @keyframes bs-fade { from { opacity: 1; } to { opacity: 0; } }
+    @keyframes bs-zapa { 0% { transform: scale(0.3) rotate(-20deg); opacity: 1; } 60% { transform: scale(1.3) rotate(8deg); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+    @keyframes bs-pope { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-1.6rem); opacity: 0; } }
+    @keyframes bs-pope2 { 0% { transform: scale(0.2); opacity: 0; } 70% { transform: scale(1.3); opacity: 1; } 100% { transform: scale(1); } }
+    @keyframes bs-spin { from { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } to { transform: rotate(-8deg); } }
+    @keyframes bs-fall { to { transform: translateY(125vh) rotate(540deg); } }
+    @media (prefers-reduced-motion: reduce) { .bs-boss.hit, .bs-boss.lunge, .bs-stage.hurt, .bs-zap, .bs-pop, .bs-dizzy, .bs-trophy { animation: none; } .bs-stage.hurt { outline: 4px solid #ff4d6d; } .bs-stage.hurt::after { animation: none; opacity: 0.25; } .bs-cf { display: none; } .bs-hp i, .bs-bc, .bs-ans { transition: none; } .bs-boss.hit { filter: brightness(1.6); } }
     body[data-page="hand"] header h1, body[data-page="hand"] .page-head { display: none; }
     .hw-card { max-width: 40rem; margin: 0 auto; color: #fff; display: flex; flex-direction: column; gap: 12px; padding-bottom: 2rem; }
     .hw-bar { position: relative; z-index: 6; display: flex; align-items: center; gap: .5rem; min-height: 56px; }
@@ -9717,6 +9796,7 @@
       if (page === "sayit") { stack.appendChild(sayCard()); app.appendChild(stack); return; }
       if (page === "grammar") { stack.appendChild(grCard()); app.appendChild(stack); return; }
       if (page === "wiz") { stack.appendChild(wzCard()); app.appendChild(stack); return; }
+      if (page === "boss") { stack.appendChild(bsCard()); app.appendChild(stack); return; }
       if (page === "signin") { stack.appendChild(siCard()); app.appendChild(stack); return; }
       if (page === "leaders") { stack.appendChild(leaderboardCard()); app.appendChild(stack); return; }
       if (page === "pet") { stack.appendChild(petCard()); app.appendChild(stack); return; }
@@ -10137,7 +10217,7 @@
     function myPtsSync() {
       let pill = document.getElementById("my-pts");
       const pg = document.body.dataset.page;
-      const show = !!(LEADERBOARD_URL && lbMe() && (pg === "play" || pg === "bricks" || pg === "h2h" || pg === "sayit" || pg === "grammar" || pg === "wiz"));
+      const show = !!(LEADERBOARD_URL && lbMe() && (pg === "play" || pg === "bricks" || pg === "h2h" || pg === "sayit" || pg === "grammar" || pg === "wiz" || pg === "boss"));
       if (!show) { if (pill) pill.hidden = true; return; }
       if (!lb.board && !lb.loading && !lb.failed && !lb.ptsAsked) { lb.ptsAsked = true; lbRefresh(); }
       if (!pill) { pill = document.createElement("div"); pill.id = "my-pts"; pill.setAttribute("role", "status"); document.body.appendChild(pill); }
@@ -12851,8 +12931,8 @@
       paintAll();
       return card;
     }
-    const PAGES = ["menu", "beats", "backgrounds", "games", "minigames", "leaders", "closet", "scene", "bricks", "h2h", "sayit", "grammar", "signin", "pet", "hand", "color", "wiz"];
-    const PAGE_TITLES = { beats: "Beats", backgrounds: "Backgrounds", games: "Fact Challenge", minigames: "Mini Games", leaders: "Leaders", closet: "Avatar", scene: "My Scene", bricks: "Brick by Brick", h2h: "Head to Head", sayit: "Say It", grammar: "Grammar", signin: "Your class", pet: "My Pet", hand: "Handwriting", color: "Color It", wiz: "Wizard Trivia" };
+    const PAGES = ["menu", "beats", "backgrounds", "games", "minigames", "leaders", "closet", "scene", "bricks", "h2h", "sayit", "grammar", "signin", "pet", "hand", "color", "wiz", "boss"];
+    const PAGE_TITLES = { beats: "Beats", backgrounds: "Backgrounds", games: "Fact Challenge", minigames: "Mini Games", leaders: "Leaders", closet: "Avatar", scene: "My Scene", bricks: "Brick by Brick", h2h: "Head to Head", sayit: "Say It", grammar: "Grammar", signin: "Your class", pet: "My Pet", hand: "Handwriting", color: "Color It", wiz: "Wizard Trivia", boss: "Boss Battle" };
     let menuSmooth = false;
     function currentPage() {
       const h = (location.hash || "").replace(/^#/, "");
@@ -13626,6 +13706,11 @@
       fcRow.appendChild(el("button", { type: "button", class: "menu-lb home-wz", "aria-label": "Wizard Trivia", onClick: function () { wzReset(); goPage("wiz"); } }, [
         (function () { const i = el("span", { class: "menu-lb-ico", "aria-hidden": "true" }); i.innerHTML = wzSvgCastle(true); return i; })(),
         el("span", { class: "hb-label", text: "Wizard Trivia" }),
+        el("span", { class: "hb-go", "aria-hidden": "true", text: "\u203A" })
+      ]));
+      fcRow.appendChild(el("button", { type: "button", class: "menu-lb home-bs", "aria-label": "Boss Battle", onClick: function () { bsReset(); goPage("boss"); } }, [
+        (function () { const i = el("span", { class: "menu-lb-ico", "aria-hidden": "true" }); i.innerHTML = bsSvgIcon(); return i; })(),
+        el("span", { class: "hb-label", text: "Boss Battle" }),
         el("span", { class: "hb-go", "aria-hidden": "true", text: "\u203A" })
       ]));
       // 3. Leaderboard spans the full row under them
@@ -15220,6 +15305,202 @@
         card.appendChild(el("p", { class: "wz-why" + (ok ? "" : " no"), role: "status" }, [el("b", { text: ok ? "Right! \u2728" : "Not quite. Answer: " + q[1] }), document.createTextNode(q[5])]));
         card.appendChild(el("button", { type: "button", class: "wz-btn", text: wz.i + 1 < wz.qs.length ? "Next \u203A" : "See my stars \u2605", onClick: wzNext }));
       }
+      return card;
+    }
+    // ===== Boss Battle: 5 original bosses, multiplication fights. Art in assets/boss/. Trophies and best times stay on this device. =====
+    const BS_BOSSES = [
+      { id: "lava", name: "Lava Blob", hp: 8, base: 0, diff: "Easy", line: "A wobbly puddle of hot goo. Don't let it get comfy!" },
+      { id: "shark", name: "Sneaky Shark", hp: 10, base: 1, diff: "Medium", line: "Tiptoes in to swipe your snacks." },
+      { id: "cloud", name: "Grumpy Storm Cloud", hp: 10, base: 1, diff: "Medium", line: "Rains on every parade and never says sorry." },
+      { id: "crab", name: "Robot Crab", hp: 12, base: 2, diff: "Hard", line: "A wind-up pincher. Click, clack, zap it back!" },
+      { id: "gecko", name: "Giant Gecko King", hp: 14, base: 2, diff: "Boss level", line: "Rules the wall and is very proud of his crown." }
+    ];
+    const BS_SECS = [12, 10, 9, 8, 7];
+    const BS_RANGES = [[2, 5, 2, 5], [2, 9, 2, 5], [2, 9, 2, 9], [3, 12, 6, 12], [6, 12, 6, 12]];
+    const BS_KEY = "mf-boss-trophies";
+    const bs = { view: "pick", boss: null, hp: 0, hearts: 3, streak: 0, q: null, picked: null, fb: "", anim: "", ko: false, t0: 0, paused: 0, qEnd: 0, qMs: 0, last: 0, tick: 0, timer: 0, result: null };
+    function bsTrophies() { try { const v = JSON.parse(localStorage.getItem(BS_KEY) || "{}"); return v && typeof v === "object" ? v : {}; } catch (e) { return {}; } }
+    function bsFeaturedIdx() { const d = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000); return Math.floor((d + 3) / 7) % BS_BOSSES.length; }
+    function bsFmt(ms) { const s = Math.round(ms / 1000); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
+    function bsTier() { return Math.min(4, bs.boss.base + Math.floor(((bs.boss.hp - bs.hp) / bs.boss.hp) * 3)); }
+    function bsClear() { clearInterval(bs.tick); clearTimeout(bs.timer); bs.tick = 0; bs.timer = 0; }
+    function bsSnd(kind) {
+      if (state.muted) return;
+      sndAfterUnlock(function () {
+        const t = audioCtx.currentTime;
+        if (kind === "hit") { sndTone(500, "square", t, 0.09, 0.2, 1100); sndTone(900, "triangle", t + 0.08, 0.12, 0.2); }
+        else if (kind === "hurt") sndTone(260, "sawtooth", t, 0.28, 0.25, 90);
+        else if (kind === "win") [523, 659, 784, 1047].forEach(function (f, i) { sndTone(f, "triangle", t + i * 0.12, 0.2, 0.22); });
+        else if (kind === "lose") [392, 330, 262].forEach(function (f, i) { sndTone(f, "sine", t + i * 0.16, 0.24, 0.2); });
+      });
+    }
+    function bsMakeQ() {
+      const r = BS_RANGES[bsTier()];
+      let a, b, key, n = 0;
+      do { a = r[0] + Math.floor(Math.random() * (r[1] - r[0] + 1)); b = r[2] + Math.floor(Math.random() * (r[3] - r[2] + 1)); key = Math.min(a, b) * 100 + Math.max(a, b); n++; } while (key === bs.last && n < 12);
+      bs.last = key;
+      if (Math.random() < 0.5) { const t = a; a = b; b = t; }
+      const ans = a * b, pool = [ans + a, ans - a, ans + b, ans - b, ans + 10, ans - 10, ans + 1, ans - 1, a + b, ans + 2, ans - 2], seen = {}, wrong = [];
+      seen[ans] = 1;
+      wzShuffle(pool).forEach(function (v) { if (v > 0 && !seen[v] && wrong.length < 3) { seen[v] = 1; wrong.push(v); } });
+      for (let k = 1; wrong.length < 3; k++) { const v = ans + 3 + k; if (!seen[v]) { seen[v] = 1; wrong.push(v); } }
+      return { a: a, b: b, ans: ans, ch: wzShuffle(wrong.concat([ans])) };
+    }
+    function bsNextQ() {
+      bs.q = bsMakeQ(); bs.picked = null; bs.fb = ""; bs.anim = "";
+      bs.qMs = BS_SECS[bsTier()] * 1000; bs.qEnd = Date.now() + bs.qMs; bs.last2 = Date.now();
+      clearInterval(bs.tick);
+      bs.tick = setInterval(function () {
+        if (location.hash !== "#boss" || bs.view !== "play") { bsClear(); return; }
+        if (bs.picked !== null) return;
+        const now = Date.now(), dt = now - bs.last2; bs.last2 = now;
+        if (document.hidden || dt > 400) { bs.qEnd += dt; bs.paused += dt; return; }
+        const left = bs.qEnd - now, f = Math.max(0, Math.min(1, left / bs.qMs)), bar = document.getElementById("bs-tbar-i");
+        if (bar) { bar.style.width = Math.round(f * 100) + "%"; bar.style.background = f > 0.5 ? "#6dff9a" : f > 0.25 ? "#ffd36a" : "#ff6b6b"; }
+        if (left <= 0) bsAnswer(null);
+      }, 100);
+    }
+    function bsOpen(i) { bsClear(); bs.boss = BS_BOSSES[i]; bs.view = "intro"; render(); try { window.scrollTo(0, 0); } catch (e) {} }
+    function bsStart() { bsClear(); bs.hp = bs.boss.hp; bs.hearts = 3; bs.streak = 0; bs.ko = false; bs.last = 0; bs.t0 = Date.now(); bs.paused = 0; bs.view = "play"; bsNextQ(); render(); try { window.scrollTo(0, 0); } catch (e) {} }
+    function bsAnswer(c) {
+      if (bs.picked !== null || bs.view !== "play") return;
+      const q = bs.q, ok = c === q.ans;
+      bs.picked = c === null ? "timeout" : c;
+      clearInterval(bs.tick); bs.tick = 0;
+      lbPoint(ok, "Boss Battle");
+      if (ok) {
+        bs.hp -= 1; bs.streak += 1; bs.anim = "hit"; bs.fb = bs.hp > 0 ? "Zap! Direct hit!" : "Final zap!"; bsSnd("hit");
+        if (bs.streak % AV_PRIZE_EVERY === 0) setTimeout(coinDrop, 350);
+      } else {
+        bs.hearts -= 1; bs.streak = 0; bs.anim = "hurt"; bs.fb = (c === null ? "Time's up! " : "Oops! ") + q.a + " \u00D7 " + q.b + " = " + q.ans + "."; bsSnd("hurt");
+      }
+      say(ok ? "Hit!" : bs.fb + " You lost a heart.");
+      bs.ko = ok && bs.hp <= 0;
+      render();
+      const over = bs.ko || bs.hearts <= 0;
+      bs.timer = setTimeout(function () {
+        if (location.hash !== "#boss" || bs.view !== "play") return;
+        if (bs.ko) bsWin(); else if (bs.hearts <= 0) { bs.view = "lose"; bsSnd("lose"); render(); try { window.scrollTo(0, 0); } catch (e) {} }
+        else { bsNextQ(); render(); }
+      }, over ? (bs.ko ? 1100 : 1700) : (ok ? 800 : 1800));
+    }
+    function bsWin() {
+      const ms = Date.now() - bs.t0 - bs.paused, tr = bsTrophies(), old = tr[bs.boss.id], first = !old;
+      const feat = BS_BOSSES[bsFeaturedIdx()].id === bs.boss.id, coins = (first ? 5 : 1) * (feat ? 2 : 1);
+      const newBest = !old || ms < old.best;
+      tr[bs.boss.id] = { best: newBest ? ms : old.best, wins: (old ? old.wins : 0) + 1 };
+      try { localStorage.setItem(BS_KEY, JSON.stringify(tr)); } catch (e) {}
+      coinSet(coinGet() + coins); try { coinPillUpdate(); } catch (e) {}
+      bs.result = { ms: ms, first: first, best: newBest, coins: coins, hearts: bs.hearts };
+      bs.view = "win"; bsSnd("win"); say("You beat " + bs.boss.name + "! You got " + coins + " coins.");
+      render(); try { window.scrollTo(0, 0); } catch (e) {}
+    }
+    function bsReset() { bsClear(); bs.view = "pick"; bs.boss = null; bs.picked = null; }
+    function bsSvgIcon() {
+      return '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M8 52C3 36 10 14 32 14s29 22 24 38c-3 6-45 6-48 0z" fill="#ff8a3c" stroke="#6b2400" stroke-width="3" stroke-linejoin="round"/><circle cx="23" cy="33" r="8" fill="#fff" stroke="#6b2400" stroke-width="2"/><circle cx="42" cy="32" r="8" fill="#fff" stroke="#6b2400" stroke-width="2"/><circle cx="25" cy="35" r="3.2" fill="#222"/><circle cx="40" cy="30" r="3.2" fill="#222"/><path d="M24 46q9 8 17 0" stroke="#6b2400" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M54 2l-10 15h7l-5 13 14-17h-8z" fill="#ffe85a" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+    }
+    function bsImg(b, cls, thumb) { return el("img", { src: "assets/boss/" + b.id + (thumb ? "-t" : "") + ".webp", alt: thumb ? "" : b.name, class: cls || "", decoding: "async" }); }
+    function bsCard() {
+      const v = bs.view, card = el("div", { class: "bb-card bs-card bs-" + v });
+      const backTo = v === "pick" ? function () { bsReset(); goPage("menu"); } : function () { bsClear(); bs.view = "pick"; render(); };
+      card.appendChild(el("div", { class: "bb-head" }, [
+        el("button", { type: "button", class: "bb-back", text: "\u2039 Back", onClick: backTo }),
+        el("h2", { class: "bb-title", text: "\uD83D\uDC7E Boss Battle" })
+      ]));
+      const tr = bsTrophies();
+      if (v === "pick") {
+        card.appendChild(el("p", { class: "bs-tag", text: "Zap a boss with multiplication! Lose all 3 hearts and it wins." }));
+        const fi = bsFeaturedIdx(), f = BS_BOSSES[fi];
+        card.appendChild(el("p", { class: "bs-sec", text: "\u2B50 Boss of the week" }));
+        card.appendChild(el("button", { type: "button", class: "bs-feat", "aria-label": "Boss of the week: " + f.name + ". Double coins.", onClick: function () { bsOpen(fi); } }, [
+          bsImg(f, "", true),
+          el("span", { class: "bs-ft" }, [el("span", { class: "bs-badge", text: "Double coins!" }), el("b", { text: f.name }), el("span", { class: "d", text: f.diff + (tr[f.id] ? " \u00B7 Best " + bsFmt(tr[f.id].best) : "") })])
+        ]));
+        card.appendChild(el("p", { class: "bs-sec", text: "More bosses" }));
+        const grid = el("div", { class: "bs-grid" });
+        BS_BOSSES.forEach(function (b, i) {
+          if (i === fi) return;
+          const kids = [bsImg(b, "", true), el("b", { text: b.name }), el("span", { text: b.diff + (tr[b.id] ? " \u00B7 " + bsFmt(tr[b.id].best) : "") })];
+          if (tr[b.id]) kids.push(el("span", { class: "bs-won", "aria-hidden": "true", text: "\uD83C\uDFC6" }));
+          grid.appendChild(el("button", { type: "button", class: "bs-bc", "aria-label": b.name + ", " + b.diff + (tr[b.id] ? ", beaten, best time " + bsFmt(tr[b.id].best) : ""), onClick: function () { bsOpen(i); } }, kids));
+        });
+        card.appendChild(grid);
+        card.appendChild(el("p", { class: "bs-sec", text: "\uD83C\uDFC6 Trophy shelf" }));
+        const shelf = el("div", { class: "bs-shelf", role: "list" });
+        BS_BOSSES.forEach(function (b) {
+          const t = tr[b.id];
+          shelf.appendChild(el("div", { class: "bs-slot" + (t ? "" : " off"), role: "listitem", "aria-label": t ? b.name + " trophy, best " + bsFmt(t.best) : b.name + " trophy, not won yet" }, [bsImg(b, "", true), el("i", { text: t ? "\uD83C\uDFC6" : "?" }), el("span", { text: t ? bsFmt(t.best) : "" })]));
+        });
+        card.appendChild(shelf);
+        return card;
+      }
+      const b = bs.boss;
+      if (v === "intro") {
+        card.appendChild(el("div", { class: "bs-mid" }, [
+          bsImg(b, "big"),
+          el("p", { class: "bs-big", text: b.name }),
+          el("p", { class: "bs-sub", text: b.line }),
+          el("p", { class: "bs-tag", text: b.diff + " \u00B7 " + b.hp + " zaps to win \u00B7 3 hearts" }),
+          el("button", { type: "button", class: "bs-btn", text: "Battle!", onClick: bsStart })
+        ]));
+        return card;
+      }
+      if (v === "win") {
+        const r = bs.result, wrap = el("div", { class: "bs-mid" });
+        const cf = el("div", { class: "bs-cf", "aria-hidden": "true" }), cols = ["#ffd36a", "#ff6b9a", "#6dff9a", "#6fb6ff", "#c58bff", "#ff9a5c"];
+        for (let i = 0; i < 34; i++) cf.appendChild(el("i", { style: "left:" + Math.round(Math.random() * 100) + "%;background:" + cols[i % cols.length] + ";animation-delay:" + (Math.random() * 2).toFixed(2) + "s;animation-duration:" + (2 + Math.random() * 1.6).toFixed(2) + "s" }));
+        card.appendChild(cf);
+        const st = el("div", { class: "bs-stage", style: "height:9rem" }, [bsImg(b, "bs-boss down"), el("span", { class: "bs-dizzy", "aria-hidden": "true", text: "\uD83D\uDCAB" })]);
+        wrap.appendChild(st);
+        wrap.appendChild(el("div", { class: "bs-trophy", "aria-hidden": "true", text: "\uD83C\uDFC6" }));
+        wrap.appendChild(el("p", { class: "bs-big", text: "You beat " + b.name + "!" }));
+        wrap.appendChild(el("p", { class: "bs-sub", text: "Time " + bsFmt(r.ms) + (r.best ? (r.first ? " \u00B7 First trophy!" : " \u00B7 New best time!") : " \u00B7 Best " + bsFmt(bsTrophies()[b.id].best)) }));
+        wrap.appendChild(el("p", { class: "bs-sub", text: "\u2764 " + r.hearts + " of 3 hearts left \u00B7 +" + r.coins + " coin" + (r.coins === 1 ? "" : "s") }));
+        wrap.appendChild(el("div", { class: "bs-acts" }, [
+          el("button", { type: "button", class: "bs-btn", text: "Battle again", onClick: bsStart }),
+          el("button", { type: "button", class: "bs-btn alt", text: "Pick a boss", onClick: function () { bs.view = "pick"; render(); } }),
+          el("button", { type: "button", class: "bs-btn alt", text: "Home", onClick: function () { bsReset(); goPage("menu"); } })
+        ]));
+        card.appendChild(wrap);
+        return card;
+      }
+      if (v === "lose") {
+        card.appendChild(el("div", { class: "bs-mid" }, [
+          bsImg(b, "big"),
+          el("p", { class: "bs-big", text: b.name + " wins this round!" }),
+          el("p", { class: "bs-sub", text: "That was a tough one. The boss has " + bs.hp + " of " + b.hp + " health left. Want to try again?" }),
+          el("div", { class: "bs-acts" }, [
+            el("button", { type: "button", class: "bs-btn", text: "Try again", onClick: bsStart }),
+            el("button", { type: "button", class: "bs-btn alt", text: "Pick a boss", onClick: function () { bs.view = "pick"; render(); } }),
+            el("button", { type: "button", class: "bs-btn alt", text: "Home", onClick: function () { bsReset(); goPage("menu"); } })
+          ])
+        ]));
+        return card;
+      }
+      // play
+      const q = bs.q, answered = bs.picked !== null, ok = answered && bs.picked === q.ans;
+      const hearts = el("span", { class: "bs-hearts", role: "img", "aria-label": "Hearts left: " + bs.hearts });
+      for (let i = 0; i < 3; i++) hearts.appendChild(el("span", { class: i < bs.hearts ? "on" : "off", text: "\u2665" }));
+      card.appendChild(el("div", { class: "bs-top" }, [el("span", { class: "bs-name", text: b.name }), hearts]));
+      card.appendChild(el("div", { class: "bs-hp", role: "progressbar", "aria-label": "Boss health", "aria-valuemin": "0", "aria-valuemax": String(b.hp), "aria-valuenow": String(bs.hp) }, [el("i", { style: "width:" + Math.round((bs.hp / b.hp) * 100) + "%" }), el("span", { text: "Boss health " + bs.hp + " / " + b.hp })]));
+      const stage = el("div", { class: "bs-stage" + (answered && !ok ? " hurt" : "") });
+      stage.appendChild(bsImg(b, "bs-boss" + (answered ? (ok ? (bs.ko ? " down" : " hit") : " lunge") : "") + (bs.ko ? " down" : "")));
+      if (answered && ok) { stage.appendChild(el("span", { class: "bs-zap", "aria-hidden": "true", text: "\u26A1" })); stage.appendChild(el("span", { class: "bs-pop", "aria-hidden": "true", text: "-1" })); }
+      if (answered && !ok) stage.appendChild(el("span", { class: "bs-pop", "aria-hidden": "true", text: "\u2212\u2665" }));
+      if (bs.ko) stage.appendChild(el("span", { class: "bs-dizzy", "aria-hidden": "true", text: "\uD83D\uDCAB" }));
+      card.appendChild(stage);
+      card.appendChild(el("div", { class: "bs-tbar", "aria-hidden": "true" }, [el("i", { id: "bs-tbar-i", style: "width:" + (answered ? "0" : "100") + "%" })]));
+      card.appendChild(el("h3", { class: "bs-q", text: q.a + " \u00D7 " + q.b + " = ?" }));
+      const grid = el("div", { class: "bs-answers", role: "group", "aria-label": "Answers" });
+      q.ch.forEach(function (c) {
+        let cls = "bs-ans";
+        if (answered) { if (c === q.ans) cls += " right"; else if (c === bs.picked) cls += " wrong"; }
+        const bt = el("button", { type: "button", class: cls, text: String(c), onClick: function () { bsAnswer(c); } });
+        if (answered) bt.disabled = true;
+        grid.appendChild(bt);
+      });
+      card.appendChild(grid);
+      card.appendChild(el("p", { class: "bs-fb" + (answered && !ok ? " no" : ""), role: "status", text: bs.fb }));
       return card;
     }
     // ===== Grammar: tabs of quick tap games. No beats or prizes. =====
