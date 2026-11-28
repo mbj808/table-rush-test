@@ -11403,13 +11403,23 @@
     }
     // Returns an SVG string. Head centre (50,42); torso 30..70 x 64..92; feet y~98.
     let avSvgSeq = 0;
+    // Hawaii style: painted WebP layers (assets/avatar/hawaii/) stacked in the same SVG as the other styles. The kid's color tints the aloha shirt.
+    const AV_HW_SPEC = {"head":[23.58,5.24,52.88,51.92],"shirt":[24,55,52,42],"slippers":[28,86,44,20],"lei":[30,54,40,25],"flower":[56.5,11.3,15,13.4],"shaka":[72,50,24.8,27],"surf":[4.2,1,29.5,98]};
+    function avHwImg(n, extra) {
+      const g = AV_HW_SPEC[n], u = "assets/avatar/hawaii/hw-" + n + ".webp";
+      return '<image href="' + u + '" xlink:href="' + u + '" x="' + g[0] + '" y="' + g[1] + '" width="' + g[2] + '" height="' + g[3] + '" preserveAspectRatio="none"' + (extra || "") + '/>';
+    }
+    function avHwTint(id, hex) {
+      const n = parseInt(hex.slice(1), 16), f = function (v) { return (v / 255).toFixed(3); };
+      return '<defs><filter id="' + id + '" color-interpolation-filters="sRGB" x="0" y="0" width="1" height="1"><feColorMatrix type="matrix" values="' + f(n >> 16) + ' 0 0 0 0 0 ' + f((n >> 8) & 255) + ' 0 0 0 0 0 ' + f(n & 255) + ' 0 0 0 0 0 1 0"/></filter></defs>';
+    }
     function avatarSVG(a, opts) {
       // Each picture gets its own gradient id; shared ids make Safari paint the wrong (or no) rainbow when tiles redraw.
       const rb = "avrb" + (++avSvgSeq);
       a = avClean(a);
       opts = opts || {};
       const c = a.color, dk = avShade(c, 0.7), ink = "#2a1d3a";
-      const st = a.style, pix = st === "pixel";
+      const st = a.style, pix = st === "pixel", hw = st === "hawaii";
       const w = a.wear;
       const p = [], M = {};
       // feet
@@ -11418,8 +11428,10 @@
       if (st === "animal" && a.animal === "turtle") p.push('<ellipse cx="50" cy="78" rx="29" ry="21" fill="#3f8a3a"/><path d="M24 70 L30 62 M76 70 L70 62 M22 84 H30 M78 84 H70" stroke="#2f6a2a" stroke-width="2"/>');
       if (st === "dino") p.push('<path d="M31 84 Q14 86 8 70 Q18 80 31 76 Z" fill="' + c + '"/>');
       if (shoe === "rainbow" || w.shirt === "rainbowtee") p.push('<defs><linearGradient id="' + rb + '" x1="0" x2="1"><stop offset="0" stop-color="#ff5a5a"/><stop offset=".33" stop-color="#ffd34e"/><stop offset=".66" stop-color="#5fe07a"/><stop offset="1" stop-color="#5f8cff"/></linearGradient></defs>');
+      if (hw) p.push(avHwTint(rb + "t", c) + '<g transform="rotate(-10 19 50)">' + avHwImg("surf") + "</g>");
       M.sh = p.length;
-      [38, 62].forEach(function (x) {
+      if (hw && !shoe) p.push(avHwImg("slippers"));
+      (hw && !shoe ? [] : [38, 62]).forEach(function (x) {
         if (shoe === "boots" || shoe === "wboots" || shoe === "moonboots") p.push('<rect x="' + (x - 8) + '" y="88" width="16" height="14" rx="4" fill="' + shoeFill + '"/>');
         else if (shoe === "flippers") p.push('<path d="M' + (x - 7) + ' 94 L' + (x - 12) + ' 104 L' + (x + 12) + ' 104 L' + (x + 7) + ' 94 Z" fill="' + shoeFill + '"/>');
         else if (pix) p.push('<rect x="' + (x - 9) + '" y="94" width="18" height="8" fill="' + shoeFill + '"/>');
@@ -11443,7 +11455,8 @@
       if (sh === "ncape") p.push('<path d="M30 62 L16 100 L84 100 L70 62 Z" fill="#5b2a8a"/><path d="M26 64 L22 54 L36 62 M74 64 L78 54 L64 62" fill="#5b2a8a"/>');
       if (sh === "jetpack") p.push('<rect x="17" y="62" width="12" height="26" rx="5" fill="#9aa3b5" stroke="#5a6478" stroke-width="1.5"/><rect x="71" y="62" width="12" height="26" rx="5" fill="#9aa3b5" stroke="#5a6478" stroke-width="1.5"/><path d="M19 88 L23 100 L27 88 Z M73 88 L77 100 L81 88 Z" fill="#ff8a3d"/><path d="M21 88 L23 95 L25 88 Z M75 88 L77 95 L79 88 Z" fill="#ffd34e"/>');
       const trx = pix ? 0 : st === "robot" ? 4 : 12;
-      p.push('<rect x="29" y="62" width="42" height="32" rx="' + trx + '" fill="' + shirtFill + '"/>');
+      if (hw && !sh) p.push(avHwImg("shirt", ' filter="url(#' + rb + 't)"'));
+      else p.push('<rect x="29" y="62" width="42" height="32" rx="' + trx + '" fill="' + shirtFill + '"/>');
       if (sh === "stripes") [68, 76, 84].forEach(function (y) { p.push('<rect x="29" y="' + y + '" width="42" height="4" fill="#e8414f"/>'); });
       if (sh === "stars") [[40, 72], [58, 78], [46, 86]].forEach(function (q) { p.push('<text x="' + q[0] + '" y="' + q[1] + '" font-size="8" fill="#ffd34e" text-anchor="middle">\u2605</text>'); });
       if (sh === "aloha") [[38, 72], [56, 70], [47, 84], [63, 86]].forEach(function (q) { p.push('<circle cx="' + q[0] + '" cy="' + q[1] + '" r="3.4" fill="#ff7ab8"/><circle cx="' + q[0] + '" cy="' + q[1] + '" r="1.3" fill="#ffd34e"/>'); });
@@ -11464,6 +11477,7 @@
       if (sh === "leafvest") p.push('<path d="M29 62 L42 62 L44 94 L29 94 Z M71 62 L58 62 L56 94 L71 94 Z" fill="#3f8a3a"/><path d="M33 70 Q37 66 40 70 Q37 74 33 70 Z M60 80 Q64 76 67 80 Q64 84 60 80 Z" fill="#7ee07a"/><circle cx="50" cy="80" r="1.5" fill="#5a3410"/>');
       if (sh === "lei") [[33, 64, "#ff7ab8"], [39, 69, "#ffd34e"], [45, 72, "#ff5a5a"], [51, 73, "#b47cff"], [57, 71, "#ff7ab8"], [63, 68, "#ffd34e"], [68, 64, "#ff5a5a"]].forEach(function (q) { p.push('<circle cx="' + q[0] + '" cy="' + q[1] + '" r="3.6" fill="' + q[2] + '"/>'); });
       if (st === "robot" && !sh) p.push('<rect x="42" y="70" width="16" height="10" rx="2" fill="' + dk + '"/><circle cx="46" cy="75" r="1.6" fill="#7ef"/><circle cx="54" cy="75" r="1.6" fill="#f7a"/>');
+      if (hw && sh !== "lei") p.push(avHwImg("lei"));
       // head
       M.hd = p.length;
       if (st === "robot") {
@@ -11472,6 +11486,8 @@
       } else if (st === "alien") {
         p.push('<path d="M38 22 L32 6 M62 22 L68 6" stroke="' + dk + '" stroke-width="2.5"/><circle cx="32" cy="6" r="3.6" fill="#b8ff5a"/><circle cx="68" cy="6" r="3.6" fill="#b8ff5a"/>');
         p.push('<ellipse cx="50" cy="40" rx="28" ry="24" fill="' + c + '"/>');
+      } else if (hw) {
+        p.push(avHwImg("head"));
       } else if (pix) {
         p.push('<rect x="28" y="20" width="44" height="42" fill="' + c + '"/><rect x="24" y="26" width="4" height="30" fill="' + c + '"/><rect x="72" y="26" width="4" height="30" fill="' + c + '"/><rect x="28" y="20" width="44" height="6" fill="' + dk + '"/>');
       } else {
@@ -11498,7 +11514,10 @@
         if (st === "buddy" || st === "animal") p.push('<circle cx="35" cy="50" r="3.6" fill="#ff7a9a" opacity=".55"/><circle cx="65" cy="50" r="3.6" fill="#ff7a9a" opacity=".55"/>');
       }
       // hair (behind-the-head parts first would need re-ordering, so long styles hang down the sides instead)
-      if (avHasHair(a) && a.hair !== "none") {
+      if (hw) {
+        if (a.hair === "shaka" || a.hair === "hboth") p.push('<path d="M72 66 Q84 67 85.5 77" stroke="#e2ac7a" stroke-width="7" stroke-linecap="round" fill="none"/>' + avHwImg("shaka"));
+        if (a.hair === "hflower" || a.hair === "hboth") p.push(avHwImg("flower"));
+      } else if (avHasHair(a) && a.hair !== "none") {
         const hc = a.hairColor, top = st === "alien" ? 16 : 17;
         const cap = '<path d="M24 40 Q24 ' + (top - 2) + ' 50 ' + (top - 2) + ' Q76 ' + (top - 2) + ' 76 40 Q68 26 50 26 Q32 26 24 40 Z" fill="' + hc + '"/>';
         if (a.hair === "spiky") p.push('<path d="M25 36 L26 20 L33 25 L37 10 L44 21 L50 6 L56 21 L63 10 L67 25 L74 20 L75 36 Q62 24 50 25 Q38 24 25 36 Z" fill="' + hc + '"/>');
@@ -11587,7 +11606,7 @@
       // hand item: held in the left hand
       M.hn = p.length;
       const hd = w.hand && AV_HAND_ART[w.hand];
-      if (hd) p.push('<g transform="matrix(-1 0 0 1 98 0)">' + hd + '</g><circle cx="22" cy="82" r="5" fill="' + c + '" stroke="rgba(0,0,0,.25)"/>');
+      if (hd) p.push('<g transform="matrix(-1 0 0 1 98 0)">' + hd + '</g><circle cx="22" cy="82" r="5" fill="' + (hw ? "#e2ac7a" : c) + '" stroke="rgba(0,0,0,.25)"/>');
       // opts.only: just one piece (shop cards). Returns the inner markup in a <g>; the page measures and crops it.
       if (opts.only) {
         const rg = { shoes: [M.sh, M.sr], shirt: [M.sr, M.hd], head: [M.hd, M.gl], glasses: [M.gl, M.ht], hat: [M.ht, M.pt], pet: [M.pt, M.hn] }[opts.only];
@@ -11983,7 +12002,7 @@
     }
     function shopItems(tab) {
       if (hdOn()) { const ch = (hdItem(avatar.hd.b) || HD_ITEMS[0]).ch; return HD_ITEMS.filter(function (i) { return i.slot === tab && (tab === "look" || i.ch === ch); }); }
-      if (tab === "look") return AV_LOOK.slice();
+      if (tab === "look") return AV_LOOK.filter(function (i) { return avHairFits(i, avatar); });
       return AV_ITEMS.filter(function (i) { return i.slot === tab && (!i.pack || shopPackOpen(i.pack) || avOwns(i.id)); });
     }
     let ciPick = "", ciSceneId = CI_SCENES[0].id, ciCelebrateUntil = 0, ciTimer = 0;
