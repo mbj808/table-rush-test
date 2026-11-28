@@ -3747,6 +3747,49 @@
     .shp-st.lock { background: rgba(255,255,255,.15); }
     .closet-card.ci-on .shp-stage { display: none; }
     .closet-card.ci-on .shp-wrap { display: block; }
+    /* Avatar shop: solid, high-contrast buttons and tabs over any background theme. */
+    .shp-back, .shp-more, .shp-no {
+      background: #1a1438;
+      color: #fff;
+      border: 2px solid #4b3c7a;
+      box-shadow: 0 2px 0 #0c081c, 0 6px 14px rgba(0,0,0,.35);
+    }
+    .shp-tabs { grid-template-columns: repeat(auto-fill, minmax(4.8rem, 1fr)); overflow: visible; }
+    .shp-tab, .shp-tab.pk, .pz-tab, .closet-opt, .av-tabs .lb-tab, .shp-segb {
+      background: #1a1438;
+      color: #fff;
+      font-weight: 800;
+      border: 2px solid #4b3c7a;
+      box-shadow: 0 2px 0 #0c081c, 0 6px 14px rgba(0,0,0,.35);
+      opacity: 1;
+    }
+    .shp-seg { background: #1a1438; border: 2px solid #4b3c7a; }
+    .shp-segb .n { background: #2a2150; color: #fff; }
+    .shp-tab.on, .shp-tab.pk.on, .pz-tab.on, .closet-opt.on, .av-tabs .lb-tab.on {
+      background: #2b6cff;
+      color: #fff;
+      border-color: #ffe566;
+      box-shadow: 0 0 0 3px #ffe566, 0 6px 14px rgba(0,0,0,.35);
+    }
+    .shp-segb.shop.on {
+      background: #ff9a1f;
+      color: #1a1233;
+      border-color: #ffe566;
+      box-shadow: 0 0 0 3px #ffe566, 0 5px 14px rgba(0,0,0,.35);
+      opacity: 1;
+    }
+    .shp-segb.closet.on {
+      background: #2b6cff;
+      color: #fff;
+      border-color: #ffe566;
+      box-shadow: 0 0 0 3px #ffe566, 0 5px 14px rgba(0,0,0,.35);
+      opacity: 1;
+    }
+    .shp-segb.on .n { background: #fff; color: #1a1233; }
+    .shp-st.lock { background: #1a1438; color: #fff; border: 2px solid #c9c0e8; }
+    .shp-buy.poor, .shp-st.price.poor { filter: none; opacity: 1; background: #3a2a10; color: #ffe566; border-color: #ffe566; }
+    .pz-item.locked > :not(.pz-badge), .closet-opt.locked > :not(.pz-badge) { opacity: .85; }
+    .closet-opts { flex-wrap: wrap; overflow-x: visible; scroll-snap-type: none; }
     /* ===== Color It ===== */
     .ci-card { max-width: 46rem; gap: 10px; }
     .ci-h { margin: 6px 0 0; font: 900 1.25rem/1.2 var(--ui-font); }
