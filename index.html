@@ -4451,6 +4451,8 @@
     .wave-bg .sc-live svg, .wave-bg.night .sc-live svg { display: block !important; position: static !important; left: auto !important; top: auto !important; width: 100% !important; height: 100% !important; min-height: 0 !important; transform: none !important; animation: none !important; opacity: 1 !important; will-change: auto !important; }
     .wave-bg .sc-live .sc-bit { width: 15%; }
     body.sc-on .wave-bg::after { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; background: linear-gradient(180deg, rgba(18,8,40,.42) 0%, rgba(18,8,40,.22) 38%, rgba(18,8,40,.5) 100%); }
+    .sc-bg-toggle { display: block; width: 100%; box-sizing: border-box; margin: 0.45rem 0 0.2rem; padding: 0.55rem 0.7rem; border-radius: 0.9rem; border: 2px solid #ffe566; background: #1a1438; color: #fff; font: 800 0.95rem/1.25 var(--ui-font); cursor: pointer; text-align: center; }
+    .sc-bg-toggle[aria-pressed="true"] { background: #2b6cff; }
     @media (prefers-reduced-motion: reduce) {
       .sc-piece { cursor: pointer; }
       .sc-back:active { transform: none; }
@@ -11066,6 +11068,20 @@
       return { o: o, sky: sky, ground: ground, p: p, on: s.on && custom ? 1 : 0 };
     }
     function scOn() { return !!(avatar && avatar.sc && avatar.sc.on === 1); }
+    function scHasCustom() {
+      return !!(avatar && avatar.sc && (avatar.sc.p.length || avatar.sc.sky !== "sky.day" || avatar.sc.ground !== "g.grass"));
+    }
+    function scToggleLive() {
+      if (scOn()) avatar.sc.on = 0;
+      else {
+        if (!scHasCustom()) { say("Add a piece in My Scene first."); return; }
+        avatar.sc.on = 1;
+      }
+      avatar.made = true;
+      if (typeof avSaveSoon === "function") avSaveSoon();
+      if (typeof scApplyLive === "function") scApplyLive();
+      say(scOn() ? "My Scene is on." : "Game backgrounds are back.");
+    }
     function scOwns(id) { if (id && id.id) id = id.id; const it = scItem(id); return !!(it && (it.free || (avatar.sc && avatar.sc.o.indexOf(id) >= 0))); }
     function scEnsureFilter() {
       if (document.getElementById("sc-stick")) return;
@@ -11101,7 +11117,7 @@
       const bg = document.querySelector(".wave-bg");
       if (!bg) return;
       const here = state.phase === "setup" ? currentPage() : "play";
-      const on = scOn() && here !== "scene" && here !== "closet";
+      const on = scOn() && here !== "scene" && here !== "closet" && here !== "backgrounds";
       document.body.classList.toggle("sc-on", on);
       let live = bg.querySelector(".sc-live");
       if (!on) { if (live) live.remove(); return; }
@@ -11193,6 +11209,11 @@
         stage.appendChild(view);
         tools.innerHTML = "";
         const have = scSel >= 0 && avatar.sc.p[scSel];
+        if (scHasCustom()) {
+          tools.appendChild(el("button", { type: "button", class: "sc-bg-toggle", "aria-pressed": String(scOn()),
+            text: scOn() ? "Showing My Scene" : "Showing game background",
+            onClick: function () { scToggleLive(); paint(); } }));
+        }
         tools.appendChild(el("button", { type: "button", text: "Clear all", onClick: function () {
           scAsk("Are you sure?", "This takes every piece off your scene. Bought pieces stay in your shop, and the regular game backgrounds come back.", function () {
             avatar.sc.p = []; avatar.sc.sky = "sky.day"; avatar.sc.ground = "g.grass"; avatar.sc.on = 0; scSel = -1; saveScene(); paint(); say("Scene cleared.");
@@ -14075,6 +14096,11 @@
         } }));
       });
       card.appendChild(themes);
+      if (scHasCustom()) {
+        card.appendChild(el("button", { type: "button", class: "sc-bg-toggle", "aria-pressed": String(scOn()),
+          text: scOn() ? "My Scene is on — tap to show game backgrounds" : "Tap to show My Scene instead",
+          onClick: function () { scToggleLive(); render(); } }));
+      }
 
       card.appendChild(el("p", { class: "label", text: "Backgrounds" }));
       const grid = el("div", { class: "bg-tiles" });
