@@ -4255,7 +4255,7 @@
     .wz-sub { margin: 0; font: 700 1.15rem/1.3 var(--ui-font); color: #fff; }
     .wz-acts { display: flex; flex-direction: column; gap: 0.55rem; width: 100%; }
     @media (prefers-reduced-motion: reduce) { .wz-stars .pop { animation: none; } .wz-bar i, .wz-book, .wz-ans { transition: none; } }
-    /* ===== Boss Battle (own home button, boss picker, trophy shelf, multiplication fights) ===== */
+    /* ===== Boss Battle (own home button, boss ladder, big hits, boss attacks, enrage) ===== */
     body[data-page="boss"] header h1, body[data-page="boss"] .page-head { display: none; }
     .home-fc-row > .home-bs { background: linear-gradient(135deg, #8dffa6 0%, #19b8a0 52%, #0e6b93 100%); color: #06303a; box-shadow: 0 4px 0 #0a4558, 0 0 16px rgba(40, 220, 190, 0.45), inset 0 1px 0 rgba(255,255,255,0.55); }
     .home-fc-row > .home-bs .hb-label { text-shadow: none; }
@@ -4263,46 +4263,58 @@
     .bs-card { background: rgba(20, 12, 52, 0.84); border: 2px solid rgba(141, 255, 166, 0.4); border-radius: 1.3rem; padding: 0.8rem; box-sizing: border-box; overflow: hidden; position: relative; }
     .bs-tag { margin: 0; text-align: center; font: 700 1.05rem/1.3 var(--ui-font); color: #c9ffd6; }
     .bs-sec { margin: 0.2rem 0 0; font: 800 1.05rem/1.2 var(--ui-font); color: #ffe9a8; }
-    .bs-feat { display: flex; align-items: center; gap: 0.8rem; width: 100%; min-width: 0; padding: 0.7rem; border-radius: 1.2rem; border: 3px solid #ffd36a; background: linear-gradient(135deg, #3a2a86, #1d1250); color: #fff; cursor: pointer; font-family: var(--ui-font); text-align: left; box-shadow: 0 0 18px rgba(255, 211, 106, 0.35); }
-    .bs-feat img { width: 6.6rem; height: 6.6rem; object-fit: contain; flex: 0 0 auto; }
-    .bs-feat .bs-ft { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
-    .bs-feat .bs-badge { align-self: flex-start; font: 900 0.8rem/1 var(--ui-font); background: #ffd36a; color: #3a1800; padding: 0.25rem 0.5rem; border-radius: 1rem; }
-    .bs-feat b { font: 900 1.35rem/1.1 var(--ui-font); overflow-wrap: anywhere; }
-    .bs-feat span.d { font: 600 0.95rem/1.25 var(--ui-font); opacity: 0.9; }
-    .bs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
-    .bs-bc { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; min-width: 0; padding: 0.55rem 0.4rem; border-radius: 1.1rem; border: 2px solid rgba(255,255,255,0.45); background: #1d1736; color: #fff; cursor: pointer; font-family: var(--ui-font); position: relative; }
-    .bs-bc img { width: 5rem; height: 5rem; object-fit: contain; }
-    .bs-bc b { font: 800 1rem/1.15 var(--ui-font); text-align: center; overflow-wrap: anywhere; }
-    .bs-bc span { font: 600 0.8rem/1.2 var(--ui-font); opacity: 0.85; }
-    .bs-bc .bs-won { position: absolute; top: 0.2rem; right: 0.35rem; font-size: 1.2rem; }
-    .bs-bc:active, .bs-feat:active { transform: scale(0.98); }
-    .bs-bc:focus-visible, .bs-feat:focus-visible, .bs-ans:focus-visible, .bs-btn:focus-visible { outline: 3px solid #ffe9a8; outline-offset: 2px; }
-    .bs-shelf { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.3rem; padding: 0.5rem 0.4rem 0.2rem; border-radius: 0.9rem; background: rgba(255,255,255,0.06); border-bottom: 0.45rem solid #8a5a2b; }
-    .bs-slot { display: flex; flex-direction: column; align-items: center; gap: 0.1rem; min-width: 0; text-align: center; color: #fff; font: 700 0.7rem/1.15 var(--ui-font); }
-    .bs-slot img { width: 100%; max-width: 3.6rem; aspect-ratio: 1; object-fit: contain; }
-    .bs-slot.off img { filter: brightness(0) opacity(0.3); }
-    .bs-slot i { font-style: normal; color: #ffd36a; font-size: 0.95rem; }
+    .bs-ladder { display: flex; flex-direction: column; align-items: stretch; }
+    .bs-rung { display: flex; align-items: center; gap: 0.7rem; width: 100%; min-width: 0; padding: 0.55rem 0.7rem; border-radius: 1.1rem; border: 2px solid rgba(255,255,255,0.45); background: #1d1736; color: #fff; cursor: pointer; font-family: var(--ui-font); text-align: left; box-sizing: border-box; }
+    .bs-rung img { width: 3.9rem; height: 3.9rem; object-fit: contain; flex: 0 0 auto; }
+    .bs-rung.locked { cursor: default; opacity: 0.8; }
+    .bs-rung.locked img { filter: brightness(0) opacity(0.35); }
+    .bs-rung.next { border-color: #ffd36a; box-shadow: 0 0 16px rgba(255, 211, 106, 0.4); background: linear-gradient(135deg, #3a2a86, #1d1250); }
+    .bs-rung.done { border-color: #8dffa6; }
+    .bs-rung.final { border-width: 3px; }
+    .bs-rt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 0.15rem; }
+    .bs-rt b { font: 900 1.1rem/1.15 var(--ui-font); overflow-wrap: anywhere; }
+    .bs-rt span { font: 600 0.85rem/1.25 var(--ui-font); opacity: 0.9; }
+    .bs-rs { flex: 0 0 auto; font-size: 1.6rem; }
+    .bs-link { align-self: center; width: 0.45rem; height: 0.9rem; border-radius: 0.2rem; background: rgba(255,255,255,0.25); }
+    .bs-link.on { background: #8dffa6; }
+    .bs-rung:active:not(.locked) { transform: scale(0.98); }
+    .bs-rung:focus-visible, .bs-ans:focus-visible, .bs-btn:focus-visible { outline: 3px solid #ffe9a8; outline-offset: 2px; }
     .bs-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
     .bs-hearts { font-size: 1.6rem; line-height: 1; letter-spacing: 0.1em; white-space: nowrap; }
     .bs-hearts .on { color: #ff4d6d; }
     .bs-hearts .off { color: rgba(255,255,255,0.25); }
+    .bs-hearts .lost { display: inline-block; animation: bs-hlost 0.7s ease-out; }
     .bs-name { font: 900 1.15rem/1.1 var(--ui-font); color: #fff; min-width: 0; overflow-wrap: anywhere; }
     .bs-hp { position: relative; height: 1.35rem; border-radius: 0.7rem; background: rgba(255,255,255,0.18); border: 2px solid rgba(255,255,255,0.55); overflow: hidden; }
-    .bs-hp i { display: block; height: 100%; background: linear-gradient(90deg, #ff4d6d, #ffb347); transition: width 0.35s; }
+    .bs-hp i { display: block; height: 100%; background: linear-gradient(90deg, #ff4d6d, #ffb347); transition: width 0.4s; }
     .bs-hp span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 900 0.8rem/1 var(--ui-font); color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.7); }
-    .bs-stage { position: relative; display: flex; align-items: center; justify-content: center; height: min(30vh, 14rem); min-height: 9rem; border-radius: 1rem; background: radial-gradient(circle at 50% 70%, rgba(141,255,166,0.25), rgba(255,255,255,0.04) 70%); }
-    .bs-boss { max-height: 100%; max-width: 70%; object-fit: contain; }
-    .bs-boss.hit { animation: bs-hit 0.45s ease-out; }
-    .bs-boss.lunge { animation: bs-lunge 0.5s ease-out; }
+    .bs-stage { position: relative; display: flex; align-items: center; justify-content: center; height: min(27vh, 13rem); min-height: 9rem; border-radius: 1rem; overflow: hidden; background: radial-gradient(circle at 50% 70%, rgba(141,255,166,0.25), rgba(255,255,255,0.04) 70%); }
+    .bs-stage.enr { background: radial-gradient(circle at 50% 60%, rgba(255,70,60,0.5), rgba(255,255,255,0.04) 75%); box-shadow: inset 0 0 22px rgba(255, 60, 40, 0.55); }
+    .bs-bw { display: flex; align-items: center; justify-content: center; max-height: 100%; max-width: 72%; }
+    .enr .bs-bw { filter: drop-shadow(0 0 10px #ff3b2a) saturate(1.35); animation: bs-pulse 0.7s ease-in-out infinite alternate; }
+    .bs-boss { max-height: 100%; max-width: 100%; object-fit: contain; display: block; }
+    .bs-boss.hit { animation: bs-hit 0.5s ease-out; }
+    .bs-boss.crit { animation: bs-crit 0.7s ease-out; }
+    .bs-boss.atk { animation: bs-atk 0.95s ease-in-out; }
     .bs-boss.down { transform: rotate(16deg) translateY(8%); filter: saturate(0.45) brightness(0.9); }
-    .bs-stage.hurt { animation: bs-shake 0.4s; }
-    .bs-stage.hurt::after { content: ""; position: absolute; inset: 0; border-radius: 1rem; background: rgba(255, 40, 70, 0.35); animation: bs-fade 0.5s forwards; }
-    .bs-zap { position: absolute; font-size: 4.2rem; line-height: 1; pointer-events: none; animation: bs-zapa 0.5s ease-out forwards; text-shadow: 0 0 14px #ffe85a; }
-    .bs-pop { position: absolute; top: 8%; right: 12%; font: 900 1.8rem/1 var(--ui-font); color: #fff; text-shadow: 0 2px 0 #b01030, 0 0 8px rgba(0,0,0,0.6); pointer-events: none; animation: bs-pope 0.8s ease-out forwards; }
+    .bs-flash { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle, rgba(255,255,255,0.95), rgba(255,240,150,0.5) 45%, rgba(255,255,255,0) 72%); animation: bs-fade 0.45s ease-out forwards; }
+    .bs-flash.red { background: rgba(255, 40, 70, 0.5); animation: bs-fade 0.7s ease-out 0.45s both; }
+    .bs-pt { position: absolute; left: 50%; top: 50%; width: 0.6rem; height: 0.6rem; margin: -0.3rem; border-radius: 50%; pointer-events: none; animation: bs-pt 0.65s ease-out forwards; }
+    .bs-pt.star { border-radius: 0; background: none !important; font-size: 1.2rem; line-height: 1; width: auto; height: auto; color: #fff3a0; }
+    .bs-zap { position: absolute; font-size: 4.4rem; line-height: 1; pointer-events: none; animation: bs-zapa 0.5s ease-out forwards; text-shadow: 0 0 14px #ffe85a; }
+    .bs-dmg { position: absolute; top: 8%; right: 10%; font: 900 2rem/1 var(--ui-font); color: #fff; text-shadow: 0 2px 0 #b01030, 0 0 8px rgba(0,0,0,0.6); pointer-events: none; animation: bs-pope 0.9s ease-out forwards; }
+    .bs-dmg.crit { font-size: 2.8rem; color: #ffe23a; text-shadow: 0 3px 0 #c2410c, 0 0 12px rgba(0,0,0,0.7); }
+    .bs-critpop { position: absolute; top: 6%; left: 50%; transform: translateX(-50%); white-space: nowrap; font: 900 1.7rem/1 var(--ui-font); color: #ffe23a; background: #c2250f; border: 3px solid #fff; border-radius: 0.7rem; padding: 0.15rem 0.6rem; pointer-events: none; animation: bs-pope3 1s ease-out forwards; }
+    .bs-ouch { position: absolute; bottom: 6%; left: 50%; transform: translateX(-50%); white-space: nowrap; font: 900 1.6rem/1 var(--ui-font); color: #fff; text-shadow: 0 2px 0 #b01030, 0 0 8px rgba(0,0,0,0.6); pointer-events: none; animation: bs-pope3 1.2s ease-out 0.4s both; }
+    .bs-banner { position: absolute; left: 0; right: 0; top: 38%; text-align: center; font: 900 2.1rem/1 var(--ui-font); color: #fff; background: rgba(200, 20, 20, 0.88); padding: 0.35rem 0; letter-spacing: 0.08em; text-shadow: 0 2px 0 #5a0000; pointer-events: none; animation: bs-banner 1.6s ease-out forwards; }
+    .bs-vein { position: absolute; top: 8%; left: 18%; font-size: 2.2rem; pointer-events: none; animation: bs-pulse 0.5s ease-in-out infinite alternate; }
     .bs-dizzy { position: absolute; top: 4%; font-size: 2rem; letter-spacing: 0.2em; pointer-events: none; animation: bs-spin 1.2s linear infinite; }
-    .bs-tbar { height: 0.8rem; border-radius: 0.4rem; background: rgba(255,255,255,0.18); overflow: hidden; }
-    .bs-tbar i { display: block; height: 100%; width: 100%; background: #6dff9a; }
+    .bs-atk { position: relative; height: 1.3rem; border-radius: 0.65rem; background: rgba(255,255,255,0.16); border: 2px solid rgba(255,255,255,0.45); overflow: hidden; }
+    .bs-atk i { display: block; height: 100%; width: 0; background: #ffd36a; transition: width 0.1s linear; }
+    .bs-atk.hot i { animation: bs-blink 0.35s steps(2) infinite; }
+    .bs-atk span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 900 0.75rem/1 var(--ui-font); color: #1d1250; letter-spacing: 0.04em; }
     .bs-q { margin: 0; text-align: center; font: 900 2.4rem/1.1 var(--ui-font); color: #fff; text-shadow: 0 2px 3px rgba(0,0,0,0.5); }
+    .bs-tricky { margin: 0; text-align: center; font: 900 0.95rem/1 var(--ui-font); color: #ffb3a8; }
     .bs-answers { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
     .bs-ans { min-width: 0; min-height: 3.6rem; padding: 0.4rem; border-radius: 1.1rem; border: 2px solid rgba(255,255,255,0.5); background: #2a1f66; color: #fff; cursor: pointer; font: 900 1.7rem/1 var(--ui-font); }
     .bs-ans:active { transform: scale(0.97); }
@@ -4320,20 +4332,42 @@
     .bs-mid img.big { max-width: 60%; max-height: 14rem; object-fit: contain; }
     .bs-big { margin: 0; font: 900 1.8rem/1.15 var(--ui-font); color: #ffe9a8; }
     .bs-sub { margin: 0; font: 700 1.1rem/1.3 var(--ui-font); color: #fff; }
+    .bs-unlock { margin: 0; font: 900 1.15rem/1.3 var(--ui-font); color: #8dffa6; }
     .bs-acts { display: flex; flex-direction: column; gap: 0.55rem; width: 100%; }
     .bs-cf { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
     .bs-cf i { position: absolute; top: -8%; width: 0.6rem; height: 0.9rem; border-radius: 0.1rem; animation: bs-fall 2.6s linear infinite; }
     .bs-trophy { font-size: 3rem; animation: bs-pope2 0.7s ease-out both; }
-    @keyframes bs-hit { 0% { transform: translateX(0) scale(1); filter: brightness(1); } 20% { transform: translateX(-8%) scale(0.9); filter: brightness(2.2); } 45% { transform: translateX(7%) scale(0.95); filter: brightness(1.6); } 100% { transform: none; filter: brightness(1); } }
-    @keyframes bs-lunge { 0% { transform: scale(1); } 35% { transform: scale(1.22) translateY(6%); } 100% { transform: scale(1); } }
-    @keyframes bs-shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+    .bs-shk { animation: bs-shake 0.28s; }
+    .bs-shk2 { animation: bs-shake2 0.45s 0.4s; }
+    @keyframes bs-hit { 0% { transform: none; filter: brightness(1); } 15% { transform: translateX(10%) rotate(5deg) scale(0.88); filter: brightness(2.4); } 45% { transform: translateX(-4%) scale(0.96); filter: brightness(1.5); } 100% { transform: none; filter: brightness(1); } }
+    @keyframes bs-crit { 0% { transform: none; filter: brightness(1); } 12% { transform: translateX(18%) rotate(10deg) scale(0.78); filter: brightness(3); } 35% { transform: translateX(-8%) rotate(-4deg) scale(1.02); filter: brightness(1.8); } 60% { transform: translateX(4%) scale(0.94); } 100% { transform: none; filter: brightness(1); } }
+    @keyframes bs-atk { 0% { transform: none; } 38% { transform: scale(0.82) translateY(-6%); filter: brightness(1.3); } 55% { transform: scale(1.45) translateY(12%); filter: brightness(1.5); } 80% { transform: scale(1.1); } 100% { transform: none; filter: none; } }
+    @keyframes bs-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 50% { transform: translateX(4px); } 75% { transform: translateX(-2px); } }
+    @keyframes bs-shake2 { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-8px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(5px); } }
     @keyframes bs-fade { from { opacity: 1; } to { opacity: 0; } }
-    @keyframes bs-zapa { 0% { transform: scale(0.3) rotate(-20deg); opacity: 1; } 60% { transform: scale(1.3) rotate(8deg); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
-    @keyframes bs-pope { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-1.6rem); opacity: 0; } }
+    @keyframes bs-pt { from { transform: translate(0, 0) scale(1); opacity: 1; } to { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; } }
+    @keyframes bs-zapa { 0% { transform: scale(0.3) rotate(-20deg); opacity: 1; } 60% { transform: scale(1.3) rotate(8deg); opacity: 1; } 100% { transform: scale(1.6); opacity: 0; } }
+    @keyframes bs-pope { 0% { transform: translateY(0) scale(0.6); opacity: 0; } 15% { transform: translateY(0) scale(1.2); opacity: 1; } 100% { transform: translateY(-1.8rem); opacity: 0; } }
     @keyframes bs-pope2 { 0% { transform: scale(0.2); opacity: 0; } 70% { transform: scale(1.3); opacity: 1; } 100% { transform: scale(1); } }
+    @keyframes bs-pope3 { 0% { opacity: 0; transform: translateX(-50%) scale(0.5); } 20% { opacity: 1; transform: translateX(-50%) scale(1.2); } 70% { opacity: 1; transform: translateX(-50%) scale(1); } 100% { opacity: 0; transform: translateX(-50%) scale(1); } }
+    @keyframes bs-banner { 0% { transform: scaleY(0.2); opacity: 0; } 15% { transform: scaleY(1.15); opacity: 1; } 25% { transform: scaleY(1); } 80% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes bs-pulse { from { transform: scale(1); } to { transform: scale(1.05); } }
+    @keyframes bs-blink { 50% { background: #ff5a4a; } }
+    @keyframes bs-hlost { 0% { transform: scale(1.8); color: #fff; } 100% { transform: scale(1); } }
     @keyframes bs-spin { from { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } to { transform: rotate(-8deg); } }
     @keyframes bs-fall { to { transform: translateY(125vh) rotate(540deg); } }
-    @media (prefers-reduced-motion: reduce) { .bs-boss.hit, .bs-boss.lunge, .bs-stage.hurt, .bs-zap, .bs-pop, .bs-dizzy, .bs-trophy { animation: none; } .bs-stage.hurt { outline: 4px solid #ff4d6d; } .bs-stage.hurt::after { animation: none; opacity: 0.25; } .bs-cf { display: none; } .bs-hp i, .bs-bc, .bs-ans { transition: none; } .bs-boss.hit { filter: brightness(1.6); } }
+    @media (prefers-reduced-motion: reduce) {
+      .bs-boss.hit, .bs-boss.crit, .bs-boss.atk, .bs-zap, .bs-dizzy, .bs-trophy, .bs-shk, .bs-shk2, .bs-vein, .enr .bs-bw, .bs-hearts .lost, .bs-atk.hot i { animation: none; }
+      .bs-pt, .bs-cf { display: none; }
+      .bs-boss.hit, .bs-boss.crit { filter: brightness(1.8); }
+      .bs-boss.atk { filter: brightness(1.4); transform: scale(1.15); }
+      .bs-flash { animation: bs-fade 0.5s ease-out forwards; }
+      .bs-flash.red { animation: bs-fade 0.8s ease-out forwards; }
+      .bs-dmg, .bs-critpop, .bs-ouch { animation: bs-fade 1.2s ease-in forwards; transform: none; }
+      .bs-critpop, .bs-ouch { transform: translateX(-50%); }
+      .bs-banner { animation: bs-fade 2s ease-in forwards; }
+      .bs-hp i, .bs-atk i, .bs-rung, .bs-ans { transition: none; }
+    }
     body[data-page="hand"] header h1, body[data-page="hand"] .page-head { display: none; }
     .hw-card { max-width: 40rem; margin: 0 auto; color: #fff; display: flex; flex-direction: column; gap: 12px; padding-bottom: 2rem; }
     .hw-bar { position: relative; z-index: 6; display: flex; align-items: center; gap: .5rem; min-height: 56px; }
@@ -11546,6 +11580,7 @@
         hd: hdClean(a.hd, Array.isArray(a.pk) && a.pk.indexOf("hd") >= 0),
         sc: scClean(a.sc),
         ci: ciClean(a.ci),
+        bb: bbClean(a.bb),
         pets: petListClean(a.pets, a.pet),
         pet: (function () {
           const pets = petListClean(a.pets, a.pet);
@@ -11643,6 +11678,7 @@
           hd: Object.assign({}, base.hd, { o: (avatar.hd.o || []).concat(remote.hd.o || []) }),
           sc: Object.assign({}, base.sc || {}, { o: ((avatar.sc && avatar.sc.o) || []).concat((remote.sc && remote.sc.o) || []) }),
           ci: ciMerge(avatar.ci, remote.ci, localNewer),
+          bb: bbMerge(avatar.bb, remote.bb),
           ns: nsMerge(avatar.ns, remote.ns, localNewer),
           snd: sndMerge(avatar.snd, remote.snd, localNewer),
           hw: hwMerge(avatar.hw, remote.hw) }, petAllMerge(avatar.pets, remote.pets, avatar.pet, remote.pet, localNewer)));
@@ -12232,7 +12268,7 @@
         el("button", { type: "button", class: "sim-reset", text: "Reset purchases", onClick: function () {
           const me = LEADERBOARD_URL ? lbMe() : null;
           avConfirm("Reset purchases?", "Removes every bought piece, opened pack, Color It picture, My Pet, name style, and sound pack" + (me ? " for " + me.name + " (also on the TEST sheet)" : " on this device") + ". Coins stay.", function () {
-            avatar.owned = []; avatar.pk = []; avatar.wear = {}; avatar.ci = { o: [], c: {} }; avatar.pet = null; avatar.pets = []; avatar.ns = null; avatar.snd = null; avatar = avClean(avatar); avatar.made = true;
+            avatar.owned = []; avatar.pk = []; avatar.wear = {}; avatar.ci = { o: [], c: {} }; avatar.bb = null; avatar.pet = null; avatar.pets = []; avatar.ns = null; avatar.snd = null; avatar = avClean(avatar); avatar.made = true;
             avSave(); say("Purchases reset."); redo();
           }, "Yes, reset");
         } })
@@ -15204,133 +15240,169 @@
       }
       return card;
     }
-    // ===== Boss Battle: 5 original bosses, multiplication fights. Art in assets/boss/. Trophies and best times stay on this device. =====
+    // ===== Boss Battle: a ladder of 5 original bosses. Beat one to open the next. Progress lives in avatar.bb (short, saved with the kid). =====
+    // bb = { w: "01" (beaten boss numbers), t: [best seconds per boss, 0 = none] }
     const BS_BOSSES = [
-      { id: "lava", name: "Lava Blob", hp: 8, base: 0, diff: "Easy", line: "A wobbly puddle of hot goo. Don't let it get comfy!" },
-      { id: "shark", name: "Sneaky Shark", hp: 10, base: 1, diff: "Medium", line: "Tiptoes in to swipe your snacks." },
-      { id: "cloud", name: "Grumpy Storm Cloud", hp: 10, base: 1, diff: "Medium", line: "Rains on every parade and never says sorry." },
-      { id: "crab", name: "Robot Crab", hp: 12, base: 2, diff: "Hard", line: "A wind-up pincher. Click, clack, zap it back!" },
-      { id: "gecko", name: "Giant Gecko King", hp: 14, base: 2, diff: "Boss level", line: "Rules the wall and is very proud of his crown." }
+      { id: "lava", name: "Lava Blob", hp: 16, base: 0, atk: 10, diff: "Easy", badge: "Lava Tamer", coin: 5, line: "A wobbly puddle of hot goo. Don't let it get comfy!" },
+      { id: "shark", name: "Sneaky Shark", hp: 22, base: 1, atk: 9, diff: "Medium", badge: "Shark Spotter", coin: 8, line: "Tiptoes in to swipe your snacks." },
+      { id: "cloud", name: "Grumpy Storm Cloud", hp: 26, base: 1, atk: 9, diff: "Medium", badge: "Cloud Calmer", coin: 10, line: "Rains on every parade and never says sorry." },
+      { id: "crab", name: "Robot Crab", hp: 32, base: 2, atk: 8, diff: "Hard", badge: "Crab Cracker", coin: 15, line: "A wind-up pincher. Click, clack, zap it back!" },
+      { id: "gecko", name: "Giant Gecko King", hp: 40, base: 3, atk: 8, diff: "Final boss", badge: "Gecko Champion", coin: 25, line: "Rules the wall and is very proud of his crown." }
     ];
-    const BS_SECS = [12, 10, 9, 8, 7];
     const BS_RANGES = [[2, 5, 2, 5], [2, 9, 2, 5], [2, 9, 2, 9], [3, 12, 6, 12], [6, 12, 6, 12]];
-    const BS_KEY = "mf-boss-trophies";
-    const bs = { view: "pick", boss: null, hp: 0, hearts: 3, streak: 0, q: null, picked: null, fb: "", anim: "", ko: false, t0: 0, paused: 0, qEnd: 0, qMs: 0, last: 0, tick: 0, timer: 0, result: null };
-    function bsTrophies() { try { const v = JSON.parse(localStorage.getItem(BS_KEY) || "{}"); return v && typeof v === "object" ? v : {}; } catch (e) { return {}; } }
-    function bsFeaturedIdx() { const d = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000); return Math.floor((d + 3) / 7) % BS_BOSSES.length; }
+    const BS_OLD_KEY = "mf-boss-trophies", BS_HIT = 2, BS_CRIT_MS = 2200, BS_COLS = ["#ffe23a", "#ff9a3c", "#fff3a0", "#ff6b9a", "#8dffa6"];
+    const bs = { view: "ladder", boss: null, i: 0, hp: 0, hearts: 3, streak: 0, q: null, picked: null, fb: "", anim: "", fx: null, ko: false, enraged: false, banner: false, lost: false, t0: 0, paused: 0, qStart: 0, qEnd: 0, qMs: 0, fill: 0, last: 0, last2: 0, tick: 0, timer: 0, result: null, tip: "" };
+    function bbClean(raw) {
+      raw = raw && typeof raw === "object" ? raw : {};
+      let w = ""; for (let i = 0; i < 5; i++) if (String(raw.w || "").indexOf(String(i)) >= 0) w += i;
+      const t = []; for (let i = 0; i < 5; i++) t.push(Math.max(0, Math.min(3599, Math.floor(Number(raw.t && raw.t[i]) || 0))));
+      return { w: w, t: t };
+    }
+    function bbMerge(a, b) {
+      a = bbClean(a); b = bbClean(b);
+      return bbClean({ w: a.w + b.w, t: a.t.map(function (x, i) { return x && b.t[i] ? Math.min(x, b.t[i]) : (x || b.t[i]); }) });
+    }
+    function bsBeaten(i) { return avatar.bb.w.indexOf(String(i)) >= 0; }
+    function bsOpenAt(i) { return i === 0 || bsBeaten(i - 1); }
     function bsFmt(ms) { const s = Math.round(ms / 1000); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
-    function bsTier() { return Math.min(4, bs.boss.base + Math.floor(((bs.boss.hp - bs.hp) / bs.boss.hp) * 3)); }
+    function bsFeaturedIdx() { const d = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000); return Math.floor((d + 3) / 7) % BS_BOSSES.length; }
+    function bsMigrate() {
+      // The first Boss Battle build kept trophies in their own key. Fold them into the kid's save once.
+      try {
+        const raw = localStorage.getItem(BS_OLD_KEY); if (!raw) return;
+        const old = JSON.parse(raw) || {}, cur = bbClean(avatar.bb), add = { w: cur.w, t: cur.t.slice() };
+        BS_BOSSES.forEach(function (b, i) { const o = old[b.id]; if (o && o.best) { add.w += i; const s = Math.max(1, Math.round(o.best / 1000)); if (!add.t[i] || s < add.t[i]) add.t[i] = s; } });
+        avatar.bb = bbClean(add); avatar.made = true; avSaveSoon(); localStorage.removeItem(BS_OLD_KEY);
+      } catch (e) {}
+    }
+    function bsTier() { const p = (bs.boss.hp - bs.hp) / bs.boss.hp; return Math.min(4, bs.boss.base + Math.floor(p * 3)); }
     function bsClear() { clearInterval(bs.tick); clearTimeout(bs.timer); bs.tick = 0; bs.timer = 0; }
     function bsSnd(kind) {
       if (state.muted) return;
       sndAfterUnlock(function () {
         const t = audioCtx.currentTime;
         if (kind === "hit") { sndTone(500, "square", t, 0.09, 0.2, 1100); sndTone(900, "triangle", t + 0.08, 0.12, 0.2); }
-        else if (kind === "hurt") sndTone(260, "sawtooth", t, 0.28, 0.25, 90);
+        else if (kind === "crit") { sndNoise(t, 0.12, 0.25, 1800); sndTone(300, "sawtooth", t, 0.16, 0.25, 1500); [784, 1047, 1568].forEach(function (f, i) { sndTone(f, "triangle", t + 0.1 + i * 0.07, 0.16, 0.22); }); }
+        else if (kind === "atk") { sndTone(140, "sawtooth", t + 0.4, 0.3, 0.3, 70); sndNoise(t + 0.4, 0.15, 0.22, 500); }
+        else if (kind === "enrage") { sndTone(110, "sawtooth", t, 0.5, 0.3, 190); sndTone(165, "square", t + 0.15, 0.4, 0.2, 90); }
         else if (kind === "win") [523, 659, 784, 1047].forEach(function (f, i) { sndTone(f, "triangle", t + i * 0.12, 0.2, 0.22); });
         else if (kind === "lose") [392, 330, 262].forEach(function (f, i) { sndTone(f, "sine", t + i * 0.16, 0.24, 0.2); });
       });
     }
     function bsMakeQ() {
-      const r = BS_RANGES[bsTier()];
+      let tier = bsTier(), mf = false;
+      if (bs.enraged && Math.random() < 0.45) { if (Math.random() < 0.5) mf = true; else tier = Math.min(4, tier + 1); }
+      const r = BS_RANGES[tier];
       let a, b, key, n = 0;
       do { a = r[0] + Math.floor(Math.random() * (r[1] - r[0] + 1)); b = r[2] + Math.floor(Math.random() * (r[3] - r[2] + 1)); key = Math.min(a, b) * 100 + Math.max(a, b); n++; } while (key === bs.last && n < 12);
       bs.last = key;
       if (Math.random() < 0.5) { const t = a; a = b; b = t; }
-      const ans = a * b, pool = [ans + a, ans - a, ans + b, ans - b, ans + 10, ans - 10, ans + 1, ans - 1, a + b, ans + 2, ans - 2], seen = {}, wrong = [];
+      const p = a * b, ans = mf ? b : p, seen = {}, wrong = [];
+      const pool = mf ? [b + 1, b - 1, b + 2, b - 2, a, b + 3, b - 3] : [p + a, p - a, p + b, p - b, p + 10, p - 10, p + 1, p - 1, a + b, p + 2, p - 2];
       seen[ans] = 1;
       wzShuffle(pool).forEach(function (v) { if (v > 0 && !seen[v] && wrong.length < 3) { seen[v] = 1; wrong.push(v); } });
       for (let k = 1; wrong.length < 3; k++) { const v = ans + 3 + k; if (!seen[v]) { seen[v] = 1; wrong.push(v); } }
-      return { a: a, b: b, ans: ans, ch: wzShuffle(wrong.concat([ans])) };
+      return { a: a, b: b, p: p, ans: ans, mf: mf, tricky: mf || tier > bsTier(), ch: wzShuffle(wrong.concat([ans])) };
     }
     function bsNextQ() {
-      bs.q = bsMakeQ(); bs.picked = null; bs.fb = ""; bs.anim = "";
-      bs.qMs = BS_SECS[bsTier()] * 1000; bs.qEnd = Date.now() + bs.qMs; bs.last2 = Date.now();
+      bs.q = bsMakeQ(); bs.picked = null; bs.fb = ""; bs.anim = ""; bs.fx = null; bs.banner = false; bs.lost = false;
+      bs.qMs = Math.round(bs.boss.atk * (bs.enraged ? 0.8 : 1) * 1000); bs.qStart = Date.now(); bs.qEnd = bs.qStart + bs.qMs; bs.last2 = bs.qStart; bs.fill = 0;
       clearInterval(bs.tick);
       bs.tick = setInterval(function () {
         if (location.hash !== "#boss" || bs.view !== "play") { bsClear(); return; }
         if (bs.picked !== null) return;
         const now = Date.now(), dt = now - bs.last2; bs.last2 = now;
-        if (document.hidden || dt > 400) { bs.qEnd += dt; bs.paused += dt; return; }
-        const left = bs.qEnd - now, f = Math.max(0, Math.min(1, left / bs.qMs)), bar = document.getElementById("bs-tbar-i");
-        if (bar) { bar.style.width = Math.round(f * 100) + "%"; bar.style.background = f > 0.5 ? "#6dff9a" : f > 0.25 ? "#ffd36a" : "#ff6b6b"; }
-        if (left <= 0) bsAnswer(null);
+        if (document.hidden || dt > 400) { bs.qEnd += dt; bs.qStart += dt; bs.paused += dt; return; }
+        const f = Math.max(0, Math.min(1, 1 - (bs.qEnd - now) / bs.qMs)), bar = document.getElementById("bs-atk-i");
+        bs.fill = f;
+        if (bar) { bar.style.width = Math.round(f * 100) + "%"; bar.style.background = f > 0.75 ? "#ff5a4a" : f > 0.5 ? "#ff9a3c" : "#ffd36a"; if (bar.parentNode) bar.parentNode.classList.toggle("hot", f > 0.75); }
+        if (f >= 1) bsAnswer(null);
       }, 100);
     }
-    function bsOpen(i) { bsClear(); bs.boss = BS_BOSSES[i]; bs.view = "intro"; render(); try { window.scrollTo(0, 0); } catch (e) {} }
-    function bsStart() { bsClear(); bs.hp = bs.boss.hp; bs.hearts = 3; bs.streak = 0; bs.ko = false; bs.last = 0; bs.t0 = Date.now(); bs.paused = 0; bs.view = "play"; bsNextQ(); render(); try { window.scrollTo(0, 0); } catch (e) {} }
+    function bsOpen(i) { bsClear(); bs.i = i; bs.boss = BS_BOSSES[i]; bs.view = "intro"; render(); try { window.scrollTo(0, 0); } catch (e) {} }
+    function bsStart() { bsClear(); bs.hp = bs.boss.hp; bs.hearts = 3; bs.streak = 0; bs.ko = false; bs.enraged = false; bs.last = 0; bs.t0 = Date.now(); bs.paused = 0; bs.view = "play"; bsNextQ(); render(); try { window.scrollTo(0, 0); } catch (e) {} }
     function bsAnswer(c) {
       if (bs.picked !== null || bs.view !== "play") return;
-      const q = bs.q, ok = c === q.ans;
+      const q = bs.q, ok = c === q.ans, took = Date.now() - bs.qStart;
       bs.picked = c === null ? "timeout" : c;
       clearInterval(bs.tick); bs.tick = 0;
       lbPoint(ok, "Boss Battle");
-      let grew = "";
+      let wait;
       if (ok) {
-        bs.hp -= 1; bs.streak += 1; bs.anim = "hit"; bs.fb = bs.hp > 0 ? "Zap! Direct hit!" : "Final zap!"; bsSnd("hit");
-        grew = petGrowFromFact();
+        const crit = took <= BS_CRIT_MS, dmg = crit ? BS_HIT * 2 : BS_HIT;
+        bs.hp = Math.max(0, bs.hp - dmg); bs.streak += 1; bs.anim = crit ? "crit" : "hit"; bs.fx = { crit: crit, dmg: dmg };
+        bs.fb = bs.hp <= 0 ? "Final blow!" : crit ? "CRITICAL! Double damage!" : "Direct hit!";
+        playTone(true); bsSnd(crit ? "crit" : "hit");
         if (bs.streak % AV_PRIZE_EVERY === 0) setTimeout(coinDrop, 350);
+        const grew = petGrowFromFact(); if (grew) setTimeout(function () { say(grew); }, 900);
+        bs.ko = bs.hp <= 0;
+        wait = bs.ko ? 1400 : 950;
+        if (!bs.enraged && !bs.ko && bs.hp * 2 <= bs.boss.hp) { bs.enraged = true; bs.banner = true; wait = 1800; setTimeout(function () { bsSnd("enrage"); }, 450); }
+        say(crit ? "Critical hit! " + dmg + " damage." : "Hit! " + dmg + " damage.");
       } else {
-        bs.hearts -= 1; bs.streak = 0; bs.anim = "hurt"; bs.fb = (c === null ? "Time's up! " : "Oops! ") + q.a + " \u00D7 " + q.b + " = " + q.ans + "."; bsSnd("hurt");
+        bs.hearts -= 1; bs.streak = 0; bs.anim = "atk"; bs.lost = true;
+        bs.fb = (c === null ? "Too slow! The boss attacked. " : "Oops! The boss hits back. ") + (q.mf ? q.a + " \u00D7 " + q.ans + " = " + q.p : q.a + " \u00D7 " + q.b + " = " + q.p) + ".";
+        playTone(false); bsSnd("atk");
+        wait = 2000;
+        say("The boss attacked! You have " + bs.hearts + " hearts left.");
       }
-      say(ok ? (grew ? "Hit! " + grew : "Hit!") : bs.fb + " You lost a heart.");
-      bs.ko = ok && bs.hp <= 0;
       render();
-      const over = bs.ko || bs.hearts <= 0;
       bs.timer = setTimeout(function () {
         if (location.hash !== "#boss" || bs.view !== "play") return;
-        if (bs.ko) bsWin(); else if (bs.hearts <= 0) { bs.view = "lose"; bsSnd("lose"); render(); try { window.scrollTo(0, 0); } catch (e) {} }
+        if (bs.ko) bsWin();
+        else if (bs.hearts <= 0) { bs.view = "lose"; bsSnd("lose"); render(); try { window.scrollTo(0, 0); } catch (e) {} }
         else { bsNextQ(); render(); }
-      }, over ? (bs.ko ? 1100 : 1700) : (ok ? 800 : 1800));
+      }, wait);
     }
     function bsWin() {
-      const ms = Date.now() - bs.t0 - bs.paused, tr = bsTrophies(), old = tr[bs.boss.id], first = !old;
-      const feat = BS_BOSSES[bsFeaturedIdx()].id === bs.boss.id, coins = (first ? 5 : 1) * (feat ? 2 : 1);
-      const newBest = !old || ms < old.best;
-      tr[bs.boss.id] = { best: newBest ? ms : old.best, wins: (old ? old.wins : 0) + 1 };
-      try { localStorage.setItem(BS_KEY, JSON.stringify(tr)); } catch (e) {}
+      const sec = Math.max(1, Math.round((Date.now() - bs.t0 - bs.paused) / 1000)), i = bs.i, b = bs.boss, first = !bsBeaten(i), bb = bbClean(avatar.bb);
+      const feat = bsFeaturedIdx() === i, coins = (first ? b.coin : 1) * (feat ? 2 : 1), oldBest = bb.t[i], newBest = !oldBest || sec < oldBest;
+      if (first) bb.w = bbClean({ w: bb.w + i }).w;
+      if (newBest) bb.t[i] = Math.min(3599, sec);
+      avatar.bb = bb; avatar.made = true; avSaveSoon();
       coinSet(coinGet() + coins); try { coinPillUpdate(); } catch (e) {}
-      bs.result = { ms: ms, first: first, best: newBest, coins: coins, hearts: bs.hearts };
-      bs.view = "win"; bsSnd("win"); say("You beat " + bs.boss.name + "! You got " + coins + " coins.");
+      bs.result = { sec: sec, first: first, best: newBest, coins: coins, hearts: bs.hearts, unlocked: first && i < BS_BOSSES.length - 1 ? BS_BOSSES[i + 1] : null, champ: first && i === BS_BOSSES.length - 1 };
+      bs.view = "win"; bsSnd("win"); say("You beat " + b.name + "! You got " + coins + " coins.");
       render(); try { window.scrollTo(0, 0); } catch (e) {}
     }
-    function bsReset() { bsClear(); bs.view = "pick"; bs.boss = null; bs.picked = null; }
+    function bsReset() { bsClear(); bs.view = "ladder"; bs.boss = null; bs.picked = null; bs.tip = ""; }
     function bsSvgIcon() {
       return '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M8 52C3 36 10 14 32 14s29 22 24 38c-3 6-45 6-48 0z" fill="#ff8a3c" stroke="#6b2400" stroke-width="3" stroke-linejoin="round"/><circle cx="23" cy="33" r="8" fill="#fff" stroke="#6b2400" stroke-width="2"/><circle cx="42" cy="32" r="8" fill="#fff" stroke="#6b2400" stroke-width="2"/><circle cx="25" cy="35" r="3.2" fill="#222"/><circle cx="40" cy="30" r="3.2" fill="#222"/><path d="M24 46q9 8 17 0" stroke="#6b2400" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M54 2l-10 15h7l-5 13 14-17h-8z" fill="#ffe85a" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>';
     }
     function bsImg(b, cls, thumb) { return el("img", { src: "assets/boss/" + b.id + (thumb ? "-t" : "") + ".webp", alt: thumb ? "" : b.name, class: cls || "", decoding: "async" }); }
+    function bsParticles(stage, crit) {
+      const n = crit ? 22 : 11;
+      for (let k = 0; k < n; k++) {
+        const ang = Math.random() * 6.283, d = 40 + Math.random() * (crit ? 90 : 60), star = crit && k % 3 === 0;
+        stage.appendChild(el("span", { class: "bs-pt" + (star ? " star" : ""), "aria-hidden": "true", text: star ? "\u2726" : "", style: "--dx:" + Math.round(Math.cos(ang) * d) + "px;--dy:" + Math.round(Math.sin(ang) * d) + "px;background:" + BS_COLS[k % BS_COLS.length] }));
+      }
+    }
     function bsCard() {
+      bsMigrate();
       const v = bs.view, card = el("div", { class: "bb-card bs-card bs-" + v });
-      const backTo = v === "pick" ? function () { bsReset(); goPage("menu"); } : function () { bsClear(); bs.view = "pick"; render(); };
+      const backTo = v === "ladder" ? function () { bsReset(); goPage("menu"); } : function () { bsClear(); bs.view = "ladder"; render(); };
       card.appendChild(el("div", { class: "bb-head" }, [
         el("button", { type: "button", class: "bb-back", text: "\u2039 Back", onClick: backTo }),
         el("h2", { class: "bb-title", text: "\uD83D\uDC7E Boss Battle" })
       ]));
-      const tr = bsTrophies();
-      if (v === "pick") {
-        card.appendChild(el("p", { class: "bs-tag", text: "Zap a boss with multiplication! Lose all 3 hearts and it wins." }));
-        const fi = bsFeaturedIdx(), f = BS_BOSSES[fi];
-        card.appendChild(el("p", { class: "bs-sec", text: "\u2B50 Boss of the week" }));
-        card.appendChild(el("button", { type: "button", class: "bs-feat", "aria-label": "Boss of the week: " + f.name + ". Double coins.", onClick: function () { bsOpen(fi); } }, [
-          bsImg(f, "", true),
-          el("span", { class: "bs-ft" }, [el("span", { class: "bs-badge", text: "Double coins!" }), el("b", { text: f.name }), el("span", { class: "d", text: f.diff + (tr[f.id] ? " \u00B7 Best " + bsFmt(tr[f.id].best) : "") })])
-        ]));
-        card.appendChild(el("p", { class: "bs-sec", text: "More bosses" }));
-        const grid = el("div", { class: "bs-grid" });
-        BS_BOSSES.forEach(function (b, i) {
-          if (i === fi) return;
-          const kids = [bsImg(b, "", true), el("b", { text: b.name }), el("span", { text: b.diff + (tr[b.id] ? " \u00B7 " + bsFmt(tr[b.id].best) : "") })];
-          if (tr[b.id]) kids.push(el("span", { class: "bs-won", "aria-hidden": "true", text: "\uD83C\uDFC6" }));
-          grid.appendChild(el("button", { type: "button", class: "bs-bc", "aria-label": b.name + ", " + b.diff + (tr[b.id] ? ", beaten, best time " + bsFmt(tr[b.id].best) : ""), onClick: function () { bsOpen(i); } }, kids));
-        });
-        card.appendChild(grid);
-        card.appendChild(el("p", { class: "bs-sec", text: "\uD83C\uDFC6 Trophy shelf" }));
-        const shelf = el("div", { class: "bs-shelf", role: "list" });
-        BS_BOSSES.forEach(function (b) {
-          const t = tr[b.id];
-          shelf.appendChild(el("div", { class: "bs-slot" + (t ? "" : " off"), role: "listitem", "aria-label": t ? b.name + " trophy, best " + bsFmt(t.best) : b.name + " trophy, not won yet" }, [bsImg(b, "", true), el("i", { text: t ? "\uD83C\uDFC6" : "?" }), el("span", { text: t ? bsFmt(t.best) : "" })]));
-        });
-        card.appendChild(shelf);
+      if (v === "ladder") {
+        const n = BS_BOSSES.filter(function (b, i) { return bsBeaten(i); }).length, fi = bsFeaturedIdx();
+        card.appendChild(el("p", { class: "bs-tag", text: n >= BS_BOSSES.length ? "You beat every boss! Fight any of them again." : "Beat each boss to open the next. " + n + " of " + BS_BOSSES.length + " beaten." }));
+        if (bs.tip) card.appendChild(el("p", { class: "bs-tag", role: "status", style: "color:#ffe39a", text: bs.tip }));
+        const lad = el("div", { class: "bs-ladder" });
+        for (let i = BS_BOSSES.length - 1; i >= 0; i--) {
+          const b = BS_BOSSES[i], done = bsBeaten(i), open = bsOpenAt(i), next = open && !done, best = avatar.bb.t[i];
+          const sub = done ? "\uD83C\uDFC5 " + b.badge + (best ? " \u00B7 Best " + bsFmt(best * 1000) : "") : open ? b.diff + (fi === i ? " \u00B7 \u2B50 Double coins this week" : " \u00B7 Ready to fight!") : "\uD83D\uDD12 Beat " + BS_BOSSES[i - 1].name + " first";
+          const rung = el("button", { type: "button", class: "bs-rung" + (done ? " done" : "") + (next ? " next" : "") + (!open ? " locked" : "") + (i === BS_BOSSES.length - 1 ? " final" : ""),
+            "aria-label": b.name + (i === BS_BOSSES.length - 1 ? ", final boss" : "") + ", " + (done ? "beaten, badge " + b.badge : open ? "ready to fight" : "locked, beat " + BS_BOSSES[i - 1].name + " first"), onClick: function () { if (open) { bs.tip = ""; bsOpen(i); } else { bs.tip = "Beat " + BS_BOSSES[i - 1].name + " to unlock " + b.name + "!"; render(); } } }, [
+            bsImg(b, "", true),
+            el("span", { class: "bs-rt" }, [el("b", { text: (i === BS_BOSSES.length - 1 ? "\uD83D\uDC51 " : "") + b.name }), el("span", { text: sub })]),
+            el("span", { class: "bs-rs", "aria-hidden": "true", text: done ? "\u2705" : open ? "\u25B6" : "\uD83D\uDD12" })
+          ]);
+          lad.appendChild(rung);
+          if (i > 0) lad.appendChild(el("span", { class: "bs-link" + (bsBeaten(i - 1) ? " on" : ""), "aria-hidden": "true" }));
+        }
+        card.appendChild(lad);
         return card;
       }
       const b = bs.boss;
@@ -15339,27 +15411,29 @@
           bsImg(b, "big"),
           el("p", { class: "bs-big", text: b.name }),
           el("p", { class: "bs-sub", text: b.line }),
-          el("p", { class: "bs-tag", text: b.diff + " \u00B7 " + b.hp + " zaps to win \u00B7 3 hearts" }),
+          el("p", { class: "bs-tag", text: b.diff + " \u00B7 3 hearts \u00B7 answer fast for CRITICAL hits!" }),
           el("button", { type: "button", class: "bs-btn", text: "Battle!", onClick: bsStart })
         ]));
         return card;
       }
       if (v === "win") {
-        const r = bs.result, wrap = el("div", { class: "bs-mid" });
-        const cf = el("div", { class: "bs-cf", "aria-hidden": "true" }), cols = ["#ffd36a", "#ff6b9a", "#6dff9a", "#6fb6ff", "#c58bff", "#ff9a5c"];
-        for (let i = 0; i < 34; i++) cf.appendChild(el("i", { style: "left:" + Math.round(Math.random() * 100) + "%;background:" + cols[i % cols.length] + ";animation-delay:" + (Math.random() * 2).toFixed(2) + "s;animation-duration:" + (2 + Math.random() * 1.6).toFixed(2) + "s" }));
+        const r = bs.result, wrap = el("div", { class: "bs-mid" }), cols = ["#ffd36a", "#ff6b9a", "#6dff9a", "#6fb6ff", "#c58bff", "#ff9a5c"];
+        const cf = el("div", { class: "bs-cf", "aria-hidden": "true" });
+        for (let i = 0; i < (r.champ ? 60 : 34); i++) cf.appendChild(el("i", { style: "left:" + Math.round(Math.random() * 100) + "%;background:" + cols[i % cols.length] + ";animation-delay:" + (Math.random() * 2).toFixed(2) + "s;animation-duration:" + (2 + Math.random() * 1.6).toFixed(2) + "s" }));
         card.appendChild(cf);
-        const st = el("div", { class: "bs-stage", style: "height:9rem" }, [bsImg(b, "bs-boss down"), el("span", { class: "bs-dizzy", "aria-hidden": "true", text: "\uD83D\uDCAB" })]);
-        wrap.appendChild(st);
-        wrap.appendChild(el("div", { class: "bs-trophy", "aria-hidden": "true", text: "\uD83C\uDFC6" }));
-        wrap.appendChild(el("p", { class: "bs-big", text: "You beat " + b.name + "!" }));
-        wrap.appendChild(el("p", { class: "bs-sub", text: "Time " + bsFmt(r.ms) + (r.best ? (r.first ? " \u00B7 First trophy!" : " \u00B7 New best time!") : " \u00B7 Best " + bsFmt(bsTrophies()[b.id].best)) }));
-        wrap.appendChild(el("p", { class: "bs-sub", text: "\u2764 " + r.hearts + " of 3 hearts left \u00B7 +" + r.coins + " coin" + (r.coins === 1 ? "" : "s") }));
-        wrap.appendChild(el("div", { class: "bs-acts" }, [
-          el("button", { type: "button", class: "bs-btn", text: "Battle again", onClick: bsStart }),
-          el("button", { type: "button", class: "bs-btn alt", text: "Pick a boss", onClick: function () { bs.view = "pick"; render(); } }),
-          el("button", { type: "button", class: "bs-btn alt", text: "Home", onClick: function () { bsReset(); goPage("menu"); } })
-        ]));
+        wrap.appendChild(el("div", { class: "bs-stage", style: "height:9rem" }, [el("div", { class: "bs-bw" }, [bsImg(b, "bs-boss down")]), el("span", { class: "bs-dizzy", "aria-hidden": "true", text: "\uD83D\uDCAB" })]));
+        wrap.appendChild(el("div", { class: "bs-trophy", "aria-hidden": "true", text: r.champ ? "\uD83D\uDC51" : "\uD83C\uDFC6" }));
+        wrap.appendChild(el("p", { class: "bs-big", text: r.champ ? "You are the Boss Battle champion!" : "You beat " + b.name + "!" }));
+        if (r.first) wrap.appendChild(el("p", { class: "bs-unlock", text: "\uD83C\uDFC5 New badge: " + b.badge + "!" }));
+        if (r.unlocked) wrap.appendChild(el("p", { class: "bs-unlock", text: "\uD83D\uDD13 Unlocked: " + r.unlocked.name + "!" }));
+        wrap.appendChild(el("p", { class: "bs-sub", text: "Time " + bsFmt(r.sec * 1000) + (r.best && !r.first ? " \u00B7 New best time!" : "") + " \u00B7 \u2764 " + r.hearts + " of 3 left" }));
+        wrap.appendChild(el("p", { class: "bs-sub", text: "+" + r.coins + " coin" + (r.coins === 1 ? "" : "s") + (r.first ? " first-win reward" : "") }));
+        const acts = [];
+        if (r.unlocked) acts.push(el("button", { type: "button", class: "bs-btn", text: "Next boss \u203A", onClick: function () { bsOpen(bs.i + 1); } }));
+        acts.push(el("button", { type: "button", class: "bs-btn" + (r.unlocked ? " alt" : ""), text: "Battle again", onClick: bsStart }));
+        acts.push(el("button", { type: "button", class: "bs-btn alt", text: "Boss ladder", onClick: function () { bs.view = "ladder"; render(); } }));
+        acts.push(el("button", { type: "button", class: "bs-btn alt", text: "Home", onClick: function () { bsReset(); goPage("menu"); } }));
+        wrap.appendChild(el("div", { class: "bs-acts" }, acts));
         card.appendChild(wrap);
         return card;
       }
@@ -15367,10 +15441,10 @@
         card.appendChild(el("div", { class: "bs-mid" }, [
           bsImg(b, "big"),
           el("p", { class: "bs-big", text: b.name + " wins this round!" }),
-          el("p", { class: "bs-sub", text: "That was a tough one. The boss has " + bs.hp + " of " + b.hp + " health left. Want to try again?" }),
+          el("p", { class: "bs-sub", text: "That was a tough one! The boss has " + bs.hp + " of " + b.hp + " health left. You can do it. Try again?" }),
           el("div", { class: "bs-acts" }, [
             el("button", { type: "button", class: "bs-btn", text: "Try again", onClick: bsStart }),
-            el("button", { type: "button", class: "bs-btn alt", text: "Pick a boss", onClick: function () { bs.view = "pick"; render(); } }),
+            el("button", { type: "button", class: "bs-btn alt", text: "Boss ladder", onClick: function () { bs.view = "ladder"; render(); } }),
             el("button", { type: "button", class: "bs-btn alt", text: "Home", onClick: function () { bsReset(); goPage("menu"); } })
           ])
         ]));
@@ -15378,18 +15452,32 @@
       }
       // play
       const q = bs.q, answered = bs.picked !== null, ok = answered && bs.picked === q.ans;
+      if (answered && ok) card.classList.add("bs-shk"); else if (answered) card.classList.add("bs-shk2");
       const hearts = el("span", { class: "bs-hearts", role: "img", "aria-label": "Hearts left: " + bs.hearts });
-      for (let i = 0; i < 3; i++) hearts.appendChild(el("span", { class: i < bs.hearts ? "on" : "off", text: "\u2665" }));
-      card.appendChild(el("div", { class: "bs-top" }, [el("span", { class: "bs-name", text: b.name }), hearts]));
-      card.appendChild(el("div", { class: "bs-hp", role: "progressbar", "aria-label": "Boss health", "aria-valuemin": "0", "aria-valuemax": String(b.hp), "aria-valuenow": String(bs.hp) }, [el("i", { style: "width:" + Math.round((bs.hp / b.hp) * 100) + "%" }), el("span", { text: "Boss health " + bs.hp + " / " + b.hp })]));
-      const stage = el("div", { class: "bs-stage" + (answered && !ok ? " hurt" : "") });
-      stage.appendChild(bsImg(b, "bs-boss" + (answered ? (ok ? (bs.ko ? " down" : " hit") : " lunge") : "") + (bs.ko ? " down" : "")));
-      if (answered && ok) { stage.appendChild(el("span", { class: "bs-zap", "aria-hidden": "true", text: "\u26A1" })); stage.appendChild(el("span", { class: "bs-pop", "aria-hidden": "true", text: "-1" })); }
-      if (answered && !ok) stage.appendChild(el("span", { class: "bs-pop", "aria-hidden": "true", text: "\u2212\u2665" }));
+      for (let i = 0; i < 3; i++) hearts.appendChild(el("span", { class: i < bs.hearts ? "on" : "off" + (bs.lost && i === bs.hearts ? " lost" : ""), text: "\u2665" }));
+      card.appendChild(el("div", { class: "bs-top" }, [el("span", { class: "bs-name", text: b.name + (bs.enraged ? " \uD83D\uDCA2" : "") }), hearts]));
+      card.appendChild(el("div", { class: "bs-hp", role: "progressbar", "aria-label": "Boss health", "aria-valuemin": "0", "aria-valuemax": String(b.hp), "aria-valuenow": String(bs.hp) }, [el("i", { style: "width:" + Math.round((bs.hp / b.hp) * 100) + "%" }), el("span", { text: (bs.enraged ? "ENRAGED \u00B7 " : "") + "Boss health " + bs.hp + " / " + b.hp })]));
+      const stage = el("div", { class: "bs-stage" + (bs.enraged ? " enr" : "") });
+      stage.appendChild(el("div", { class: "bs-bw" }, [bsImg(b, "bs-boss" + (bs.ko ? " down" : bs.anim && answered ? " " + bs.anim : ""))]));
+      if (bs.enraged) stage.appendChild(el("span", { class: "bs-vein", "aria-hidden": "true", text: "\uD83D\uDCA2" }));
+      if (answered && ok) {
+        stage.appendChild(el("div", { class: "bs-flash", "aria-hidden": "true" }));
+        bsParticles(stage, bs.fx.crit);
+        stage.appendChild(el("span", { class: "bs-zap", "aria-hidden": "true", text: bs.fx.crit ? "\uD83D\uDCA5" : "\u26A1" }));
+        stage.appendChild(el("span", { class: "bs-dmg" + (bs.fx.crit ? " crit" : ""), "aria-hidden": "true", text: "-" + bs.fx.dmg }));
+        if (bs.fx.crit) stage.appendChild(el("span", { class: "bs-critpop", "aria-hidden": "true", text: "CRITICAL!" }));
+      }
+      if (answered && !ok) {
+        stage.appendChild(el("div", { class: "bs-flash red", "aria-hidden": "true" }));
+        stage.appendChild(el("span", { class: "bs-ouch", "aria-hidden": "true", text: "OUCH! \u2212\u2665" }));
+      }
       if (bs.ko) stage.appendChild(el("span", { class: "bs-dizzy", "aria-hidden": "true", text: "\uD83D\uDCAB" }));
+      if (bs.banner) { stage.appendChild(el("div", { class: "bs-banner", role: "status", text: "ENRAGED!" })); }
       card.appendChild(stage);
-      card.appendChild(el("div", { class: "bs-tbar", "aria-hidden": "true" }, [el("i", { id: "bs-tbar-i", style: "width:" + (answered ? "0" : "100") + "%" })]));
-      card.appendChild(el("h3", { class: "bs-q", text: q.a + " \u00D7 " + q.b + " = ?" }));
+      const af = answered ? bs.fill : 0;
+      card.appendChild(el("div", { class: "bs-atk", "aria-hidden": "true" }, [el("i", { id: "bs-atk-i", style: "width:" + Math.round(af * 100) + "%" }), el("span", { text: "\u26A0 BOSS ATTACK" })]));
+      if (q.tricky) card.appendChild(el("p", { class: "bs-tricky", text: "\uD83D\uDCA2 Tricky one!" }));
+      card.appendChild(el("h3", { class: "bs-q", text: q.mf ? q.a + " \u00D7 ? = " + q.p : q.a + " \u00D7 " + q.b + " = ?" }));
       const grid = el("div", { class: "bs-answers", role: "group", "aria-label": "Answers" });
       q.ch.forEach(function (c) {
         let cls = "bs-ans";
