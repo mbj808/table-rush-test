@@ -3573,13 +3573,7 @@
     .pet-rug { position: absolute; z-index: 2; left: 12%; right: 12%; bottom: 8%; height: 22%; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #ffb0bc, #e23b5a 62%, #a01838); box-shadow: inset 0 0 0 8px #ffe08a, 0 8px 0 rgba(80,30,20,.12); }
     .pet-bed { position: absolute; z-index: 2; left: 4%; bottom: 8%; width: 28%; height: 22%; border-radius: 18px 18px 12px 12px; background: linear-gradient(#fff, #d5e4ff 55%, #b9c9ef); border: 3px solid #7f9ad4; box-shadow: inset 0 8px 10px rgba(255,255,255,.8), 0 6px 0 rgba(80,40,20,.12); }
     .pet-bed::after { content: ""; position: absolute; left: 8%; top: 16%; width: 38%; height: 42%; border-radius: 8px; background: #ffb3c7; }
-    .pet-toys { position: absolute; z-index: 2; right: 6%; bottom: 14%; width: 28%; height: 24%; }
-    .pet-toys i { position: absolute; display: block; border-radius: 50%; }
-    .pet-toys i:nth-child(1) { width: 28px; height: 28px; left: 0; bottom: 0; background: radial-gradient(circle at 35% 35%, #fff, #5b8cff); }
-    .pet-toys i:nth-child(2) { width: 22px; height: 22px; right: 0; bottom: 4px; background: radial-gradient(circle at 35% 35%, #fff, #ff5a7a); }
-    .pet-toys i:nth-child(3) { width: 0; height: 0; left: 30%; bottom: 18px; border-left: 12px solid transparent; border-right: 12px solid transparent; border-bottom: 20px solid #7ee07a; }
-    .pet-ball { position: absolute; z-index: 3; bottom: 18%; width: 28px; height: 28px; margin-left: -14px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, #ff5a3c 60%, #c42020); box-shadow: 0 4px 0 rgba(0,0,0,.15); }
-    .pet-fig { position: absolute; left: 50%; bottom: 10%; transform: translateX(-50%); border: 0; background: transparent; padding: 0; cursor: pointer; z-index: 3; touch-action: manipulation; }
+    .pet-fig { position: absolute; left: 50%; bottom: 10%; transform: translateX(-50%); border: 0; background: transparent; padding: 0; z-index: 3; pointer-events: none; }
     .pet-fig .pet-art { display: block; width: var(--pw, 168px); height: auto; position: relative; }
     .pet-fig .pet-art img { display: block; width: 100%; height: auto; filter: drop-shadow(0 8px 6px rgba(80,40,10,.25)); transform-origin: 50% 80%; }
     .pet-fig:not(.egg):not(.asleep) .pet-art img { animation: pet-squash 4.4s ease-in-out infinite; }
@@ -3604,18 +3598,10 @@
     @keyframes pet-wiggle { 0%, 100% { transform: translateX(-50%) rotate(0); } 25% { transform: translateX(-50%) rotate(-8deg); } 75% { transform: translateX(-50%) rotate(8deg); } }
     .pet-boop { animation: pet-boop .45s ease; }
     @keyframes pet-boop { 0% { transform: translateX(-50%) scale(1); } 35% { transform: translateX(-50%) translateY(-14px) scale(1.05, .92); } 100% { transform: translateX(-50%); } }
-    .pet-ghost { position: fixed; z-index: 80; width: 54px; height: 54px; margin: -27px 0 0 -27px; display: grid; place-items: center; font-size: 2rem; pointer-events: none; filter: drop-shadow(0 6px 4px rgba(0,0,0,.3)); }
-    .pet-plays, .pet-decor { display: flex; flex-wrap: wrap; gap: 8px; }
-    .pet-plays button, .pet-decor button { flex: 1 1 7.5rem; min-width: 0; min-height: 52px; border-radius: 16px; border: 3px solid rgba(255,255,255,.7); background: rgba(255,255,255,.16); color: #fff; font: 800 1rem/1.15 var(--ui-font); cursor: pointer; }
-    .pet-decor button.on { background: #7ee07a; color: #143018; border-color: #e8ffe8; }
     .pet-name { margin: 0; text-align: center; font: 900 1.6rem/1.1 var(--ui-font); }
     .pet-stage { margin: 0; text-align: center; font: 800 1.05rem/1.2 var(--ui-font); color: #ffe58a; }
     .pet-barline { height: 18px; border-radius: 999px; background: rgba(0,0,0,.35); overflow: hidden; border: 2px solid rgba(255,255,255,.35); }
     .pet-barline span { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #7ee07a, #ffe14a); }
-    .pet-heart span { background: linear-gradient(90deg, #ff7ab8, #e23b4a); }
-    .pet-acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    .pet-act { min-height: 64px; padding: 8px 6px; border-radius: 16px; border: 3px solid #fff3c2; background: linear-gradient(#fff6d0, #ffc24a); color: #3a2400; font: 900 1rem/1.15 var(--ui-font); cursor: pointer; }
-    .pet-act small { display: block; font-size: .95rem; }
     .pet-rename, .pet-swap { align-self: center; min-height: 48px; padding: 0 16px; border-radius: 999px; border: 2px solid rgba(255,255,255,.5); background: transparent; color: #fff; font: 800 1rem/1 var(--ui-font); cursor: pointer; }
     .pet-namebox { display: flex; flex-wrap: wrap; gap: 8px; }
     .pet-namebox input { flex: 1 1 10rem; min-width: 0; min-height: 52px; border-radius: 14px; border: 3px solid #ffe58a; padding: 0 12px; font: 800 1.15rem/1 var(--ui-font); color: #1a120c; }
@@ -9153,7 +9139,7 @@
       q.attempted += 1;
       // Timed rounds have their own board and never change regular points.
       buddyMood(right ? "hop" : "shake");
-      if (right) q.correct += 1;
+      if (right) { q.correct += 1; const grew = petGrowFromFact(); if (grew) setTimeout(function () { say(grew); }, 800); }
       else {
         q.mistakes += 1;
         const pen = (q.mode === "all" ? QUIZ_ALL_PENALTY_S : QUIZ_WRONG_PENALTY_S) * 1000;
@@ -11387,7 +11373,7 @@
       });
       return '<svg class="ci-svg" viewBox="0 0 360 270" role="img" aria-label="' + scene.name + '">' + ciDefs(uid, thumb) + body + (scene.ink || "") + '<g class="ci-nums">' + nums + "</g></svg>";
     }
-    // My Pet. Food and treats spend coins toward the next stage ($5 each). Toys and room decor do not. Old growth points are mapped onto these stages.
+    // My Pet. Kids hatch, grow, and name a pet. Growth is +1 per correct answer in fact practice, timed facts, Say It, and Boss Battle. Food, toys, and pet games were removed. Old joy, room, and food fields in a save are kept but ignored.
     const PETS = [{ id: "pup", name: "Puppy" }, { id: "kit", name: "Kitten" }, { id: "dra", name: "Dragon" }, { id: "tur", name: "Turtle" }, { id: "bun", name: "Bunny" }, { id: "uni", name: "Unicorn" }, { id: "pan", name: "Panda" }, { id: "pen", name: "Penguin" }, { id: "fox", name: "Fox" }, { id: "owl", name: "Owl" }, { id: "din", name: "Dino" }, { id: "mon", name: "Monkey" }, { id: "koa", name: "Koala" }, { id: "lio", name: "Lion" }, { id: "axo", name: "Axolotl" }, { id: "sha", name: "Baby Shark" }];
     const PET_EGG_COST = 5;
     const PET_STAGES = [{ at: 0, name: "Egg" }, { at: 5, name: "Baby" }, { at: 10, name: "Kid" }, { at: 15, name: "Teen" }, { at: 20, name: "Grown-up" }];
@@ -11414,14 +11400,8 @@
       p = p && typeof p === "object" ? p : {};
       const kind = petKind(p.kind) ? p.kind : "";
       const sp = p.sp == null || p.sp === "" ? petFromOld(p.g) : Math.max(0, Math.min(80, Math.floor(Number(p.sp) || 0)));
-      let joy = Math.max(0, Math.min(100, Math.floor(p.joy == null || p.joy === "" ? 80 : Number(p.joy) || 0)));
-      let joyAt = Math.max(0, Math.floor(Number(p.joyAt) || 0));
-      const now = Date.now();
-      if (!joyAt) joyAt = now;
-      else {
-        const drop = Math.floor((Math.max(0, now - joyAt) / 86400000) * 25);
-        if (drop) { joy = Math.max(0, joy - drop); joyAt = joyAt + Math.floor(drop * 86400000 / 25); }
-      }
+      const joy = Math.max(0, Math.min(100, Math.floor(p.joy == null || p.joy === "" ? 80 : Number(p.joy) || 0)));
+      const joyAt = Math.max(0, Math.floor(Number(p.joyAt) || 0));
       let name = String(p.name || "").replace(/\s+/g, " ").trim().slice(0, 12);
       if (petBad(name)) name = "";
       const room = [];
@@ -11494,12 +11474,11 @@
       return s + "</svg>";
     }
     function petSVG(pet, size) {
-      const sp = pet.sp || 0, stage = petStage(sp), sleepy = (pet.joy || 0) < 35;
+      const sp = pet.sp || 0, stage = petStage(sp);
       const src = petImgSrc(pet.kind || "pup", stage);
       petPreloadSrc(src);
-      const z = (sleepy && stage > 0) ? '<span class="pet-zzz" aria-hidden="true">z<span>z</span></span>' : "";
       const cracks = stage === 0 ? petCrackSVG(sp) : "";
-      return '<span class="pet-art" style="width:' + size + 'px"><img src="' + src + '" alt="" width="' + size + '" draggable="false">' + cracks + z + "</span>";
+      return '<span class="pet-art" style="width:' + size + 'px"><img src="' + src + '" alt="" width="' + size + '" draggable="false">' + cracks + "</span>";
     }
     const NS_COLORS = [
       { id: "red", name: "Red", hex: "#ff5a6a", cost: 10 }, { id: "blue", name: "Blue", hex: "#8ec5ff", cost: 10 },
@@ -13066,10 +13045,8 @@
       say("Hi, " + name + "!");
       render();
     }
-    let petDragged = false, petBall = null, petHelloAt = 0, petChompUntil = 0;
+    let petHelloAt = 0;
     function petBack() {
-      petDragged = false;
-      const ghost = document.getElementById("pet-ghost"); if (ghost) ghost.remove();
       if (petPicking || !avatar.pet || !avatar.pet.kind) {
         petPicking = false;
         petGoHome();
@@ -13080,9 +13057,7 @@
       render();
     }
     function petGoHome() {
-      petDragged = false;
       petPicking = false;
-      const ghost = document.getElementById("pet-ghost"); if (ghost) ghost.remove();
       if (location.hash !== "#menu") location.hash = "#menu";
       // iOS sometimes drops hashchange when the same tap also starts audio. Paint home anyway.
       setTimeout(function () {
@@ -13110,89 +13085,38 @@
       else       if (name === "fanfare") { [523, 659, 784, 1046].forEach(function (f, i) { beep(f, 0.2, "triangle", 0.1, i * 0.12); }); }
       });
     }
-    function petJoy(n) {
-      avatar.pet.joy = Math.min(100, avatar.pet.joy + n);
-      avatar.pet.joyAt = Date.now();
-      petRemember();
-      avatar.made = true;
-      avSaveSoon();
-      const bar = document.querySelector(".pet-heart span");
-      if (bar) bar.style.width = avatar.pet.joy + "%";
-    }
-    function petCare(type) {
-      const spec = { food: [1, 1, 14, "food"], treat: [5, 5, 28, "a treat"], toy: [2, 0, 20, "a toy"] }[type];
-      if (!spec || !avatar.pet.kind) return;
-      if (coinGet() < spec[0]) { say("You need $" + spec[0] + " for " + spec[3] + ". You have $" + coinGet() + "."); return; }
+    function petGrow(n) {
+      if (!avatar.pet || !avatar.pet.kind) return "";
+      n = Math.max(0, Math.floor(Number(n) || 0));
+      if (!n) return "";
       const before = petStage(avatar.pet.sp);
-      if (!coinSpend(spec[0])) return;
-      avatar.pet.sp = Math.min(80, avatar.pet.sp + spec[1]);
-      avatar.pet.joy = Math.min(100, avatar.pet.joy + spec[2]);
-      avatar.pet.joyAt = Date.now();
+      if (before >= PET_STAGES.length - 1) return "";
+      avatar.pet.sp = Math.min(80, avatar.pet.sp + n);
       const after = petStage(avatar.pet.sp);
       petRemember();
       avatar.made = true;
       avSaveSoon();
-      petSound(spec[1] ? "munch" : "chirp");
       if (after > before) {
         petPopName = before === 0 ? "Hatched" : PET_STAGES[after].name;
         petPopUntil = Date.now() + (before === 0 ? 1800 : 1600);
         if (!avatar.pet.name) petNaming = true;
-        petSound("fanfare");
-        say((avatar.pet.name ? avatar.pet.name + " is a " : "Your pet is a ") + PET_STAGES[after].name + "!");
-      } else { petChompUntil = Date.now() + 700; say(spec[1] ? "Yum!" : "Wee!"); }
-      render();
-    }
-    function petBindDrag(btn, type) {
-      let drag = null;
-      function move(ev) {
-        if (!drag || ev.pointerId !== drag.id) return;
-        if (Math.abs(ev.clientX - drag.x) + Math.abs(ev.clientY - drag.y) < 12) return;
-        drag.moved = true;
-        let ghost = document.getElementById("pet-ghost");
-        if (!ghost) { ghost = el("div", { id: "pet-ghost", class: "pet-ghost", text: type === "treat" ? "\uD83C\uDF6A" : "\uD83C\uDF56" }); document.body.appendChild(ghost); }
-        ghost.style.left = ev.clientX + "px"; ghost.style.top = ev.clientY + "px";
+        return (avatar.pet.name ? avatar.pet.name + " is a " : "Your pet is a ") + PET_STAGES[after].name + "!";
       }
-      function up(ev) {
-        if (!drag || ev.pointerId !== drag.id) return;
-        const moved = drag.moved;
-        drag = null;
-        window.removeEventListener("pointermove", move);
-        window.removeEventListener("pointerup", up);
-        window.removeEventListener("pointercancel", up);
-        const ghost = document.getElementById("pet-ghost"); if (ghost) ghost.remove();
-        if (!moved) return;
-        petDragged = true;
-        const hit = document.elementFromPoint(ev.clientX, ev.clientY);
-        if (hit && hit.closest && hit.closest(".pet-back")) { petBack(); return; }
-        if (hit && hit.closest && hit.closest(".pet-room")) petCare(type);
-      }
-      btn.addEventListener("pointerdown", function (ev) {
-        if (ev.button > 0) return;
-        drag = { x: ev.clientX, y: ev.clientY, moved: false, id: ev.pointerId };
-        window.addEventListener("pointermove", move);
-        window.addEventListener("pointerup", up);
-        window.addEventListener("pointercancel", up);
-      });
+      return "";
     }
-    function petBuyRoom(id) {
-      const item = PET_ROOM.find(function (r) { return r[0] === id; });
-      if (!item || avatar.pet.room.indexOf(id) >= 0) return;
-      if (coinGet() < item[2]) { say("You need $" + item[2] + " for the " + item[1].toLowerCase() + ". You have $" + coinGet() + "."); return; }
-      if (!coinSpend(item[2])) return;
-      avatar.pet.room.push(id);
-      petRemember();
-      avatar.made = true;
-      avSaveSoon();
-      petSound("chirp");
-      say(item[1] + " is in the room!");
-      render();
+    function petGrowFromFact() {
+      const msg = petGrow(1);
+      if (msg) {
+        try { setTimeout(function () { petSound("fanfare"); }, 400); } catch (e) {}
+      }
+      return msg;
     }
     function petCard() {
       let storedPet = null;
       try { const raw = JSON.parse(localStorage.getItem(AV_KEY) || "null"); storedPet = raw && raw.pet ? raw.pet : null; } catch (e) {}
       avatar.pet = petClean(avatar.pet);
       petRemember();
-      if (avatar.pet.kind && storedPet && (storedPet.sp == null || storedPet.g != null || storedPet.joy !== avatar.pet.joy)) avSaveSoon();
+      if (avatar.pet.kind && storedPet && (storedPet.sp == null || storedPet.g != null)) avSaveSoon();
       const card = el("div", { class: "card pet-card" });
       const coins = el("p", { class: "coin-bank shp-coins", "data-short": "1", role: "status", "aria-label": coinGet() + " coins" }, [el("span", { class: "coin-ico", "aria-hidden": "true", text: "$" }), el("span", { text: String(coinGet()) })]);
       card.appendChild(el("div", { class: "pet-bar" }, [
@@ -13209,7 +13133,7 @@
       if (showEggs) {
         const have = avatar.pets || [];
         const eggCost = have.length ? PET_EGG_COST : 0;
-        card.appendChild(el("p", { class: "pet-stage", text: have.length ? "Tap a pet to play with it, or get another egg for $" + PET_EGG_COST + "." : "Pick an egg. Your first egg is free." }));
+        card.appendChild(el("p", { class: "pet-stage", text: have.length ? "Tap a pet to visit it, or get another egg for $" + PET_EGG_COST + "." : "Pick an egg. Your first egg is free. Practice facts to hatch and grow it." }));
         const grid = el("div", { class: "pet-eggs" });
         PETS.forEach(function (k) {
           const owned = have.filter(function (p) { return p.kind === k.id; })[0];
@@ -13228,47 +13152,23 @@
         const cur = PET_STAGES[stage];
         const span = next ? next.at - cur.at : 1;
         const pct = next ? Math.max(0, Math.min(100, Math.round((pet.sp - cur.at) / span * 100))) : 100;
-        const sleepy = pet.joy < 35;
         const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const widths = [132, 148, 164, 176, 188];
-        const hello = !sleepy && stage > 0 && Date.now() - petHelloAt > 2500;
+        const hello = stage > 0 && Date.now() - petHelloAt > 2500;
         if (hello) petHelloAt = Date.now();
+        const left = next ? (next.at - pet.sp) : 0;
         card.appendChild(el("p", { class: "pet-name", text: pet.name || (stage === 0 ? "A mystery egg" : "Name me!") }));
-        card.appendChild(el("p", { class: "pet-stage", text: cur.name + (sleepy ? " \u00B7 sleepy" : "") }));
+        card.appendChild(el("p", { class: "pet-stage", text: cur.name }));
         const view = el("div", { class: "pet-room" });
         view.appendChild(el("div", { class: "pet-sun", "aria-hidden": "true" }));
         view.appendChild(el("div", { class: "pet-win", "aria-hidden": "true" }));
         view.appendChild(el("div", { class: "pet-floor", "aria-hidden": "true" }));
         if (pet.room.indexOf("rug") >= 0) view.appendChild(el("div", { class: "pet-rug", "aria-hidden": "true" }));
         if (pet.room.indexOf("bed") >= 0) view.appendChild(el("div", { class: "pet-bed", "aria-hidden": "true" }));
-        if (pet.room.indexOf("toys") >= 0) view.appendChild(el("div", { class: "pet-toys", "aria-hidden": "true" }, [el("i"), el("i"), el("i")]));
-        if (petBall != null) view.appendChild(el("i", { class: "pet-ball", style: "left:" + petBall + "%", "aria-hidden": "true" }));
-        const fig = el("button", { type: "button", class: "pet-fig" + (stage === 0 && !reduce ? " egg" : "") + (!reduce && stage > 0 && sleepy ? " asleep" : "") + (!reduce && stage > 0 && !sleepy && !hello ? " wander" : "") + (!reduce && hello ? " hello" : "") + (Date.now() < petPopUntil && petPopName !== "Hatched" && PET_STAGES[stage] && petPopName === PET_STAGES[stage].name ? " chomp" : ""), "aria-label": (pet.name || cur.name) + ". Rub to tickle.", onClick: function () {
-          if (petDragged) { petDragged = false; return; }
-          fig.classList.remove("pet-boop"); void fig.offsetWidth; fig.classList.add("pet-boop");
-          petSound("chirp");
-          say(sleepy ? (pet.name || "Your pet") + " is sleepy." : (pet.name || "Your pet") + "!");
-        } });
+        const fig = el("div", { class: "pet-fig" + (stage === 0 && !reduce ? " egg" : "") + (!reduce && stage > 0 && !hello ? " wander" : "") + (!reduce && hello ? " hello" : "") + (Date.now() < petPopUntil && petPopName !== "Hatched" && PET_STAGES[stage] && petPopName === PET_STAGES[stage].name ? " chomp" : ""), role: "img", "aria-label": pet.name || cur.name });
         fig.style.setProperty("--pw", widths[stage] + "px");
         if (stage === 0 && !reduce) fig.style.animationDuration = (1.25 - Math.min(4, pet.sp) * 0.18) + "s";
         fig.innerHTML = petSVG(pet, widths[stage]);
-        let rub = null;
-        fig.addEventListener("pointerdown", function (ev) { rub = { x: ev.clientX, y: ev.clientY, d: 0, id: ev.pointerId }; });
-        fig.addEventListener("pointermove", function (ev) {
-          if (!rub || ev.pointerId !== rub.id || stage === 0) return;
-          rub.d += Math.abs(ev.clientX - rub.x) + Math.abs(ev.clientY - rub.y);
-          rub.x = ev.clientX; rub.y = ev.clientY;
-          if (rub.d > 40) { rub.d = -9999; petJoy(6); petSound("giggle"); fig.classList.add("wiggle"); say("Hee hee!"); }
-        });
-        if (Date.now() < petChompUntil) {
-          fig.classList.add("chomp");
-          if (!reduce) ["\u2764\uFE0F,-18px,-46px", "\u2728,22px,-58px", "\u2764\uFE0F,8px,-28px"].forEach(function (s) {
-            const p = s.split(","), bit = el("span", { class: "pet-float", text: p[0] });
-            bit.style.setProperty("--x", p[1]); bit.style.setProperty("--y", p[2]);
-            view.appendChild(bit);
-          });
-        }
-        if (petBall != null) { fig.style.left = petBall + "%"; fig.classList.remove("wander"); }
         view.appendChild(fig);
         if (Date.now() < petPopUntil) {
           const pop = el("div", { class: "pet-pop", "aria-hidden": "true" });
@@ -13285,42 +13185,11 @@
           petArmPop();
         }
         card.appendChild(view);
-        card.appendChild(el("p", { class: "pet-stage", text: next ? "$" + (next.at - pet.sp) + " more to " + next.name : "Grown-up" }));
+        card.appendChild(el("p", { class: "pet-stage", text: next ? left + " more correct " + (left === 1 ? "answer" : "answers") + " to " + next.name : "Grown-up" }));
         const bar = el("div", { class: "pet-barline", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(pct), "aria-label": "Growth" });
         bar.appendChild(el("span", { style: "width:" + pct + "%" }));
         card.appendChild(bar);
-        card.appendChild(el("p", { class: "pet-stage", text: sleepy ? "Happiness is low. A toy or a treat helps." : "Happiness" }));
-        const heart = el("div", { class: "pet-barline pet-heart", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(pet.joy), "aria-label": "Happiness " + pet.joy });
-        heart.appendChild(el("span", { style: "width:" + pet.joy + "%" }));
-        card.appendChild(heart);
-        const acts = el("div", { class: "pet-acts" });
-        [["food", "Food", "$1", "\uD83C\uDF56"], ["treat", "Treat", "$5", "\uD83C\uDF6A"], ["toy", "Toy", "$2", "\uD83E\uDDF8"]].forEach(function (a) {
-          const btn = el("button", { type: "button", class: "pet-act", "data-feed": a[0], onClick: function () { if (petDragged) { petDragged = false; return; } petCare(a[0]); } }, [document.createTextNode(a[3] + " " + a[1]), el("small", { text: a[2] + (a[0] === "toy" ? "" : " \u00B7 drag onto pet") })]);
-          if (a[0] !== "toy") petBindDrag(btn, a[0]);
-          acts.appendChild(btn);
-        });
-        card.appendChild(acts);
-        card.appendChild(el("div", { class: "pet-plays" }, [
-          el("button", { type: "button", text: "Fetch", onClick: function () {
-            if (stage === 0) { say("It has to hatch before it can fetch."); return; }
-            petBall = 18 + Math.round(Math.random() * 64);
-            petJoy(8); petSound("chirp"); say("Fetch!");
-            render();
-            setTimeout(function () { petBall = null; if (currentPage() === "pet") render(); }, 900);
-          } }),
-          el("button", { type: "button", text: "Tickle", onClick: function () {
-            if (stage === 0) { say("Wait until it hatches."); return; }
-            petJoy(6); petSound("giggle");
-            const f = document.querySelector(".pet-fig"); if (f) { f.classList.add("wiggle"); }
-            say("Hee hee!");
-          } })
-        ]));
-        const decor = el("div", { class: "pet-decor" });
-        PET_ROOM.forEach(function (r) {
-          const have = pet.room.indexOf(r[0]) >= 0;
-          decor.appendChild(el("button", { type: "button", class: have ? "on" : "", text: have ? r[1] + " \u2713" : r[1] + " $" + r[2], "aria-label": r[1] + (have ? ", in the room" : ", $" + r[2]), onClick: function () { if (!have) petBuyRoom(r[0]); } }));
-        });
-        card.appendChild(decor);
+        if (next) card.appendChild(el("p", { class: "pet-stage", text: "Practice facts to grow your pet." }));
         if (petNaming || (stage > 0 && !pet.name)) {
           const box = el("div", { class: "pet-namebox" });
           const input = el("input", { type: "text", maxlength: "12", "aria-label": "Pet name", placeholder: "Name your pet" });
@@ -14896,6 +14765,8 @@
       if (ok) {
         setTimeout(function () { plusOne(".say-q"); }, 0); setTimeout(function () { plusOne(".say-q"); }, 380);
         sayG.streak += 1; sayG.right += 1;
+        const grew = petGrowFromFact();
+        if (grew) setTimeout(function () { say(grew); }, 900);
         buddyMood(sayG.streak % AV_PRIZE_EVERY === 0 ? "cheer" : "hop");
         if (sayG.streak % AV_PRIZE_EVERY === 0) setTimeout(function () { coinSet(coinGet() + 5); say("You got 5 coins!"); coinDrop(true); const t = document.querySelector("#coin-drop .coin-plus"); if (t) t.textContent = "+5"; }, 300);
         sayG.msg = "\u2705 " + p.a + " " + saySign() + " " + p.b + " = " + sayAns(p) + "!"; sayG.msgKind = "right";
@@ -15394,13 +15265,15 @@
       bs.picked = c === null ? "timeout" : c;
       clearInterval(bs.tick); bs.tick = 0;
       lbPoint(ok, "Boss Battle");
+      let grew = "";
       if (ok) {
         bs.hp -= 1; bs.streak += 1; bs.anim = "hit"; bs.fb = bs.hp > 0 ? "Zap! Direct hit!" : "Final zap!"; bsSnd("hit");
+        grew = petGrowFromFact();
         if (bs.streak % AV_PRIZE_EVERY === 0) setTimeout(coinDrop, 350);
       } else {
         bs.hearts -= 1; bs.streak = 0; bs.anim = "hurt"; bs.fb = (c === null ? "Time's up! " : "Oops! ") + q.a + " \u00D7 " + q.b + " = " + q.ans + "."; bsSnd("hurt");
       }
-      say(ok ? "Hit!" : bs.fb + " You lost a heart.");
+      say(ok ? (grew ? "Hit! " + grew : "Hit!") : bs.fb + " You lost a heart.");
       bs.ko = ok && bs.hp <= 0;
       render();
       const over = bs.ko || bs.hearts <= 0;
@@ -17283,6 +17156,7 @@
         state.gain = 10 + Math.min(state.streak, 8) * 2;
         state.score += state.gain;
         state.correct += 1;
+        var petGrew = petGrowFromFact();
         var unlockedId = kqNoPrize ? "" : maybeUnlockBeats();
         var justBeat = null;
         if (unlockedId) {
@@ -17296,7 +17170,7 @@
         if (streakRewardId) mazeNote += " Congratulations. " + BEAT_REWARDS[streakRewardId].bar + " is unlocked. " + BEAT_REWARDS[streakRewardId].speak;
         state.streakReset = false;
         setTimeout(function () { plusOne(".prompt"); }, 0);
-        say("Correct. " + spokenFact(problem) + (justBeat ? " " + justBeat.label + " unlocked." : "") + mazeNote);
+        say("Correct. " + spokenFact(problem) + (justBeat ? " " + justBeat.label + " unlocked." : "") + mazeNote + (petGrew ? " " + petGrew : ""));
       } else {
         lbStreakEnded(state.streak, problem.operation || state.operation);
         lbPoint(false, problem.operation || state.operation);
