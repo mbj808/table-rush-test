@@ -3996,6 +3996,13 @@
     @media (prefers-reduced-motion: reduce) { .xm-snow { display: none; animation: none; } }
     body.theme-xm .wave-bg > :not(.xm-scene):not(.sc-live), body.theme-xm .belfry-moon, body.theme-xm .belfry-scene { display: none !important; }
     body:not(.theme-xm) .xm-scene { display: none !important; }
+    body.theme-wz .wave-bg { background: linear-gradient(180deg, #1b1840 0%, #2f2a66 55%, #15122e 100%); }
+    .wz-scene { position: absolute; inset: 0; overflow: hidden; }
+    .wz-photo { position: absolute; inset: 0; background: #25204f center 60% / cover no-repeat; }
+    .wz-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,10,38,.4) 0%, rgba(14,10,38,0) 28%); }
+    body.theme-wz .wave-bg > :not(.wz-scene):not(.sc-live), body.theme-wz .belfry-moon, body.theme-wz .belfry-scene { display: none !important; }
+    body:not(.theme-wz) .wz-scene { display: none !important; }
+    body.theme-wz .bgs-card .hint, body.theme-wz .av-tip, body.theme-wz .lb-updated { color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 0 8px rgba(0,0,0,.6); }
     body.theme-xm .bgs-card .hint, body.theme-xm .av-tip, body.theme-xm .lb-updated,
     body.theme-hw2 .bgs-card .hint, body.theme-hw2 .av-tip, body.theme-hw2 .lb-updated,
     body.theme-tg .bgs-card .hint, body.theme-tg .av-tip, body.theme-tg .lb-updated { color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 0 8px rgba(0,0,0,.6); }
@@ -4173,6 +4180,52 @@
     .home-fc-row > .home-hw .hb-label { text-shadow: none; }
     .home-fc-row > .home-ci { background: linear-gradient(135deg, #ffe08a 0%, #ff6b5a 50%, #c94bdf 100%); color: #2a1020; box-shadow: 0 4px 0 #7a2458, 0 0 16px rgba(255, 100, 90, 0.45), inset 0 1px 0 rgba(255,255,255,0.55); }
     .home-fc-row > .home-ci .hb-label { text-shadow: none; }
+    /* ===== Wizard Trivia (own home button, book picker, 10-question rounds) ===== */
+    body[data-page="wiz"] header h1, body[data-page="wiz"] .page-head { display: none; }
+    .home-fc-row > .home-wz { background: linear-gradient(135deg, #8b6cff 0%, #4a2fb8 52%, #1d1250 100%); color: #ffe9a8; box-shadow: 0 4px 0 #120a3a, 0 0 16px rgba(139, 108, 255, 0.5), inset 0 1px 0 rgba(255,255,255,0.4); }
+    .home-fc-row > .home-wz .hb-label { text-shadow: 0 1px 2px rgba(0,0,0,0.45); }
+    .home-fc-row > .home-wz .menu-lb-ico svg { width: 1.9em; height: 1.9em; display: block; }
+    .wz-card { background: rgba(20, 12, 52, 0.82); border: 2px solid rgba(255, 233, 168, 0.35); border-radius: 1.3rem; padding: 0.8rem; box-sizing: border-box; overflow: hidden; }
+    .wz-banner { border-radius: 1rem; overflow: hidden; line-height: 0; border: 2px solid rgba(255, 233, 168, 0.3); }
+    .wz-banner svg { width: 100%; height: auto; display: block; }
+    .wz-tag { margin: 0; text-align: center; font: 700 1.05rem/1.3 var(--ui-font); color: #ffe9a8; }
+    .wz-books { display: grid; grid-template-columns: 1fr; gap: 0.55rem; }
+    @media (min-width: 560px) { .wz-books { grid-template-columns: 1fr 1fr; } }
+    .wz-book { display: flex; align-items: center; gap: 0.7rem; min-width: 0; min-height: 4.4rem; padding: 0.5rem 0.7rem; border-radius: 1.1rem; border: 2px solid rgba(255,255,255,0.45); background: #1d1736; color: #fff; cursor: pointer; font-family: var(--ui-font); text-align: left; transition: transform 0.1s; }
+    .wz-book:active { transform: scale(0.98); }
+    .wz-book:focus-visible, .wz-ans:focus-visible, .wz-btn:focus-visible { outline: 3px solid #ffe9a8; outline-offset: 2px; }
+    .wz-num { flex: 0 0 auto; width: 2.7rem; height: 2.7rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; font: 900 1.4rem/1 var(--ui-font); color: #1d1250; box-shadow: 0 0 10px rgba(255,255,255,0.35), inset 0 -3px 0 rgba(0,0,0,0.2); }
+    .wz-bt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 0.15rem; }
+    .wz-bt b { font: 800 1.05rem/1.15 var(--ui-font); overflow-wrap: anywhere; }
+    .wz-bt span { font: 600 0.85rem/1.2 var(--ui-font); opacity: 0.85; }
+    .wz-st { flex: 0 0 auto; letter-spacing: 0.05em; font-size: 1.1rem; color: #ffd36a; white-space: nowrap; }
+    .wz-st .off { color: rgba(255,255,255,0.28); }
+    .wz-top { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; font: 800 1rem/1.2 var(--ui-font); color: #ffe9a8; }
+    .wz-bar { height: 0.7rem; border-radius: 0.4rem; background: rgba(255,255,255,0.18); overflow: hidden; }
+    .wz-bar i { display: block; height: 100%; background: linear-gradient(90deg, #ffd36a, #ff9a5c); border-radius: 0.4rem; transition: width 0.3s; }
+    .wz-q { margin: 0.2rem 0; font: 800 1.35rem/1.3 var(--ui-font); color: #fff; text-align: center; overflow-wrap: anywhere; text-shadow: 0 1px 3px rgba(0,0,0,0.5); }
+    .wz-answers { display: grid; grid-template-columns: 1fr; gap: 0.55rem; }
+    .wz-ans { min-width: 0; min-height: 3.6rem; padding: 0.6rem 0.9rem; border-radius: 1.1rem; border: 2px solid rgba(255,255,255,0.5); background: #2a1f66; color: #fff; cursor: pointer; font: 700 1.15rem/1.25 var(--ui-font); text-align: left; overflow-wrap: anywhere; transition: transform 0.1s; }
+    .wz-ans:active { transform: scale(0.98); }
+    .wz-ans.right { background: #1f8a4c; border-color: #b8ffd2; }
+    .wz-ans.wrong { background: #a23040; border-color: #ffc2ca; }
+    .wz-ans:disabled { cursor: default; }
+    .wz-ans:disabled:not(.right):not(.wrong) { opacity: 0.55; }
+    .wz-why { margin: 0; padding: 0.7rem 0.8rem; border-radius: 0.9rem; background: rgba(255, 233, 168, 0.14); border: 1px solid rgba(255, 233, 168, 0.4); font: 600 1.05rem/1.35 var(--ui-font); color: #fff; overflow-wrap: anywhere; }
+    .wz-why b { color: #b8ffd2; display: block; font-size: 1.15rem; margin-bottom: 0.15rem; }
+    .wz-why.no b { color: #ffe39a; }
+    .wz-btn { min-height: 3.4rem; padding: 0.5rem 1rem; border-radius: 1.1rem; border: 2px solid #ffe9a8; background: linear-gradient(135deg, #ffd36a, #ff9a5c); color: #3a1800; cursor: pointer; font: 900 1.2rem/1.1 var(--ui-font); box-shadow: 0 3px 0 #8a4a10; }
+    .wz-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #8a4a10; }
+    .wz-btn.alt { background: #2a1f66; color: #fff; border-color: rgba(255,255,255,0.5); box-shadow: none; }
+    .wz-done { display: flex; flex-direction: column; align-items: center; gap: 0.7rem; text-align: center; padding: 0.4rem 0; }
+    .wz-stars { display: flex; gap: 0.5rem; }
+    .wz-stars svg { width: 4.2rem; height: 4.2rem; }
+    .wz-stars .pop { animation: wz-pop 0.5s ease-out both; }
+    @keyframes wz-pop { 0% { transform: scale(0.2) rotate(-40deg); opacity: 0; } 70% { transform: scale(1.2) rotate(8deg); opacity: 1; } 100% { transform: scale(1) rotate(0); } }
+    .wz-big { margin: 0; font: 900 1.8rem/1.15 var(--ui-font); color: #ffe9a8; }
+    .wz-sub { margin: 0; font: 700 1.15rem/1.3 var(--ui-font); color: #fff; }
+    .wz-acts { display: flex; flex-direction: column; gap: 0.55rem; width: 100%; }
+    @media (prefers-reduced-motion: reduce) { .wz-stars .pop { animation: none; } .wz-bar i, .wz-book, .wz-ans { transition: none; } }
     body[data-page="hand"] header h1, body[data-page="hand"] .page-head { display: none; }
     .hw-card { max-width: 40rem; margin: 0 auto; color: #fff; display: flex; flex-direction: column; gap: 12px; padding-bottom: 2rem; }
     .hw-bar { position: relative; z-index: 6; display: flex; align-items: center; gap: .5rem; min-height: 56px; }
@@ -9212,6 +9265,7 @@
       if (siteTheme === "thanksgiving") tgSetBeat(level);
       else if (siteTheme === "halloween2") hw2SetBeat(level);
       else if (siteTheme === "christmas") xmSetBeat(level);
+      else if (siteTheme === "wizard") wzSetBeat(level);
       sceneWake(siteTheme + level);
       if (typeof scApplyLive === "function") scApplyLive();
     }
@@ -9611,6 +9665,7 @@
       if (page === "h2h") { stack.appendChild(h2hCard()); app.appendChild(stack); return; }
       if (page === "sayit") { stack.appendChild(sayCard()); app.appendChild(stack); return; }
       if (page === "grammar") { stack.appendChild(grCard()); app.appendChild(stack); return; }
+      if (page === "wiz") { stack.appendChild(wzCard()); app.appendChild(stack); return; }
       if (page === "signin") { stack.appendChild(siCard()); app.appendChild(stack); return; }
       if (page === "leaders") { stack.appendChild(leaderboardCard()); app.appendChild(stack); return; }
       if (page === "pet") { stack.appendChild(petCard()); app.appendChild(stack); return; }
@@ -10031,7 +10086,7 @@
     function myPtsSync() {
       let pill = document.getElementById("my-pts");
       const pg = document.body.dataset.page;
-      const show = !!(LEADERBOARD_URL && lbMe() && (pg === "play" || pg === "bricks" || pg === "h2h" || pg === "sayit" || pg === "grammar"));
+      const show = !!(LEADERBOARD_URL && lbMe() && (pg === "play" || pg === "bricks" || pg === "h2h" || pg === "sayit" || pg === "grammar" || pg === "wiz"));
       if (!show) { if (pill) pill.hidden = true; return; }
       if (!lb.board && !lb.loading && !lb.failed && !lb.ptsAsked) { lb.ptsAsked = true; lbRefresh(); }
       if (!pill) { pill = document.createElement("div"); pill.id = "my-pts"; pill.setAttribute("role", "status"); document.body.appendChild(pill); }
@@ -12745,8 +12800,8 @@
       paintAll();
       return card;
     }
-    const PAGES = ["menu", "beats", "backgrounds", "games", "minigames", "leaders", "closet", "scene", "bricks", "h2h", "sayit", "grammar", "signin", "pet", "hand", "color"];
-    const PAGE_TITLES = { beats: "Beats", backgrounds: "Backgrounds", games: "Fact Challenge", minigames: "Mini Games", leaders: "Leaders", closet: "Avatar", scene: "My Scene", bricks: "Brick by Brick", h2h: "Head to Head", sayit: "Say It", grammar: "Grammar", signin: "Your class", pet: "My Pet", hand: "Handwriting", color: "Color It" };
+    const PAGES = ["menu", "beats", "backgrounds", "games", "minigames", "leaders", "closet", "scene", "bricks", "h2h", "sayit", "grammar", "signin", "pet", "hand", "color", "wiz"];
+    const PAGE_TITLES = { beats: "Beats", backgrounds: "Backgrounds", games: "Fact Challenge", minigames: "Mini Games", leaders: "Leaders", closet: "Avatar", scene: "My Scene", bricks: "Brick by Brick", h2h: "Head to Head", sayit: "Say It", grammar: "Grammar", signin: "Your class", pet: "My Pet", hand: "Handwriting", color: "Color It", wiz: "Wizard Trivia" };
     let menuSmooth = false;
     function currentPage() {
       const h = (location.hash || "").replace(/^#/, "");
@@ -13517,6 +13572,11 @@
         el("span", { class: "hb-label", text: "Color It" }),
         el("span", { class: "hb-go", "aria-hidden": "true", text: "\u203A" })
       ]));
+      fcRow.appendChild(el("button", { type: "button", class: "menu-lb home-wz", "aria-label": "Wizard Trivia", onClick: function () { wzReset(); goPage("wiz"); } }, [
+        (function () { const i = el("span", { class: "menu-lb-ico", "aria-hidden": "true" }); i.innerHTML = wzSvgCastle(true); return i; })(),
+        el("span", { class: "hb-label", text: "Wizard Trivia" }),
+        el("span", { class: "hb-go", "aria-hidden": "true", text: "\u203A" })
+      ]));
       // 3. Leaderboard spans the full row under them
       {
         fcRow.appendChild(el("button", { type: "button", class: "menu-lb home-lb", onClick: function () { goPage("leaders"); } }, [
@@ -13683,7 +13743,7 @@
     // ---- Theme: Halloween (default) or Thanksgiving. Saved on this device. Thanksgiving art is built only when picked. ----
     const THEME_KEY = "mad-facts-theme";
     let siteTheme = "halloween";
-    try { const sv = localStorage.getItem(THEME_KEY); if (sv === "thanksgiving" || sv === "halloween2" || sv === "christmas") siteTheme = sv; } catch (e) {}
+    try { const sv = localStorage.getItem(THEME_KEY); if (sv === "thanksgiving" || sv === "halloween2" || sv === "christmas" || sv === "wizard") siteTheme = sv; } catch (e) {}
     function tgPumpkin(x, y, s) {
       return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><ellipse cx="-22" cy="0" rx="30" ry="34" fill="#e8741f"/><ellipse cx="22" cy="0" rx="30" ry="34" fill="#e8741f"/><ellipse cx="0" cy="0" rx="30" ry="36" fill="#f28a2e"/><path d="M0 -36 q4 -18 14 -22" stroke="#5a7a2a" stroke-width="7" fill="none" stroke-linecap="round"/></g>';
     }
@@ -13811,8 +13871,25 @@
       scene.firstChild.style.backgroundImage = "url(assets/bg/christmas/" + sc[0] + ".webp)";
       scene.firstChild.style.backgroundPosition = sc[1] + " 60%";
     }
+    // Wizard World: 10 original painted scenes (assets/bg/wizard/, 1280x720 webp under 120 KB). Only the current one is loaded.
+    const WZ_SCENES = [["castle", "70%"], ["hall", "50%"], ["train", "40%"], ["street", "50%"], ["potions", "50%"], ["owls", "50%"], ["match", "40%"], ["forest", "50%"], ["common", "50%"], ["lake", "60%"]];
+    function wzSceneFor(level) { return WZ_SCENES[((level % WZ_SCENES.length) + WZ_SCENES.length) % WZ_SCENES.length]; }
+    function wzSetBeat(level) {
+      const bg = document.querySelector(".wave-bg");
+      if (!bg) return;
+      let scene = bg.querySelector(".wz-scene");
+      if (!scene) { scene = document.createElement("div"); scene.className = "wz-scene"; scene.setAttribute("aria-hidden", "true"); scene.appendChild(document.createElement("div")).className = "wz-photo"; bg.appendChild(scene); }
+      if (scene.dataset.beat === String(level)) return;
+      scene.dataset.beat = String(level);
+      const sc = wzSceneFor(level);
+      scene.firstChild.style.backgroundImage = "url(assets/bg/wizard/" + sc[0] + ".webp)";
+      scene.firstChild.style.backgroundPosition = sc[1] + " 60%";
+    }
     function applyTheme() {
-      const tg = siteTheme === "thanksgiving", hw2 = siteTheme === "halloween2", xm = siteTheme === "christmas";
+      const tg = siteTheme === "thanksgiving", hw2 = siteTheme === "halloween2", xm = siteTheme === "christmas", wz = siteTheme === "wizard";
+      document.body.classList.toggle("theme-wz", wz);
+      if (!wz) { const s4 = document.querySelector(".wave-bg .wz-scene"); if (s4) s4.remove(); }
+      if (wz) wzSetBeat(chosenBackgroundLevel());
       document.body.classList.toggle("theme-tg", tg);
       document.body.classList.toggle("theme-hw2", hw2);
       document.body.classList.toggle("theme-xm", xm);
@@ -13856,7 +13933,7 @@
       const card = el("div", { class: "card bgs-card" });
       card.appendChild(el("p", { class: "label", text: "Theme" }));
       const themes = el("div", { class: "lb-tabs theme-pick", role: "tablist", "aria-label": "Theme" });
-      [["halloween", "\uD83C\uDF83 Halloween"], ["halloween2", "\uD83D\uDC7B Halloween 2"], ["thanksgiving", "\uD83C\uDF42 Thanksgiving"], ["christmas", "\uD83C\uDF84 Christmas"]].forEach(function (t) {
+      [["halloween", "\uD83C\uDF83 Halloween"], ["halloween2", "\uD83D\uDC7B Halloween 2"], ["thanksgiving", "\uD83C\uDF42 Thanksgiving"], ["christmas", "\uD83C\uDF84 Christmas"], ["wizard", "\uD83C\uDFF0 Wizard World"]].forEach(function (t) {
         themes.appendChild(el("button", { type: "button", role: "tab", class: "lb-tab" + (siteTheme === t[0] ? " on" : ""), "aria-selected": String(siteTheme === t[0]), text: t[1], onClick: function () {
           siteTheme = t[0]; try { localStorage.setItem(THEME_KEY, t[0]); } catch (e) {} applyTheme(); render();
         } }));
@@ -13870,6 +13947,7 @@
         const open = backgroundUnlocked(i);
         const tile = el("button", { type: "button", class: "bg-tile" + (open ? "" : " locked") + (open && current === i ? " on" : ""), "data-bg": String(i) });
         if (siteTheme === "thanksgiving") tile.appendChild(el("img", { src: "assets/tg/" + track.id + "-t.webp", alt: "", loading: "lazy", decoding: "async", width: "160", height: "107" }));
+        else if (siteTheme === "wizard") tile.appendChild(el("img", { src: "assets/bg/wizard/" + wzSceneFor(i)[0] + "-t.webp", alt: "", loading: "lazy", decoding: "async", width: "160", height: "90" }));
         else if (siteTheme === "christmas") tile.appendChild(el("img", { src: "assets/bg/christmas/" + xmSceneFor(i)[0] + "-t.webp", alt: "", loading: "lazy", decoding: "async", width: "160", height: "90" }));
         else if (siteTheme === "halloween2") tile.appendChild(el("img", { src: "assets/hw2/" + track.id + "-t.webp", alt: "", loading: "lazy", decoding: "async", width: "160", height: "107" }));
         else tile.appendChild(el("img", { src: "assets/backgrounds/" + track.id + ".jpg", alt: "", loading: "lazy", decoding: "async", width: "160", height: "107" }));
@@ -14947,6 +15025,149 @@
         ]));
       }
       card.appendChild(el("button", { type: "button", class: "bb-go h2h-start", text: "Start", onClick: h2hStartLocal }));
+      return card;
+    }
+    // ===== Wizard Trivia: 7 books x 50 questions in assets/trivia/hpN.json. A book's file loads only when that book is picked. =====
+    // Item format: [question, right answer, wrong 1, wrong 2, wrong 3, why]. Rounds are 10 questions drawn without repeats.
+    const WZ_BOOKS = [["The Sorcerer's Stone", "#ffd36a"], ["The Chamber of Secrets", "#7be0a1"], ["The Prisoner of Azkaban", "#8fb7ff"], ["The Goblet of Fire", "#ff9a5c"], ["The Order of the Phoenix", "#ff7a8a"], ["The Half-Blood Prince", "#b78bff"], ["The Deathly Hallows", "#e8e8f4"]];
+    const WZ_BEST_KEY = "mf-wiz-best", WZ_ROUND = 10;
+    const wz = { view: "pick", book: 0, cache: {}, bag: {}, qs: [], i: 0, right: 0, streak: 0, picked: null, order: null, newBest: false, stars: 0 };
+    function wzSvgCastle(small) {
+      // Original art: a towered castle, a lightning bolt and a wand with a sparkle. No film or book imagery.
+      const c = small ? "#ffe9a8" : "#1b1450", w = small ? "#2b1b6e" : "#ffd36a";
+      return '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M6 54V32l7-18 7 18v6h4V24L32 4l8 20v14h4v-6l7-14 7 14v22z" fill="' + c + '"/><rect x="28" y="40" width="8" height="14" rx="4" fill="' + w + '"/><rect x="11" y="36" width="4" height="6" rx="2" fill="' + w + '"/><rect x="49" y="36" width="4" height="6" rx="2" fill="' + w + '"/><rect x="30" y="22" width="4" height="7" rx="2" fill="' + w + '"/><path d="M57 2l-7 11h5l-4 10 10-13h-6z" fill="#ffd36a" stroke="#fff" stroke-width="1" stroke-linejoin="round"/><path d="M4 22l12-12" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M3 5l1.2 2.8L7 9l-2.8 1.2L3 13l-1.2-2.8L-1 9l2.8-1.2z" fill="#fff"/></svg>';
+    }
+    function wzSvgBanner() {
+      let s = '<svg viewBox="0 0 400 130" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A castle on a hill under a starry sky"><defs><linearGradient id="wzsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140a45"/><stop offset="1" stop-color="#6b3fa8"/></linearGradient></defs><rect width="400" height="130" fill="url(#wzsky)"/>';
+      [[30, 20], [70, 50], [110, 14], [150, 40], [250, 18], [300, 46], [340, 12], [380, 36], [220, 52], [60, 90]].forEach(function (p, i) { s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (i % 3 ? 1.4 : 2.2) + '" fill="#fff" opacity="0.85"/>'; });
+      s += '<circle cx="318" cy="34" r="17" fill="#fff3c4"/><circle cx="325" cy="29" r="15" fill="#2a1a6a" opacity="0.35"/>';
+      s += '<path d="M0 130V104Q90 78 200 98T400 90V130z" fill="#0d0830"/>';
+      s += '<path d="M130 112V80l8-20 8 20v8h8V62l12-30 12 30v26h8v-8l8-20 8 20v32z" fill="#0d0830" stroke="#2a1a6a" stroke-width="1"/>';
+      [[138, 84], [182, 78], [200, 62], [218, 78], [242, 84], [190, 98], [210, 98]].forEach(function (p) { s += '<rect x="' + p[0] + '" y="' + p[1] + '" width="4" height="7" rx="2" fill="#ffd36a"/>'; });
+      s += '<path d="M60 20l-9 15h7l-5 13 13-17h-8z" fill="#ffd36a" stroke="#fff3c4" stroke-width="1" stroke-linejoin="round"/>';
+      s += '<path d="M268 108L336 52" stroke="#e9d9ff" stroke-width="4" stroke-linecap="round"/><path d="M336 52l4-14 4 14 14 4-14 4-4 14-4-14-14-4z" fill="#fff3c4"/>';
+      return s + '</svg>';
+    }
+    function wzStar(on, pop, i) {
+      const sp = el("span", { class: pop && on ? "pop" : "", style: pop && on ? "animation-delay:" + (i * 0.25) + "s" : "" });
+      sp.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 3l6.2 13.4 14.6 1.6-10.9 9.9 3.1 14.4L24 34.8 11 42.3l3.1-14.4L3.2 18l14.6-1.6z" fill="' + (on ? "#ffd36a" : "rgba(255,255,255,0.22)") + '" stroke="' + (on ? "#fff3c4" : "rgba(255,255,255,0.4)") + '" stroke-width="2" stroke-linejoin="round"/></svg>';
+      return sp;
+    }
+    function wzBestRead() { try { const v = JSON.parse(localStorage.getItem(WZ_BEST_KEY) || "{}"); return v && typeof v === "object" ? v : {}; } catch (e) { return {}; } }
+    function wzBestSave(book, score, stars) {
+      const v = wzBestRead(), old = v[book];
+      wz.newBest = !old || score > (old.s || 0);
+      if (wz.newBest) v[book] = { s: score, st: stars };
+      try { localStorage.setItem(WZ_BEST_KEY, JSON.stringify(v)); } catch (e) {}
+    }
+    function wzStarsFor(n) { return n >= 9 ? 3 : n >= 7 ? 2 : n >= 5 ? 1 : 0; }
+    function wzShuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+    function wzReset() { wz.view = "pick"; wz.book = 0; wz.qs = []; wz.i = 0; wz.right = 0; wz.streak = 0; wz.picked = null; wz.order = null; wz.newBest = false; }
+    function wzOrder() { const d = wz.cache[wz.book]; wz.order = wzShuffle(d[wz.qs[wz.i]].slice(1, 5)); wz.picked = null; }
+    function wzStart() {
+      const d = wz.cache[wz.book];
+      let b = wz.bag[wz.book] || [];
+      if (b.length < WZ_ROUND) b = wzShuffle(d.map(function (_, i) { return i; }));
+      wz.qs = b.splice(0, WZ_ROUND); wz.bag[wz.book] = b;
+      wz.i = 0; wz.right = 0; wz.newBest = false; wz.view = "play"; wzOrder();
+    }
+    function wzOpen(n) {
+      wz.book = n; wz.streak = 0;
+      if (wz.cache[n]) { wzStart(); render(); return; }
+      wz.view = "load"; render();
+      fetch("assets/trivia/hp" + n + ".json").then(function (r) { if (!r.ok) throw new Error("x"); return r.json(); }).then(function (d) {
+        if (!Array.isArray(d) || d.length < WZ_ROUND) throw new Error("x");
+        wz.cache[n] = d;
+        if (wz.view === "load" && wz.book === n) { wzStart(); if (location.hash === "#wiz") render(); }
+      }).catch(function () { if (wz.view === "load" && wz.book === n) { wz.view = "fail"; if (location.hash === "#wiz") render(); } });
+    }
+    function wzTap(c) {
+      if (wz.picked !== null || wz.view !== "play") return;
+      const q = wz.cache[wz.book][wz.qs[wz.i]], ok = c === q[1];
+      wz.picked = c;
+      if (ok) { wz.right += 1; wz.streak += 1; if (wz.streak % AV_PRIZE_EVERY === 0) setTimeout(coinDrop, 350); } else wz.streak = 0;
+      lbPoint(ok, "Wizard Trivia");
+      playTone(ok);
+      say(ok ? "Right!" : "Not quite. The answer is " + q[1] + ".");
+      render();
+    }
+    function wzNext() {
+      if (wz.picked === null) return;
+      if (wz.i + 1 < wz.qs.length) { wz.i += 1; wzOrder(); render(); try { window.scrollTo(0, 0); } catch (e) {} return; }
+      wz.stars = wzStarsFor(wz.right);
+      wzBestSave(wz.book, wz.right, wz.stars);
+      wz.view = "done"; render(); try { window.scrollTo(0, 0); } catch (e) {}
+    }
+    function wzStarsRow(n, cls) {
+      const s = el("span", { class: cls, "aria-hidden": "true" });
+      for (let i = 0; i < 3; i++) s.appendChild(el("span", { class: i < n ? "" : "off", text: i < n ? "\u2605" : "\u2606" }));
+      return s;
+    }
+    function wzCard() {
+      const v = wz.view, card = el("div", { class: "bb-card wz-card wz-" + v });
+      const backTo = v === "pick" ? function () { wzReset(); goPage("menu"); } : function () { wz.view = "pick"; wz.picked = null; wz.streak = 0; render(); };
+      card.appendChild(el("div", { class: "bb-head" }, [
+        el("button", { type: "button", class: "bb-back", text: "\u2039 Back", onClick: backTo }),
+        el("h2", { class: "bb-title", text: "\u26A1 Wizard Trivia" })
+      ]));
+      if (v === "pick") {
+        const ban = el("div", { class: "wz-banner" }); ban.innerHTML = wzSvgBanner(); card.appendChild(ban);
+        card.appendChild(el("p", { class: "wz-tag", text: "Pick a book. Each round is 10 questions." }));
+        const best = wzBestRead(), grid = el("div", { class: "wz-books", role: "group", "aria-label": "Books" });
+        WZ_BOOKS.forEach(function (b, i) {
+          const n = i + 1, bs = best[n], st = bs ? bs.st || 0 : 0;
+          const num = el("span", { class: "wz-num", "aria-hidden": "true", text: String(n), style: "background:" + b[1] });
+          const t = el("span", { class: "wz-bt" }, [el("b", { text: b[0] }), el("span", { text: bs ? "Best: " + bs.s + " of " + WZ_ROUND : "Not played yet" })]);
+          grid.appendChild(el("button", { type: "button", class: "wz-book", "aria-label": "Book " + n + ", " + b[0] + (bs ? ", best " + bs.s + " of " + WZ_ROUND + ", " + st + " stars" : ", not played yet"), onClick: function () { wzOpen(n); } }, [num, t, wzStarsRow(st, "wz-st")]));
+        });
+        card.appendChild(grid);
+        return card;
+      }
+      if (v === "load") { card.appendChild(el("p", { class: "wz-tag", role: "status", text: "Opening the book\u2026" })); return card; }
+      if (v === "fail") {
+        card.appendChild(el("p", { class: "wz-tag", role: "alert", text: "The questions did not load. Check your internet and try again." }));
+        card.appendChild(el("button", { type: "button", class: "wz-btn", text: "Try again", onClick: function () { wzOpen(wz.book); } }));
+        return card;
+      }
+      const b = WZ_BOOKS[wz.book - 1];
+      if (v === "done") {
+        const wrap = el("div", { class: "wz-done" });
+        const row = el("div", { class: "wz-stars", "aria-hidden": "true" });
+        for (let i = 0; i < 3; i++) row.appendChild(wzStar(i < wz.stars, true, i));
+        wrap.appendChild(row);
+        wrap.appendChild(el("p", { class: "wz-big", text: wz.stars === 3 ? "Magical!" : wz.stars === 2 ? "Great job!" : wz.stars === 1 ? "Nice try!" : "Keep practicing!" }));
+        wrap.appendChild(el("p", { class: "wz-sub", text: "You got " + wz.right + " of " + WZ_ROUND + " right. " + wz.stars + (wz.stars === 1 ? " star" : " stars") + "." }));
+        wrap.appendChild(el("p", { class: "wz-sub", text: wz.newBest ? "\u2728 New best for this book!" : "Best for this book: " + ((wzBestRead()[wz.book] || {}).s || wz.right) + " of " + WZ_ROUND }));
+        say("Round finished. " + wz.right + " of " + WZ_ROUND + " right, " + wz.stars + " stars.");
+        wrap.appendChild(el("div", { class: "wz-acts" }, [
+          el("button", { type: "button", class: "wz-btn", text: "Play again", onClick: function () { wzStart(); render(); } }),
+          el("button", { type: "button", class: "wz-btn alt", text: "Pick another book", onClick: function () { wz.view = "pick"; render(); } }),
+          el("button", { type: "button", class: "wz-btn alt", text: "Home", onClick: function () { wzReset(); goPage("menu"); } })
+        ]));
+        card.appendChild(wrap);
+        return card;
+      }
+      const q = wz.cache[wz.book][wz.qs[wz.i]], answered = wz.picked !== null;
+      card.appendChild(el("div", { class: "wz-top" }, [
+        el("span", { text: "Book " + wz.book + " \u00B7 Question " + (wz.i + 1) + " of " + wz.qs.length }),
+        el("span", { "aria-label": "Streak " + wz.streak, text: "\u26A1 " + wz.streak })
+      ]));
+      card.appendChild(el("div", { class: "wz-bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(wz.qs.length), "aria-valuenow": String(wz.i + (answered ? 1 : 0)) }, [el("i", { style: "width:" + Math.round(((wz.i + (answered ? 1 : 0)) / wz.qs.length) * 100) + "%" })]));
+      card.appendChild(el("h3", { class: "wz-q", text: q[0] }));
+      const grid = el("div", { class: "wz-answers", role: "group", "aria-label": "Answers" });
+      wz.order.forEach(function (c) {
+        let cls = "wz-ans";
+        if (answered) { if (c === q[1]) cls += " right"; else if (c === wz.picked) cls += " wrong"; }
+        const btn = el("button", { type: "button", class: cls, text: c, onClick: function () { wzTap(c); } });
+        if (answered) btn.disabled = true;
+        grid.appendChild(btn);
+      });
+      card.appendChild(grid);
+      if (answered) {
+        const ok = wz.picked === q[1];
+        card.appendChild(el("p", { class: "wz-why" + (ok ? "" : " no"), role: "status" }, [el("b", { text: ok ? "Right! \u2728" : "Not quite. Answer: " + q[1] }), document.createTextNode(q[5])]));
+        card.appendChild(el("button", { type: "button", class: "wz-btn", text: wz.i + 1 < wz.qs.length ? "Next \u203A" : "See my stars \u2605", onClick: wzNext }));
+      }
       return card;
     }
     // ===== Grammar: tabs of quick tap games. No beats or prizes. =====
