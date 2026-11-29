@@ -16127,7 +16127,26 @@
       }
       return a;
     }
+    function geBoostEarth(im) {
+      const c = document.createElement("canvas");
+      c.width = im.naturalWidth || im.width;
+      c.height = im.naturalHeight || im.height;
+      const ctx = c.getContext("2d");
+      ctx.drawImage(im, 0, 0);
+      const img = ctx.getImageData(0, 0, c.width, c.height), d = img.data;
+      for (let i = 0; i < d.length; i += 4) {
+        let r = d[i] * 1.16 + 14, g = d[i + 1] * 1.16 + 14, b = d[i + 2] * 1.14 + 10;
+        const y = 0.2126 * r + 0.7152 * g + 0.0722 * b, s = 1.24;
+        r = y + (r - y) * s; g = y + (g - y) * s; b = y + (b - y) * s;
+        d[i] = r < 0 ? 0 : r > 255 ? 255 : r;
+        d[i + 1] = g < 0 ? 0 : g > 255 ? 255 : g;
+        d[i + 2] = b < 0 ? 0 : b > 255 ? 255 : b;
+      }
+      ctx.putImageData(img, 0, 0);
+      return c;
+    }
     function geLite() {
+      if (/(?:\?|&|#)gelite=1(?:&|$)/.test(location.search + location.hash)) return true;
       const ua = navigator.userAgent || "";
       const iOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
       let iosVer = 99;
@@ -16493,22 +16512,21 @@
       controls.maxPolarAngle = Math.PI - 0.05;
       ge.controls = controls;
 
-      scene.add(new T.AmbientLight(0x6a7a90, lite ? 1.15 : 0.62));
-      const sun = new T.DirectionalLight(0xfff4e0, lite ? 0.85 : 1.15);
-      sun.position.set(-2.2, 1.1, 1.8);
+      // Daytime look: no night side. A bright hemisphere models the globe
+      // without a dark terminator; MeshBasicMaterial ignores lights anyway.
+      const hemi = new T.HemisphereLight(0xfff6e8, 0x6a8aaa, 1.15);
+      scene.add(hemi);
+      scene.add(new T.AmbientLight(0xffffff, lite ? 1.25 : 1.05));
+      const sun = new T.DirectionalLight(0xfff7ea, 0.22);
+      sun.position.set(-1.4, 1.6, 1.2);
       scene.add(sun);
       ge.sun = sun;
-      if (!lite) {
-        const fill = new T.DirectionalLight(0x88aacc, 0.22);
-        fill.position.set(2, -0.4, -1.5);
-        scene.add(fill);
-      }
 
       geMakeStars(T, scene, lite);
 
       return Promise.all([geLoadImage(geEarthSrc()), geLoadImage("assets/globe/id-map.png")]).then(function (ims) {
         const earthIm = ims[0], idIm = ims[1];
-        const map = new T.Texture(earthIm);
+        const map = new T.Texture(geBoostEarth(earthIm));
         map.needsUpdate = true;
         if (T.SRGBColorSpace) map.colorSpace = T.SRGBColorSpace;
         else if (T.sRGBEncoding) map.encoding = T.sRGBEncoding;
@@ -16517,10 +16535,9 @@
         map.magFilter = T.LinearFilter;
         map.generateMipmaps = !lite;
 
-        const segs = lite ? 48 : 80;
-        const globeMat = lite
-          ? new T.MeshLambertMaterial({ map: map })
-          : new T.MeshPhongMaterial({ map: map, shininess: 8, specular: 0x223344 });
+        const segs = lite ? 64 : 80;
+        // Unlit / emissive so the whole visible face stays bright and vivid.
+        const globeMat = new T.MeshBasicMaterial({ map: map });
         const ball = new T.Group();
         scene.add(ball);
         ge.ball = ball;
@@ -16621,11 +16638,17 @@
       if (ge.ball) { ge.ball.updateMatrixWorld(); v.applyMatrix4(ge.ball.matrixWorld); }
       return v;
     }
-    function geUvToLatLon(u, v) { return { lat: 90 - v * 180, lon: u * 360 - 180 }; }
+    function geLatLonToUv(lat, lon) {
+      // Match three.js SphereGeometry: u=0 at lon -180, v=0 at the south pole, v=1 at north.
+      return { u: (lon + 180) / 360, v: (lat + 90) / 180 };
+    }
+    function geUvToLatLon(u, v) { return { lat: v * 180 - 90, lon: u * 360 - 180 }; }
     function geIdAtUv(u, v) {
       if (!ge.idData) return 0;
+      // The id-map PNG has north at the top (image row 0). Three.js sphere UVs have
+      // v=0 at the south pole, so Y must be inverted when sampling ImageData.
       let x = Math.round(u * ge.idW);
-      const y = Math.max(0, Math.min(ge.idH - 1, Math.round(v * ge.idH)));
+      const y = Math.max(0, Math.min(ge.idH - 1, Math.round((1 - v) * ge.idH)));
       x = ((x % ge.idW) + ge.idW) % ge.idW;
       let id = ge.idData[(y * ge.idW + x) * 4];
       if (id) return id;
@@ -16712,20 +16735,39 @@
 
     function gePick(clientX, clientY) {
       if (!ge.ready || !ge.camera || !ge.earth || ge.flying) return;
+      const id = gePickId(clientX, clientY);
+      if (id) geOnTapId(id);
+    }
+    function geTapLatLon(lat, lon) {
+      const uv = geLatLonToUv(lat, lon);
+      geOnTapId(geIdAtUv(uv.u, uv.v));
+    }
+    function gePickId(clientX, clientY) {
+      if (!ge.ready || !ge.camera || !ge.earth) return 0;
       const rect = ge.renderer.domElement.getBoundingClientRect();
+      if (!rect.width || !rect.height) return 0;
       const x = ((clientX - rect.left) / rect.width) * 2 - 1;
       const y = -((clientY - rect.top) / rect.height) * 2 + 1;
       ge.ray.setFromCamera({ x: x, y: y }, ge.camera);
       const hits = ge.ray.intersectObject(ge.earth);
-      if (!hits.length) return;
-      const uv = hits[0].uv;
-      if (!uv) return;
-      const id = geIdAtUv(uv.x, uv.y);
-      geOnTapId(id);
+      if (!hits.length || !hits[0].uv) return 0;
+      return geIdAtUv(hits[0].uv.x, hits[0].uv.y);
     }
-    function geTapLatLon(lat, lon) {
-      const u = (lon + 180) / 360, v = (90 - lat) / 180;
-      geOnTapId(geIdAtUv(u, v));
+    function geProjectLatLon(lat, lon) {
+      if (!ge.camera || !ge.renderer) return null;
+      const v = geLatLonToWorld(lat, lon, 1.002);
+      v.project(ge.camera);
+      const rect = ge.renderer.domElement.getBoundingClientRect();
+      return {
+        clientX: (v.x * 0.5 + 0.5) * rect.width + rect.left,
+        clientY: (-v.y * 0.5 + 0.5) * rect.height + rect.top,
+        ndcX: v.x, ndcY: v.y, ndcZ: v.z,
+        visible: v.z <= 1 && v.x >= -1 && v.x <= 1 && v.y >= -1 && v.y <= 1
+      };
+    }
+    function geRegionAtLatLon(lat, lon) {
+      const rec = GE_BY_ID[geIdAtUv(geLatLonToUv(lat, lon).u, geLatLonToUv(lat, lon).v)];
+      return rec ? rec.key : "";
     }
 
     function geResize() {
