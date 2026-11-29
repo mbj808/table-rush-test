@@ -4339,6 +4339,51 @@
     .ge-note { margin: 0.45rem 0 0; font: 600 0.9rem/1.35 var(--ui-font); color: #fff7ea; text-align: center; text-shadow: 0 1px 3px rgba(0,0,0,0.7); overflow-wrap: break-word; overflow-wrap: anywhere; }
     .ge-fail { margin: 2rem 1rem; text-align: center; font: 600 1.05rem/1.4 var(--ui-font); color: #fff7ea; }
     #ge-holder { position: absolute; left: -9999px; top: 0; width: 2px; height: 2px; overflow: hidden; }
+
+    .ge-btn.ge-half { display: inline-block; width: 48%; margin: 0 4% 0.5rem 0; vertical-align: top; }
+    .ge-btn.ge-half + .ge-btn.ge-half { margin-right: 0; }
+    .ge-tray { text-align: center; overflow-x: hidden; margin: 0 0 0.5rem; }
+    .ge-an { display: inline-block; width: 4.5rem; margin: 0.2rem; padding: 0.2rem 0.15rem 0.25rem; vertical-align: top; border-radius: 0.8rem; border: 2px solid rgba(255,233,168,0.55); background: #fff6de; color: #1d1250; font: 700 0.68rem/1.15 var(--ui-font); cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none; box-sizing: border-box; overflow: hidden; }
+    .ge-an.on { border-color: #f0c14a; box-shadow: 0 0 0 3px rgba(240,193,74,0.45); }
+    .ge-an svg { display: block; width: 100%; height: 2.6rem; pointer-events: none; }
+    .ge-an span { display: block; margin: 0.1rem 0 0; overflow-wrap: break-word; overflow-wrap: anywhere; }
+    .ge-ghost { position: fixed; left: 0; top: 0; width: 3.4rem; height: 3.4rem; margin-left: -1.7rem; margin-top: -1.7rem; z-index: 80; pointer-events: none; }
+    .ge-fact { margin: 0 0 0.5rem; padding: 0.6rem 0.7rem; background: rgba(8,16,32,0.82); border: 1px solid rgba(255,255,255,0.28); border-radius: 0.9rem; overflow-x: hidden; box-sizing: border-box; }
+    .ge-fact h3 { margin: 0 0 0.3rem; font: 800 1.05rem/1.25 var(--ui-font); color: #ffe9a8; overflow-wrap: break-word; overflow-wrap: anywhere; }
+    .ge-fact p { margin: 0; font: 600 0.95rem/1.4 var(--ui-font); color: #fff8e8; overflow-wrap: break-word; overflow-wrap: anywhere; }
+    .ge-fact-ico { width: 4rem; height: 4rem; margin: 0 auto 0.35rem; }
+    .ge-clues { margin: 0 0 0.45rem; text-align: left; overflow-x: hidden; }
+    .ge-clue { margin: 0 0 0.3rem; padding: 0.4rem 0.6rem; background: rgba(8,16,32,0.72); border: 1px solid rgba(255,255,255,0.22); border-radius: 0.7rem; font: 600 0.98rem/1.4 var(--ui-font); color: #fff8e8; overflow-wrap: break-word; overflow-wrap: anywhere; }
+    .ge-times { position: absolute; left: 0.4rem; right: 0.4rem; top: 0.35rem; text-align: center; pointer-events: none; z-index: 3; overflow-x: hidden; }
+    .ge-tchip { display: inline-block; margin: 0.12rem; padding: 0.12rem 0.4rem; background: rgba(8,16,32,0.75); border-radius: 0.7rem; font: 700 0.72rem/1.2 var(--ui-font); color: #fff8e8; overflow-wrap: break-word; }
+    .ge-pins { position: absolute; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none; overflow: hidden; }
+    .ge-lpin { position: absolute; left: 0; top: 0; width: 2.15rem; height: 2.15rem; margin-left: -1.07rem; margin-top: -2rem; padding: 0; border: 0; background: transparent; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+    .ge-lpin svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.6)); }
+    .ge-lpin-lab { position: absolute; left: 50%; top: 0; max-width: 6.5rem; padding: 0.05rem 0.28rem; border-radius: 0.45rem; background: #ffe9a8; color: #1d1250; font: 800 0.6rem/1.2 var(--ui-font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; -webkit-transform: translate(-50%, -100%); transform: translate(-50%, -100%); pointer-events: none; }
+    .ge-pass { margin: 0 0 0.55rem; padding: 0.7rem 0.65rem 0.5rem; background: #f4efe2; color: #1d1250; border-radius: 1rem; border: 2px solid #c4a574; overflow-x: hidden; box-sizing: border-box; }
+    .ge-pass-h { margin: 0 0 0.2rem; font: 800 1.2rem/1.25 var(--ui-font); text-align: center; }
+    .ge-pass-n { margin: 0 0 0.55rem; font: 600 0.9rem/1.35 var(--ui-font); text-align: center; overflow-wrap: break-word; overflow-wrap: anywhere; }
+    .ge-pass-s { margin: 0.35rem 0 0.2rem; font: 800 0.95rem/1.25 var(--ui-font); }
+    .ge-pass-row { text-align: center; overflow-x: hidden; margin: 0 0 0.35rem; }
+    .ge-scell { display: inline-block; width: 22%; max-width: 6.2rem; margin: 0.25rem 1.4%; vertical-align: top; text-align: center; box-sizing: border-box; }
+    .ge-scell svg { display: block; width: 100%; height: auto; }
+    .ge-scell .ge-sempty { display: block; width: 100%; height: 4.2rem; border-radius: 50%; border: 2px dashed #b8a078; background: #efe6d2; box-sizing: border-box; }
+    .ge-slab { display: block; margin: 0.2rem 0 0; font: 700 0.68rem/1.2 var(--ui-font); overflow-wrap: break-word; overflow-wrap: anywhere; }
+    .ge-stamp-pop { position: absolute; left: 50%; top: 38%; width: 9.2rem; margin-left: -4.6rem; margin-top: -4.6rem; z-index: 8; pointer-events: none; text-align: center; }
+    .ge-stamp-pop .ge-seal { -webkit-animation: geStampIn 0.55s ease-out; animation: geStampIn 0.55s ease-out; }
+    .ge-seal-lab { margin: 0.35rem 0 0; padding: 0.2rem 0.35rem; border-radius: 0.6rem; background: rgba(8,16,32,0.8); color: #ffe9a8; font: 800 0.85rem/1.25 var(--ui-font); overflow-wrap: break-word; overflow-wrap: anywhere; }
+    @-webkit-keyframes geStampIn {
+      from { -webkit-transform: scale(0.2) rotate(-18deg); transform: scale(0.2) rotate(-18deg); opacity: 0; }
+      to { -webkit-transform: scale(1) rotate(-6deg); transform: scale(1) rotate(-6deg); opacity: 1; }
+    }
+    @keyframes geStampIn {
+      from { -webkit-transform: scale(0.2) rotate(-18deg); transform: scale(0.2) rotate(-18deg); opacity: 0; }
+      to { -webkit-transform: scale(1) rotate(-6deg); transform: scale(1) rotate(-6deg); opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ge-stamp-pop .ge-seal { -webkit-animation: none; animation: none; }
+    }
+
     .bs-card { background: rgba(20, 12, 52, 0.84); border: 2px solid rgba(141, 255, 166, 0.4); border-radius: 1.3rem; padding: 0.8rem; box-sizing: border-box; overflow: hidden; position: relative; }
     .bs-tag { margin: 0; text-align: center; font: 700 1.05rem/1.3 var(--ui-font); color: #c9ffd6; }
     .bs-sec { margin: 0.2rem 0 0; font: 800 1.05rem/1.2 var(--ui-font); color: #ffe9a8; }
@@ -11720,6 +11765,7 @@
         ns: nsClean(a.ns),
         snd: sndClean(a.snd),
         hw: hwClean(a.hw),
+        gp: geGpClean(a.gp),
         updated: Number(a.updated) || 0 };
     }
     let avatar = (function () { try { return avClean(JSON.parse(localStorage.getItem(AV_KEY) || "null")); } catch (e) { return avClean(null); } })();
@@ -11811,7 +11857,8 @@
           bb: bbMerge(avatar.bb, remote.bb),
           ns: nsMerge(avatar.ns, remote.ns, localNewer),
           snd: sndMerge(avatar.snd, remote.snd, localNewer),
-          hw: hwMerge(avatar.hw, remote.hw) }, petAllMerge(avatar.pets, remote.pets, avatar.pet, remote.pet, localNewer)));
+          hw: hwMerge(avatar.hw, remote.hw),
+          gp: geGpMerge(avatar.gp, remote.gp) }, petAllMerge(avatar.pets, remote.pets, avatar.pet, remote.pet, localNewer)));
         avatar.updated = upd;
         try { localStorage.setItem(AV_KEY, JSON.stringify(avatar)); } catch (e) {}
         if (JSON.stringify(Object.assign({}, remote, { updated: 0 })) !== JSON.stringify(Object.assign({}, avatar, { updated: 0 }))) avSetPending(true);
@@ -16080,9 +16127,8 @@
 
     // ===== Brick by Brick 3D shelf: three.js is loaded only when the shelf opens. Flat pictures if WebGL is missing. =====
     const BB3 = { T: null, Orbit: null, loading: null, failed: false, host: null, shelf: null, pop: null };
-    // ===== Globe Explorer (phase 1). Later phases not built: Fly To (plane to
-    // continents / countries / capitals / landmarks), Landmark Hunt, Animal Homes,
-    // Day and Night real sunlight, Mystery Place clues, and Passport stamps.
+    // ===== Globe Explorer (phase 1 + 2). Shared bright globe, (1-v) id-map
+    // sampling, +1 point and +2 coins, no pet growth, no wrong-answer penalty.
     const GE_LATER = ["fly", "landmarks", "animals", "daynight", "mystery", "passport"];
     const GE_ITEMS = {
       africa:          { id: 1,  kind: "continent", name: "Africa",          color: "#e6b308", rgb: [230, 179, 8],   hint: "Look for the big continent south of Europe, between the Atlantic and Indian oceans." },
@@ -16107,6 +16153,53 @@
     const GE_CONTINENTS = ["africa", "antarctica", "asia", "australia", "europe", "north america", "south america"];
     const GE_OCEANS = ["pacific", "atlantic", "indian", "arctic", "southern"];
     const GE_WAIALUA = { lat: 21.5767, lon: -158.1303 };
+
+    const GE_COUNTRIES = [
+      { key: "usa", name: "United States", id: 1, lat: 45.791, lon: -112.5879 },
+      { key: "canada", name: "Canada", id: 2, lat: 61.6113, lon: -97.998 },
+      { key: "mexico", name: "Mexico", id: 3, lat: 23.9941, lon: -102.5684 },
+      { key: "cuba", name: "Cuba", id: 4, lat: 21.1816, lon: -77.6074 },
+      { key: "brazil", name: "Brazil", id: 5, lat: -10.8105, lon: -52.998 },
+      { key: "argentina", name: "Argentina", id: 6, lat: -35.4199, lon: -65.127 },
+      { key: "peru", name: "Peru", id: 7, lat: -9.2285, lon: -74.4434 },
+      { key: "chile", name: "Chile", id: 8, lat: -38.7598, lon: -71.9824 },
+      { key: "colombia", name: "Colombia", id: 9, lat: 3.9551, lon: -73.0371 },
+      { key: "uk", name: "United Kingdom", id: 10, lat: 53.877, lon: -2.373 },
+      { key: "france", name: "France", id: 11, lat: 46.4941, lon: 2.373 },
+      { key: "germany", name: "Germany", id: 12, lat: 51.0645, lon: 10.2832 },
+      { key: "italy", name: "Italy", id: 13, lat: 42.627, lon: 12.041 },
+      { key: "spain", name: "Spain", id: 14, lat: 40.3418, lon: -3.6035 },
+      { key: "russia", name: "Russia", id: 15, lat: 61.9629, lon: 96.5918 },
+      { key: "greece", name: "Greece", id: 16, lat: 38.9355, lon: 22.4121 },
+      { key: "norway", name: "Norway", id: 17, lat: 65.6543, lon: 13.2715 },
+      { key: "sweden", name: "Sweden", id: 18, lat: 62.8418, lon: 16.6113 },
+      { key: "ireland", name: "Ireland", id: 19, lat: 53.1738, lon: -7.998 },
+      { key: "poland", name: "Poland", id: 20, lat: 52.1191, lon: 19.4238 },
+      { key: "egypt", name: "Egypt", id: 21, lat: 26.4551, lon: 29.7949 },
+      { key: "south africa", name: "South Africa", id: 22, lat: -28.916, lon: 25.0488 },
+      { key: "nigeria", name: "Nigeria", id: 23, lat: 9.5801, lon: 7.998 },
+      { key: "kenya", name: "Kenya", id: 24, lat: 0.6152, lon: 37.8809 },
+      { key: "ethiopia", name: "Ethiopia", id: 25, lat: 8.7012, lon: 39.6387 },
+      { key: "morocco", name: "Morocco", id: 26, lat: 29.7949, lon: -8.5254 },
+      { key: "china", name: "China", id: 27, lat: 36.4746, lon: 103.9746 },
+      { key: "india", name: "India", id: 28, lat: 22.9395, lon: 79.541 },
+      { key: "japan", name: "Japan", id: 29, lat: 37.002, lon: 138.7793 },
+      { key: "south korea", name: "South Korea", id: 30, lat: 36.4746, lon: 127.8809 },
+      { key: "indonesia", name: "Indonesia", id: 31, lat: -2.1973, lon: 115.9277 },
+      { key: "thailand", name: "Thailand", id: 32, lat: 14.8535, lon: 100.9863 },
+      { key: "vietnam", name: "Vietnam", id: 33, lat: 15.2051, lon: 108.0176 },
+      { key: "philippines", name: "Philippines", id: 34, lat: 15.2051, lon: 121.0254 },
+      { key: "saudi arabia", name: "Saudi Arabia", id: 35, lat: 24.1699, lon: 44.5605 },
+      { key: "turkey", name: "Turkey", id: 36, lat: 39.1113, lon: 35.0684 },
+      { key: "australia", name: "Australia", id: 37, lat: -25.752, lon: 134.5605 },
+      { key: "new zealand", name: "New Zealand", id: 38, lat: -41.748, lon: 172.8809 },
+      { key: "iceland", name: "Iceland", id: 39, lat: 65.127, lon: -18.7207 },
+      { key: "portugal", name: "Portugal", id: 40, lat: 39.6387, lon: -8.1738 },
+    ];
+    const GE_COUNTRY_BY_ID = {};
+    const GE_COUNTRY_BY_KEY = {};
+    GE_COUNTRIES.forEach(function (c) { GE_COUNTRY_BY_ID[c.id] = c; GE_COUNTRY_BY_KEY[c.key] = c; });
+
     const ge = {
       view: "hub", found: {}, queue: [], target: "", msg: "", msgKind: "",
       ready: false, lite: false, reduce: false, flying: false, hawStep: 0,
@@ -16175,10 +16268,12 @@
       return "assets/globe/earth-2k.jpg";
     }
     function geReset() {
+      geClearExtras();
       geDispose();
       ge.view = "hub"; ge.found = {}; ge.queue = []; ge.target = "";
       ge.msg = ""; ge.msgKind = ""; ge.flying = false; ge.hawStep = 0;
       ge.spinning = true; ge.status = "";
+      ge.level = ""; ge.nightOn = false;
     }
     function geLeave() {
       if (state.phase !== "setup" || currentPage() !== "globe") { geDispose(); return; }
@@ -16205,6 +16300,8 @@
       ge.wrap = null; ge.holder = null; ge.scene = null; ge.camera = null;
       ge.earth = null; ge.ball = null; ge.glowMesh = null; ge.glowCanvas = null; ge.glowTex = null;
       ge.atmo = null; ge.stars = null; ge.pin = null; ge.sun = null; ge.ray = null;
+      ge.plane = null; ge.marks = null; ge.nightMat = null; ge.dayMat = null; ge.dayMap = null;
+      ge.coData = null; ge.hemi = null; ge.pinItems = null;
       ge.T = null; ge.ready = false; ge.idData = null;
     }
     function geOnResize() { ge.needResize = true; }
@@ -16228,6 +16325,7 @@
     }
 
     function geToHub() {
+      geClearExtras();
       ge.view = "hub"; ge.flying = false; ge.msg = ""; ge.msgKind = "";
       ge.spinning = !ge.reduce; ge.hawStep = 0;
       if (ge.pin) ge.pin.visible = false;
@@ -16304,6 +16402,7 @@
       const ok = item.key === ge.target;
       if (ok) {
         ge.found[item.key] = 1;
+        geStampEarn(item.key);
         geReward();
         try { playTone(true); } catch (e) {}
         gePaintGlow();
@@ -16316,6 +16415,7 @@
           ge.msg = ge.view === "oceans" ? "You found all 5 oceans!" : "You found all 7 continents!";
           ge.msgKind = "ok";
           say(ge.msg);
+          geStampEarn(ge.view === "oceans" ? "g-oceans" : "g-continents");
           try { if (typeof bbSound === "function") bbSound("win"); } catch (e) {}
         }
         gePaintHud();
@@ -16347,6 +16447,11 @@
       const actions = document.getElementById("ge-actions");
       const cap = document.getElementById("ge-cap");
       if (!prompt) { render(); return; }
+      if (gePaintHud2(prompt, progress, msg, found, cap)) {
+        if (actions) geFillActions(actions);
+        gePaintExtra();
+        return;
+      }
       let list = [], total = 0, label = "";
       if (ge.view === "continents") { list = GE_CONTINENTS; total = 7; label = "Continents"; }
       if (ge.view === "oceans") { list = GE_OCEANS; total = 5; label = "Oceans"; }
@@ -16379,6 +16484,95 @@
         geFillFound(found, list);
       }
       if (actions) geFillActions(actions);
+      gePaintExtra();
+    }
+    function gePaintHud2(prompt, progress, msg, found, cap) {
+      const views = { flypick: 1, fly: 1, hunt: 1, animals: 1, daynight: 1, mystery: 1, passport: 1 };
+      if (!views[ge.view]) return false;
+      const n = Object.keys(ge.found).length;
+      if (found) found.innerHTML = "";
+      if (cap) cap.hidden = true;
+      msg.textContent = ge.msg || "";
+      msg.className = "ge-msg" + (ge.msgKind ? " " + ge.msgKind : "");
+      if (ge.view === "flypick") {
+        prompt.textContent = "Fly To";
+        progress.textContent = "";
+      } else if (ge.view === "fly") {
+        const lab = ge.level === "continents" ? "Continents" : ge.level === "countries" ? "Countries" : ge.level === "capitals" ? "Capitals" : "Landmarks";
+        const total = ge.level === "continents" ? 7 : ge.level === "countries" ? GE_COUNTRIES.length : ge.level === "capitals" ? GE_CAPS.length : GE_LANDMARKS.length;
+        prompt.innerHTML = ge.target ? ("Find: <b>" + geTargetName() + "</b>") : (ge.msg || lab);
+        progress.textContent = lab + ": " + n + " / " + total;
+      } else if (ge.view === "hunt") {
+        if (ge.huntMode === "quiz" && ge.target) {
+          prompt.innerHTML = "Find: <b>" + geTargetName() + "</b>";
+          progress.textContent = "Landmarks: " + n + " / " + GE_LANDMARKS.length;
+        } else if (ge.huntMode === "quiz" && !ge.target) {
+          prompt.textContent = ge.msg || "You found every landmark!";
+          progress.textContent = "Landmarks: " + n + " / " + GE_LANDMARKS.length;
+        } else {
+          prompt.textContent = "Landmark Hunt";
+          progress.textContent = "Tap a pin to read a fact.";
+        }
+      } else if (ge.view === "animals") {
+        prompt.textContent = "Animal Homes";
+        progress.textContent = "Homes: " + n + " / " + GE_ANIMALS.length;
+      } else if (ge.view === "daynight") {
+        const c = geCityByKey(ge.target);
+        if (c) {
+          prompt.innerHTML = "Is it day or night in <b>" + c.name + "</b> right now?";
+          progress.textContent = "Quiz: " + n + " / " + GE_CITIES.length;
+        } else {
+          prompt.textContent = "Day and Night";
+          progress.textContent = n ? ("Quiz: " + n + " / " + GE_CITIES.length) : "Sunlight as it is on Earth right now.";
+        }
+      } else if (ge.view === "mystery") {
+        const left = ge.queue.filter(function (k) { return !ge.found[k]; }).length;
+        const total = ge.queue.length;
+        if (ge.target) {
+          prompt.textContent = "Mystery Place";
+          progress.textContent = "Mysteries: " + (total - left + 1) + " / " + total + "  ·  Clues: " + ge.clueN + " / 3";
+        } else {
+          prompt.textContent = ge.msg || "Mystery Place";
+          progress.textContent = "Mysteries: " + total + " / " + total;
+        }
+      } else if (ge.view === "passport") {
+        prompt.textContent = "Passport";
+        progress.textContent = "";
+        msg.textContent = "";
+      }
+      return true;
+    }
+    function gePaintExtra() {
+      const tray = document.getElementById("ge-tray");
+      const fact = document.getElementById("ge-fact");
+      const clues = document.getElementById("ge-clues");
+      const pass = document.getElementById("ge-pass");
+      const times = document.getElementById("ge-times");
+      const stage = document.getElementById("ge-stage");
+      const note = document.getElementById("ge-note");
+      if (ge.view !== "animals" && tray) { tray.hidden = true; }
+      if (ge.view !== "hunt" && fact) { fact.hidden = true; }
+      if (ge.view !== "mystery" && clues) { clues.hidden = true; clues.innerHTML = ""; }
+      if (ge.view !== "passport" && pass) { pass.hidden = true; }
+      if (ge.view !== "daynight" && times) { times.hidden = true; }
+      if (stage && ge.view !== "passport") stage.hidden = false;
+      if (note) note.style.display = ge.view === "passport" ? "none" : "";
+      if (ge.view === "animals") geFillTray();
+      if (ge.view === "hunt") { if (!ge.pinItems) geBuildLmPins(); }
+      if (ge.view === "daynight") geFillTimes();
+      if (ge.view === "passport") geFillPassport();
+      if (ge.view === "mystery") geFillClues();
+    }
+    function geFillClues() {
+      const box = document.getElementById("ge-clues");
+      if (!box) return;
+      const m = geMysteryRec();
+      if (ge.view !== "mystery" || !m) { box.hidden = true; box.innerHTML = ""; return; }
+      box.hidden = false;
+      box.innerHTML = "";
+      for (let i = 0; i < ge.clueN && i < m.clues.length; i++) {
+        box.appendChild(el("p", { class: "ge-clue", text: "Clue " + (i + 1) + ": " + m.clues[i] }));
+      }
     }
     function geFillFound(host, list) {
       host.innerHTML = "";
@@ -16396,7 +16590,69 @@
       if (ge.view === "hub") {
         host.appendChild(el("button", { type: "button", class: "ge-btn", text: "Continent Quest", onClick: geStartContinents }));
         host.appendChild(el("button", { type: "button", class: "ge-btn", text: "Ocean Explorer", onClick: geStartOceans }));
+        host.appendChild(el("button", { type: "button", class: "ge-btn", text: "Fly To", onClick: geStartFlyPick }));
+        host.appendChild(el("button", { type: "button", class: "ge-btn", text: "Landmark Hunt", onClick: geStartHunt }));
+        host.appendChild(el("button", { type: "button", class: "ge-btn", text: "Animal Homes", onClick: geStartAnimals }));
+        host.appendChild(el("button", { type: "button", class: "ge-btn", text: "Day and Night", onClick: geStartDayNight }));
+        host.appendChild(el("button", { type: "button", class: "ge-btn", text: "Mystery Place", onClick: geStartMystery }));
         host.appendChild(el("button", { type: "button", class: "ge-btn alt", text: "Hawaii Zoom", onClick: geStartHawaii }));
+        host.appendChild(el("button", { type: "button", class: "ge-btn alt", text: "Passport", onClick: geStartPassport }));
+        return;
+      }
+      if (ge.view === "flypick") {
+        const levels = geFlyLevels();
+        levels.forEach(function (lv) {
+          host.appendChild(el("button", { type: "button", class: "ge-btn", text: lv.label, onClick: function () { geStartFly(lv.id); } }));
+        });
+        host.appendChild(el("button", { type: "button", class: "ge-btn alt", text: "Back to globe", onClick: geToHub }));
+        return;
+      }
+      if (ge.view === "fly" && !ge.target) {
+        host.appendChild(el("button", { type: "button", class: "ge-btn", text: "Play this level again", onClick: function () { geStartFly(ge.level); } }));
+        host.appendChild(el("button", { type: "button", class: "ge-btn", text: "Another Fly To level", onClick: geStartFlyPick }));
+        host.appendChild(el("button", { type: "button", class: "ge-btn alt", text: "Back to globe", onClick: geToHub }));
+        return;
+      }
+      if (ge.view === "hunt" && ge.huntMode === "explore") {
+        host.appendChild(el("button", { type: "button", class: "ge-btn", text: "Start the quiz", onClick: geStartHuntQuiz }));
+        host.appendChild(el("button", { type: "button", class: "ge-btn alt", text: "Back to globe", onClick: geToHub }));
+        return;
+      }
+      if (ge.view === "hunt" && ge.huntMode === "quiz" && !ge.target) {
+        host.appendChild(el("button", { type: "button", class: "ge-btn", text: "Play the quiz again", onClick: geStartHuntQuiz }));
+        host.appendChild(el("button", { type: "button", class: "ge-btn", text: "Look around again", onClick: geStartHunt }));
+        host.appendChild(el("button", { type: "button", class: "ge-btn alt", text: "Back to globe", onClick: geToHub }));
+        return;
+      }
+      if (ge.view === "animals" && Object.keys(ge.found).length >= GE_ANIMALS.length) {
+        host.appendChild(el("button", { type: "button", class: "ge-btn", text: "Play again", onClick: geStartAnimals }));
+        host.appendChild(el("button", { type: "button", class: "ge-btn alt", text: "Back to globe", onClick: geToHub }));
+        return;
+      }
+      if (ge.view === "daynight") {
+        if (ge.target) {
+          const dayB = el("button", { type: "button", class: "ge-btn ge-half", text: "Day", onClick: function () { geDayAnswer(true); } });
+          const nightB = el("button", { type: "button", class: "ge-btn ge-half", text: "Night", onClick: function () { geDayAnswer(false); } });
+          host.appendChild(dayB);
+          host.appendChild(nightB);
+          return;
+        }
+        host.appendChild(el("button", { type: "button", class: "ge-btn", text: ge.found && Object.keys(ge.found).length ? "Quiz me again" : "Quiz me", onClick: geStartDayQuiz }));
+        host.appendChild(el("button", { type: "button", class: "ge-btn alt", text: "Back to globe", onClick: geToHub }));
+        return;
+      }
+      if (ge.view === "mystery" && ge.target) {
+        if (ge.clueN < 3) host.appendChild(el("button", { type: "button", class: "ge-btn", text: "Next clue", onClick: geMoreClue }));
+        host.appendChild(el("button", { type: "button", class: "ge-btn alt", text: "Back to globe", onClick: geToHub }));
+        return;
+      }
+      if (ge.view === "mystery" && !ge.target) {
+        host.appendChild(el("button", { type: "button", class: "ge-btn", text: "Play again", onClick: geStartMystery }));
+        host.appendChild(el("button", { type: "button", class: "ge-btn alt", text: "Back to globe", onClick: geToHub }));
+        return;
+      }
+      if (ge.view === "passport") {
+        host.appendChild(el("button", { type: "button", class: "ge-btn alt", text: "Back to globe", onClick: geToHub }));
         return;
       }
       if (ge.view === "continents" && !ge.target && Object.keys(ge.found).length >= 7) {
@@ -16432,10 +16688,21 @@
       stage.appendChild(ge.wrap);
       stage.appendChild(el("div", { class: "ge-pin-lab", id: "ge-pin-lab", hidden: true, text: "You are here" }));
       stage.appendChild(el("p", { class: "ge-cap", id: "ge-cap", hidden: true, text: "" }));
+      stage.appendChild(el("div", { class: "ge-pins", id: "ge-pins", hidden: true }));
+      stage.appendChild(el("div", { class: "ge-times", id: "ge-times", hidden: true }));
+      stage.appendChild(el("div", { class: "ge-stamp-pop", id: "ge-stamp-pop", hidden: true }));
       card.appendChild(stage);
+      card.appendChild(el("div", { class: "ge-clues", id: "ge-clues", hidden: true }));
+      card.appendChild(el("div", { class: "ge-fact", id: "ge-fact", hidden: true }));
+      card.appendChild(el("div", { class: "ge-tray", id: "ge-tray", hidden: true }));
+      card.appendChild(el("div", { class: "ge-pass", id: "ge-pass", hidden: true }));
       card.appendChild(el("div", { class: "ge-actions", id: "ge-actions" }));
-      card.appendChild(el("p", { class: "ge-note", text: "Drag to spin \u00B7 pinch or scroll to zoom \u00B7 tap to choose" }));
-      setTimeout(function () { gePaintHud(); geEnsure(); }, 0);
+      card.appendChild(el("p", { class: "ge-note", id: "ge-note", text: "Drag to spin \u00B7 pinch or scroll to zoom \u00B7 tap to choose" }));
+      if (!document.getElementById("ge-ghost")) {
+        const ghost = el("div", { class: "ge-ghost", id: "ge-ghost", hidden: true });
+        document.body.appendChild(ghost);
+      }
+      setTimeout(function () { geBindDrag(); gePaintHud(); geEnsure(); }, 0);
       return card;
     }
 
@@ -16516,6 +16783,7 @@
       // without a dark terminator; MeshBasicMaterial ignores lights anyway.
       const hemi = new T.HemisphereLight(0xfff6e8, 0x6a8aaa, 1.15);
       scene.add(hemi);
+      ge.hemi = hemi;
       scene.add(new T.AmbientLight(0xffffff, lite ? 1.25 : 1.05));
       const sun = new T.DirectionalLight(0xfff7ea, 0.22);
       sun.position.set(-1.4, 1.6, 1.2);
@@ -16524,8 +16792,12 @@
 
       geMakeStars(T, scene, lite);
 
-      return Promise.all([geLoadImage(geEarthSrc()), geLoadImage("assets/globe/id-map.png")]).then(function (ims) {
-        const earthIm = ims[0], idIm = ims[1];
+      return Promise.all([
+        geLoadImage(geEarthSrc()),
+        geLoadImage("assets/globe/id-map.png"),
+        geLoadImage("assets/globe/country-map.png").catch(function () { return null; })
+      ]).then(function (ims) {
+        const earthIm = ims[0], idIm = ims[1], coIm = ims[2];
         const map = new T.Texture(geBoostEarth(earthIm));
         map.needsUpdate = true;
         if (T.SRGBColorSpace) map.colorSpace = T.SRGBColorSpace;
@@ -16538,6 +16810,8 @@
         const segs = lite ? 64 : 80;
         // Unlit / emissive so the whole visible face stays bright and vivid.
         const globeMat = new T.MeshBasicMaterial({ map: map });
+        ge.dayMat = globeMat;
+        ge.dayMap = map;
         const ball = new T.Group();
         scene.add(ball);
         ge.ball = ball;
@@ -16553,6 +16827,15 @@
         idX.drawImage(idIm, 0, 0);
         ge.idW = idC.width; ge.idH = idC.height;
         ge.idData = idX.getImageData(0, 0, ge.idW, ge.idH).data;
+        if (coIm) {
+          const coC = document.createElement("canvas");
+          coC.width = coIm.naturalWidth || coIm.width;
+          coC.height = coIm.naturalHeight || coIm.height;
+          const coX = coC.getContext("2d");
+          coX.drawImage(coIm, 0, 0);
+          ge.coW = coC.width; ge.coH = coC.height;
+          ge.coData = coX.getImageData(0, 0, ge.coW, ge.coH).data;
+        }
 
         const glowC = document.createElement("canvas");
         glowC.width = ge.idW; glowC.height = ge.idH;
@@ -16579,6 +16862,12 @@
         ge.pin = geMakePin(T);
         ge.pin.visible = false;
         ball.add(ge.pin);
+        ge.plane = geMakePlane(T);
+        ge.plane.visible = false;
+        ball.add(ge.plane);
+        ge.marks = new T.Group();
+        ball.add(ge.marks);
+        if (ge.nightOn) geSetDayNight(true);
 
         ge.ray = new T.Raycaster();
         geBindPointer(canvas);
@@ -16735,8 +17024,28 @@
 
     function gePick(clientX, clientY) {
       if (!ge.ready || !ge.camera || !ge.earth || ge.flying) return;
-      const id = gePickId(clientX, clientY);
-      if (id) geOnTapId(id);
+      if (ge.view === "hunt" && ge.huntMode === "explore") return;
+      const hit = geHitAt(clientX, clientY);
+      if (!hit) return;
+      if (ge.view === "fly") { geFlyOnHit(hit); return; }
+      if (ge.view === "mystery") { geMysteryOnPoint(null, hit.lat, hit.lon, hit.id, hit.country); return; }
+      if (ge.view === "animals") { geAnimalsOnId(hit.id); return; }
+      if (ge.view === "hunt" && ge.huntMode === "quiz") {
+        let best = null, bd = 999;
+        for (let i = 0; i < GE_LANDMARKS.length; i++) {
+          const lm = GE_LANDMARKS[i];
+          const d = geAngDist(hit.lat, hit.lon, lm.lat, lm.lon);
+          if (d < bd) { bd = d; best = lm; }
+        }
+        if (best && bd <= (best.r || 8) + 3) geFlyOnHuntTap(best);
+        else {
+          ge.msg = "Try tapping closer to " + geTargetName() + ".";
+          ge.msgKind = "hint";
+          gePaintHud();
+        }
+        return;
+      }
+      if (hit.id) geOnTapId(hit.id);
     }
     function geTapLatLon(lat, lon) {
       const uv = geLatLonToUv(lat, lon);
@@ -16780,6 +17089,9 @@
     }
     function geLoop() {
       ge.raf = requestAnimationFrame(geLoop);
+      if (ge.planeAnim) geStepPlane();
+      if (ge.nightOn) geUpdateSun();
+      if (ge.view === "hunt") geUpdateLmPins();
       if (ge.needResize) geResize();
       if (ge.spinning && ge.ball && !ge.pointer.down && !ge.flying && !ge.reduce) {
         ge.ball.rotation.y += 0.0009;
@@ -16875,6 +17187,7 @@
             gePlacePin(s.lat, s.lon);
             if (ge.controls) { ge.controls.enabled = true; }
             ge.flying = false;
+            geStampEarn("g-hawaii");
             say("You are here. Waialua, on the island of Oahu, in Hawaii.");
             gePaintHud();
             return;
@@ -16884,6 +17197,1212 @@
       }
       run(0);
     }
+
+    const GE_PLACE_LL = {
+      africa: [7, 20], antarctica: [-80, 0], asia: [40, 95], australia: [-25, 134],
+      europe: [50, 15], "north america": [45, -100], "south america": [-14, -60],
+      pacific: [0, -160], atlantic: [15, -38], indian: [-15, 76], arctic: [84, 0], southern: [-65, 20]
+    };
+    const GE_CAPS = [
+      { key: "washington", name: "Washington, D.C.", country: "usa", lat: 38.9072, lon: -77.0369 },
+      { key: "ottawa", name: "Ottawa", country: "canada", lat: 45.4215, lon: -75.6972 },
+      { key: "mexico city", name: "Mexico City", country: "mexico", lat: 19.4326, lon: -99.1332 },
+      { key: "havana", name: "Havana", country: "cuba", lat: 23.1136, lon: -82.3666 },
+      { key: "brasilia", name: "Bras\u00edlia", country: "brazil", lat: -15.7975, lon: -47.8919 },
+      { key: "buenos aires", name: "Buenos Aires", country: "argentina", lat: -34.6037, lon: -58.3816 },
+      { key: "lima", name: "Lima", country: "peru", lat: -12.0464, lon: -77.0428 },
+      { key: "santiago", name: "Santiago", country: "chile", lat: -33.4489, lon: -70.6693 },
+      { key: "bogota", name: "Bogot\u00e1", country: "colombia", lat: 4.7110, lon: -74.0721 },
+      { key: "london", name: "London", country: "uk", lat: 51.5074, lon: -0.1278 },
+      { key: "paris", name: "Paris", country: "france", lat: 48.8566, lon: 2.3522 },
+      { key: "berlin", name: "Berlin", country: "germany", lat: 52.5200, lon: 13.4050 },
+      { key: "rome", name: "Rome", country: "italy", lat: 41.9028, lon: 12.4964 },
+      { key: "madrid", name: "Madrid", country: "spain", lat: 40.4168, lon: -3.7038 },
+      { key: "moscow", name: "Moscow", country: "russia", lat: 55.7558, lon: 37.6173 },
+      { key: "athens", name: "Athens", country: "greece", lat: 37.9838, lon: 23.7275 },
+      { key: "oslo", name: "Oslo", country: "norway", lat: 59.9139, lon: 10.7522 },
+      { key: "stockholm", name: "Stockholm", country: "sweden", lat: 59.3293, lon: 18.0686 },
+      { key: "dublin", name: "Dublin", country: "ireland", lat: 53.3498, lon: -6.2603 },
+      { key: "warsaw", name: "Warsaw", country: "poland", lat: 52.2297, lon: 21.0122 },
+      { key: "cairo", name: "Cairo", country: "egypt", lat: 30.0444, lon: 31.2357 },
+      { key: "pretoria", name: "Pretoria", country: "south africa", lat: -25.7479, lon: 28.2293 },
+      { key: "abuja", name: "Abuja", country: "nigeria", lat: 9.0765, lon: 7.3986 },
+      { key: "nairobi", name: "Nairobi", country: "kenya", lat: -1.2921, lon: 36.8219 },
+      { key: "addis", name: "Addis Ababa", country: "ethiopia", lat: 9.0320, lon: 38.7469 },
+      { key: "rabat", name: "Rabat", country: "morocco", lat: 34.0209, lon: -6.8416 },
+      { key: "beijing", name: "Beijing", country: "china", lat: 39.9042, lon: 116.4074 },
+      { key: "delhi", name: "New Delhi", country: "india", lat: 28.6139, lon: 77.2090 },
+      { key: "tokyo", name: "Tokyo", country: "japan", lat: 35.6762, lon: 139.6503 },
+      { key: "seoul", name: "Seoul", country: "south korea", lat: 37.5665, lon: 126.9780 },
+      { key: "jakarta", name: "Jakarta", country: "indonesia", lat: -6.2088, lon: 106.8456 },
+      { key: "bangkok", name: "Bangkok", country: "thailand", lat: 13.7563, lon: 100.5018 },
+      { key: "hanoi", name: "Hanoi", country: "vietnam", lat: 21.0278, lon: 105.8342 },
+      { key: "manila", name: "Manila", country: "philippines", lat: 14.5995, lon: 120.9842 },
+      { key: "riyadh", name: "Riyadh", country: "saudi arabia", lat: 24.7136, lon: 46.6753 },
+      { key: "ankara", name: "Ankara", country: "turkey", lat: 39.9334, lon: 32.8597 },
+      { key: "canberra", name: "Canberra", country: "australia", lat: -35.2809, lon: 149.1300 },
+      { key: "wellington", name: "Wellington", country: "new zealand", lat: -41.2865, lon: 174.7762 },
+      { key: "reykjavik", name: "Reykjav\u00edk", country: "iceland", lat: 64.1466, lon: -21.9426 },
+      { key: "lisbon", name: "Lisbon", country: "portugal", lat: 38.7223, lon: -9.1393 }
+    ];
+    const GE_LANDMARKS = [
+      { key: "giza", name: "the Pyramids of Giza", short: "Pyramids of Giza", lat: 29.9792, lon: 31.1342, r: 8, country: "egypt", icon: "giza",
+        fact: "These huge stone pyramids were built in Egypt as tombs for ancient kings. The biggest one, the Great Pyramid, is still one of the tallest and oldest buildings in the world." },
+      { key: "eiffel", name: "the Eiffel Tower", short: "Eiffel Tower", lat: 48.8584, lon: 2.2945, r: 6, country: "france", icon: "eiffel",
+        fact: "The Eiffel Tower is a tall iron tower in Paris, France. People ride elevators to look out over the city, and at night the tower sparkles with lights." },
+      { key: "wall", name: "the Great Wall of China", short: "Great Wall", lat: 40.4319, lon: 116.5704, r: 10, country: "china", icon: "wall",
+        fact: "The Great Wall is a long line of stone walls and towers across northern China. It was built over many years to help guard the country, and you can still walk on parts of it today." },
+      { key: "canyon", name: "the Grand Canyon", short: "Grand Canyon", lat: 36.1069, lon: -112.1129, r: 8, country: "usa", icon: "canyon",
+        fact: "The Grand Canyon is a deep, colorful canyon in the United States, carved by the Colorado River over millions of years. It is so wide and deep that the other side can look tiny." },
+      { key: "maunakea", name: "Mauna Kea", short: "Mauna Kea", lat: 19.8207, lon: -155.4681, r: 6, country: "usa", icon: "volcano",
+        fact: "Mauna Kea is a giant volcano on the island of Hawaii. Measured from the sea floor it is taller than Mount Everest, and the clear air at the top is great for looking at the stars." },
+      { key: "liberty", name: "the Statue of Liberty", short: "Statue of Liberty", lat: 40.6892, lon: -74.0445, r: 6, country: "usa", icon: "liberty",
+        fact: "The Statue of Liberty stands on an island in New York Harbor. France gave this statue to the United States as a gift, and she holds a torch that welcomes people to the city." },
+      { key: "taj", name: "the Taj Mahal", short: "Taj Mahal", lat: 27.1751, lon: 78.0421, r: 7, country: "india", icon: "taj",
+        fact: "The Taj Mahal is a white marble building in India. An emperor had it built as a tomb for his wife, and its tall dome and reflecting pool make it one of the most famous sights in the world." },
+      { key: "machu", name: "Machu Picchu", short: "Machu Picchu", lat: -13.1631, lon: -72.5450, r: 8, country: "peru", icon: "machu",
+        fact: "Machu Picchu is an old stone city high in the mountains of Peru. The Inca people built it long ago, and today visitors hike up to see its houses, temples, and terraces." },
+      { key: "opera", name: "the Sydney Opera House", short: "Sydney Opera House", lat: -33.8568, lon: 151.2153, r: 6, country: "australia", icon: "opera",
+        fact: "The Sydney Opera House sits on the water in Sydney, Australia. Its roof looks like giant white shells or sails, and people go there to hear music and see plays." },
+      { key: "redeemer", name: "Christ the Redeemer", short: "Christ the Redeemer", lat: -22.9519, lon: -43.2105, r: 6, country: "brazil", icon: "redeemer",
+        fact: "Christ the Redeemer is a tall statue of Jesus with arms stretched wide, standing on a mountain above Rio de Janeiro in Brazil. From up there you can see the city, the beaches, and the sea." },
+      { key: "colosseum", name: "the Colosseum", short: "Colosseum", lat: 41.8902, lon: 12.4922, r: 6, country: "italy", icon: "colosseum",
+        fact: "The Colosseum is a giant stone arena in Rome, Italy. Long ago, thousands of people sat on its seats to watch shows, and much of the building is still standing." },
+      { key: "everest", name: "Mount Everest", short: "Mount Everest", lat: 27.9881, lon: 86.9250, r: 8, country: "nepal", icon: "everest",
+        fact: "Mount Everest is the highest mountain on Earth, on the border of Nepal and China. Its top is so high that the air is thin and cold, and climbers need special gear to reach it." },
+      { key: "amazon", name: "the Amazon rainforest", short: "Amazon rainforest", lat: -3.4653, lon: -62.2159, r: 16, country: "brazil", icon: "amazon",
+        fact: "The Amazon rainforest is a huge, wet forest in South America, mostly in Brazil. It is home to more kinds of plants and animals than almost any other place on Earth." },
+      { key: "niagara", name: "Niagara Falls", short: "Niagara Falls", lat: 43.0799, lon: -79.0747, r: 6, country: "usa", icon: "niagara",
+        fact: "Niagara Falls is a group of huge waterfalls on the river between the United States and Canada. The water roars over the cliffs and makes a mist you can feel on your face." },
+      { key: "pearl", name: "Pearl Harbor", short: "Pearl Harbor", lat: 21.3649, lon: -157.9500, r: 6, country: "usa", icon: "harbor",
+        fact: "Pearl Harbor is a harbor on the island of Oahu in Hawaii. It is an important place in United States history, and today people visit to learn about the ships and the people who served there." },
+      { key: "stonehenge", name: "Stonehenge", short: "Stonehenge", lat: 51.1789, lon: -1.8262, r: 6, country: "uk", icon: "stone",
+        fact: "Stonehenge is a circle of giant standing stones in the countryside of England. People raised these stones thousands of years ago, and no one knows the whole story of how they did it." },
+      { key: "fuji", name: "Mount Fuji", short: "Mount Fuji", lat: 35.3606, lon: 138.7274, r: 6, country: "japan", icon: "fuji",
+        fact: "Mount Fuji is a tall, graceful volcano in Japan. Its snowy top is so famous that it appears in art and photos, and in summer many people hike up its trails." },
+      { key: "uluru", name: "Uluru", short: "Uluru", lat: -25.3444, lon: 131.0369, r: 8, country: "australia", icon: "uluru",
+        fact: "Uluru is a huge red rock that rises out of the desert in the middle of Australia. It is a sacred place for the Anangu people, and it can glow bright orange at sunrise and sunset." },
+      { key: "victoria", name: "Victoria Falls", short: "Victoria Falls", lat: -17.9243, lon: 25.8572, r: 7, country: "zambia", icon: "victoria",
+        fact: "Victoria Falls is a very wide waterfall on the Zambezi River, between Zambia and Zimbabwe in Africa. The spray can rise so high that it looks like smoke, and the local name means \u201cthe smoke that thunders.\u201d" },
+      { key: "goldengate", name: "the Golden Gate Bridge", short: "Golden Gate Bridge", lat: 37.8199, lon: -122.4783, r: 6, country: "usa", icon: "bridge",
+        fact: "The Golden Gate Bridge is a long red-orange bridge in San Francisco, in the United States. It crosses a windy strait of the Pacific Ocean, and its tall towers are easy to spot from far away." },
+      { key: "petra", name: "Petra", short: "Petra", lat: 30.3285, lon: 35.4444, r: 7, country: "jordan", icon: "petra",
+        fact: "Petra is an ancient city in Jordan with buildings carved right into pink-red cliffs. Long ago it was a busy trading city, and today people walk through a narrow canyon to see its famous treasury." },
+      { key: "angkor", name: "Angkor Wat", short: "Angkor Wat", lat: 13.4125, lon: 103.8670, r: 7, country: "cambodia", icon: "angkor",
+        fact: "Angkor Wat is a huge temple in Cambodia, with tall towers and long stone hallways. It was built hundreds of years ago, and its walls are covered with careful carvings." },
+      { key: "chichen", name: "Chichen Itza", short: "Chichen Itza", lat: 20.6843, lon: -88.5678, r: 7, country: "mexico", icon: "chichen",
+        fact: "Chichen Itza is an ancient Maya city in Mexico. Its most famous building is a tall stepped pyramid, and on special days of the year the sunlight makes a snake-like shadow along the stairs." },
+      { key: "acropolis", name: "the Acropolis", short: "Acropolis", lat: 37.9715, lon: 23.7267, r: 6, country: "greece", icon: "acropolis",
+        fact: "The Acropolis is a rocky hill in Athens, Greece, topped by the Parthenon, a temple with tall columns. People built it long ago to honor the goddess Athena." }
+    ];
+    const GE_LM_BY_KEY = {};
+    GE_LANDMARKS.forEach(function (x) { GE_LM_BY_KEY[x.key] = x; });
+    const GE_ANIMALS = [
+      { key: "kangaroo", name: "kangaroo", homes: ["australia"], icon: "kangaroo" },
+      { key: "penguin", name: "emperor penguin", homes: ["antarctica"], icon: "penguin" },
+      { key: "lion", name: "lion", homes: ["africa"], icon: "lion" },
+      { key: "panda", name: "giant panda", homes: ["asia"], icon: "panda" },
+      { key: "bison", name: "bison", homes: ["north america"], icon: "bison" },
+      { key: "polarbear", name: "polar bear", homes: ["north america"], icon: "polarbear", also: "arctic",
+        hint: "Polar bears live on the Arctic ice and the lands around it, especially in North America." },
+      { key: "sloth", name: "sloth", homes: ["south america"], icon: "sloth" },
+      { key: "camel", name: "camel", homes: ["africa", "asia"], icon: "camel" },
+      { key: "koala", name: "koala", homes: ["australia"], icon: "koala" },
+      { key: "elephant", name: "African elephant", homes: ["africa"], icon: "elephant" },
+      { key: "llama", name: "llama", homes: ["south america"], icon: "llama" },
+      { key: "nene", name: "n\u0113n\u0113 goose", homes: [], ids: [16], icon: "nene",
+        hint: "The n\u0113n\u0113 is Hawaii\u2019s state bird. Tap the Hawaiian Islands in the Pacific." },
+      { key: "tiger", name: "tiger", homes: ["asia"], icon: "tiger" },
+      { key: "zebra", name: "zebra", homes: ["africa"], icon: "zebra" },
+      { key: "jaguar", name: "jaguar", homes: ["south america"], icon: "jaguar" },
+      { key: "moose", name: "moose", homes: ["north america"], icon: "moose" }
+    ];
+    const GE_AN_BY_KEY = {};
+    GE_ANIMALS.forEach(function (a) { GE_AN_BY_KEY[a.key] = a; });
+    const GE_CITIES = [
+      { key: "honolulu", name: "Honolulu", lat: 21.3069, lon: -157.8583, off: -600, dst: "" },
+      { key: "losangeles", name: "Los Angeles", lat: 34.0522, lon: -118.2437, off: -480, dst: "us" },
+      { key: "newyork", name: "New York", lat: 40.7128, lon: -74.0060, off: -300, dst: "us" },
+      { key: "chicago", name: "Chicago", lat: 41.8781, lon: -87.6298, off: -360, dst: "us" },
+      { key: "london", name: "London", lat: 51.5074, lon: -0.1278, off: 0, dst: "eu" },
+      { key: "paris", name: "Paris", lat: 48.8566, lon: 2.3522, off: 60, dst: "eu" },
+      { key: "cairo", name: "Cairo", lat: 30.0444, lon: 31.2357, off: 120, dst: "" },
+      { key: "nairobi", name: "Nairobi", lat: -1.2921, lon: 36.8219, off: 180, dst: "" },
+      { key: "tokyo", name: "Tokyo", lat: 35.6762, lon: 139.6503, off: 540, dst: "" },
+      { key: "beijing", name: "Beijing", lat: 39.9042, lon: 116.4074, off: 480, dst: "" },
+      { key: "sydney", name: "Sydney", lat: -33.8688, lon: 151.2093, off: 600, dst: "au" },
+      { key: "saopaulo", name: "S\u00e3o Paulo", lat: -23.5505, lon: -46.6333, off: -180, dst: "" }
+    ];
+    const GE_TIME_CITIES = ["honolulu", "newyork", "london", "cairo", "tokyo", "sydney"];
+    const GE_MYSTERIES = [
+      { key: "pacific", kind: "ocean", name: "the Pacific Ocean",
+        clues: ["I am the biggest ocean on Earth.", "Hawaii sits in the middle of me.", "I stretch from Asia and Australia all the way to the Americas."] },
+      { key: "atlantic", kind: "ocean", name: "the Atlantic Ocean",
+        clues: ["I am the ocean between two big groups of continents.", "Ships sailing from Europe to the United States cross me.", "Africa and South America both touch my waters."] },
+      { key: "indian", kind: "ocean", name: "the Indian Ocean",
+        clues: ["I am a warm ocean in the Southern Hemisphere and the tropics.", "Africa is on my west side, and Australia is on my east side.", "India points south into me."] },
+      { key: "arctic", kind: "ocean", name: "the Arctic Ocean",
+        clues: ["I am the smallest of the five oceans.", "I am very cold, and sea ice covers much of me.", "Look for me at the very top of the globe, around the North Pole."] },
+      { key: "southern", kind: "ocean", name: "the Southern Ocean",
+        clues: ["I go all the way around the bottom of the world.", "Penguins and icebergs are at home in my waters.", "I wrap around the continent of Antarctica."] },
+      { key: "africa", kind: "continent", name: "Africa",
+        clues: ["I am a huge continent that sits across the equator.", "The Sahara Desert covers a large part of my north.", "The Nile River flows through me, and lions live on my grasslands."] },
+      { key: "antarctica", kind: "continent", name: "Antarctica",
+        clues: ["I am the coldest continent on Earth.", "Almost all of my land is covered in thick ice.", "I sit at the South Pole, at the very bottom of the globe."] },
+      { key: "asia", kind: "continent", name: "Asia",
+        clues: ["I am the biggest continent on Earth.", "More people live here than on any other continent.", "I am home to China, India, Japan, and the Himalaya mountains."] },
+      { key: "australia", kind: "continent", name: "Australia",
+        clues: ["I am the smallest of the seven continents.", "I am also a country, and I sit between the Indian and Pacific oceans.", "Kangaroos and koalas live here."] },
+      { key: "europe", kind: "continent", name: "Europe",
+        clues: ["I am a continent north of Africa and west of Asia.", "Many old cities like Paris, Rome, and London are here.", "The Alps are a famous mountain range on me."] },
+      { key: "north america", kind: "continent", name: "North America",
+        clues: ["I am a continent in the Northern Hemisphere.", "Canada, the United States, and Mexico are on me.", "I sit between the Pacific and Atlantic oceans, north of South America."] },
+      { key: "south america", kind: "continent", name: "South America",
+        clues: ["I am a continent that comes to a point near the bottom.", "The Amazon rainforest covers a big part of me.", "I am just south of North America, and Brazil is my biggest country."] },
+      { key: "egypt", kind: "country", name: "Egypt",
+        clues: ["I am a country in the northeast of Africa.", "The Nile River runs through me and into the Mediterranean Sea.", "The Pyramids of Giza stand in my desert."] },
+      { key: "usa", kind: "country", name: "the United States",
+        clues: ["I am a large country on the continent of North America.", "I stretch from the Atlantic Ocean to the Pacific Ocean.", "Hawaii is one of my states, far out in the Pacific."] },
+      { key: "brazil", kind: "country", name: "Brazil",
+        clues: ["I am the biggest country in South America.", "People here speak Portuguese.", "A lot of the Amazon rainforest is inside my borders."] },
+      { key: "china", kind: "country", name: "China",
+        clues: ["I am a very large country in East Asia.", "More people live in me than in almost any other country.", "The Great Wall was built across my northern lands."] },
+      { key: "india", kind: "country", name: "India",
+        clues: ["I am a large country in South Asia.", "I am shaped a bit like a triangle pointing into the ocean.", "The Taj Mahal is one of my most famous buildings."] },
+      { key: "japan", kind: "country", name: "Japan",
+        clues: ["I am a country made of islands off the east coast of Asia.", "My most famous mountain is a snow-capped volcano.", "Tokyo, my capital, is one of the biggest cities in the world."] },
+      { key: "france", kind: "country", name: "France",
+        clues: ["I am a country in western Europe.", "My capital is Paris.", "A tall iron tower named after an engineer is my most famous landmark."] },
+      { key: "italy", kind: "country", name: "Italy",
+        clues: ["I am a country in southern Europe.", "On the map I look a bit like a boot kicking a ball.", "Rome, my capital, is home to the Colosseum."] },
+      { key: "uk", kind: "country", name: "the United Kingdom",
+        clues: ["I am a country made of islands northwest of Europe.", "England, Scotland, Wales, and Northern Ireland are part of me.", "London, my capital, sits on the River Thames."] },
+      { key: "australia-c", kind: "country", name: "Australia", ckey: "australia",
+        clues: ["I am a country that is also a continent.", "The Great Barrier Reef lies off my northeast coast.", "Sydney and Canberra are two of my well-known cities."] },
+      { key: "kenya", kind: "country", name: "Kenya",
+        clues: ["I am a country in East Africa.", "The equator runs right through me.", "People come here to see lions, elephants, and other animals on the grasslands."] },
+      { key: "peru", kind: "country", name: "Peru",
+        clues: ["I am a country on the west side of South America.", "The Andes Mountains run along my land.", "Machu Picchu, an old stone city in the clouds, is here."] },
+      { key: "eiffel", kind: "landmark", name: "the Eiffel Tower",
+        clues: ["I am a very tall tower made of iron.", "People ride to my top to see a famous European city.", "I stand in Paris, France."] },
+      { key: "giza", kind: "landmark", name: "the Pyramids of Giza",
+        clues: ["I am a group of giant stone tombs.", "I was built thousands of years ago for ancient kings.", "I stand in the desert near Cairo, Egypt."] },
+      { key: "liberty", kind: "landmark", name: "the Statue of Liberty",
+        clues: ["I am a tall statue of a woman holding a torch.", "I was a gift from France to the United States.", "I stand on an island in New York Harbor."] },
+      { key: "opera", kind: "landmark", name: "the Sydney Opera House",
+        clues: ["I am a famous building by the water that looks like white shells or sails.", "People come to me for music and plays.", "I sit in the harbor of Sydney, Australia."] },
+      { key: "everest", kind: "landmark", name: "Mount Everest",
+        clues: ["I am the highest mountain on Earth.", "Climbers need warm clothes and thin-air training to reach my top.", "I rise in the Himalaya, on the border of Nepal and China."] },
+      { key: "machu", kind: "landmark", name: "Machu Picchu",
+        clues: ["I am an old stone city high in the mountains.", "The Inca people built me long ago.", "I sit in Peru, in South America."] }
+    ];
+    const GE_STAMP_KEYS = GE_CONTINENTS.concat(GE_OCEANS).concat([
+      "g-continents", "g-oceans", "g-hawaii", "g-fly", "g-hunt", "g-animals", "g-daynight", "g-mystery"
+    ]);
+    const GE_STAMP_TITLE = {
+      africa: "Africa", antarctica: "Antarctica", asia: "Asia", australia: "Australia",
+      europe: "Europe", "north america": "North America", "south america": "South America",
+      pacific: "Pacific Ocean", atlantic: "Atlantic Ocean", indian: "Indian Ocean",
+      arctic: "Arctic Ocean", southern: "Southern Ocean",
+      "g-continents": "Continent Quest", "g-oceans": "Ocean Explorer", "g-hawaii": "Hawaii Zoom",
+      "g-fly": "Fly To", "g-hunt": "Landmark Hunt", "g-animals": "Animal Homes",
+      "g-daynight": "Day and Night", "g-mystery": "Mystery Place"
+    };
+
+    function geGpClean(s) {
+      s = String(s || "");
+      if (!/^[0-9a-z]{1,8}$/.test(s)) return "";
+      const n = parseInt(s, 36) || 0;
+      return n ? (n >>> 0).toString(36) : "";
+    }
+    function geGpMerge(a, b) {
+      function num(s) {
+        s = String(s || "");
+        return /^[0-9a-z]{1,8}$/.test(s) ? (parseInt(s, 36) || 0) : 0;
+      }
+      const n = (num(a) | num(b)) >>> 0;
+      return n ? n.toString(36) : "";
+    }
+    function geGpBits() {
+      const s = avatar && avatar.gp ? String(avatar.gp) : "";
+      return (/^[0-9a-z]{1,8}$/.test(s) ? (parseInt(s, 36) || 0) : 0) >>> 0;
+    }
+    function geGpHas(key) {
+      const i = GE_STAMP_KEYS.indexOf(key);
+      return i >= 0 && !!(geGpBits() & (1 << i));
+    }
+    function geGpSet(key) {
+      const i = GE_STAMP_KEYS.indexOf(key);
+      if (i < 0 || !avatar) return false;
+      if (geGpBits() & (1 << i)) return false;
+      const n = (geGpBits() | (1 << i)) >>> 0;
+      avatar.gp = n.toString(36);
+      try { avSave(); } catch (e) {}
+      return true;
+    }
+    function geStampEarn(key, done) {
+      const title = GE_STAMP_TITLE[key] || key;
+      const fresh = geGpSet(key);
+      if (!fresh) { if (done) done(); return; }
+      geStampPop(title, done);
+    }
+    function geStampPop(title, done) {
+      const box = document.getElementById("ge-stamp-pop");
+      if (!box) { if (done) done(); return; }
+      box.innerHTML = "";
+      const seal = el("div", { class: "ge-seal" });
+      geSetHtml(seal, geStampSvg(title));
+      box.appendChild(seal);
+      box.appendChild(el("p", { class: "ge-seal-lab", text: "Passport stamp: " + title + "!" }));
+      box.hidden = false;
+      try { if (typeof bbSound === "function") bbSound("win"); } catch (e) {}
+      clearTimeout(ge.stampTimer);
+      ge.stampTimer = setTimeout(function () {
+        box.hidden = true;
+        box.innerHTML = "";
+        if (done) done();
+      }, ge.reduce ? 700 : 1400);
+    }
+    function geSetHtml(node, html) {
+      try { node.innerHTML = html; } catch (e) {}
+    }
+
+    function geSvg(vb, inner) {
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb + '" width="100%" height="100%" aria-hidden="true">' + inner + "</svg>";
+    }
+    function geStampSvg(title) {
+      const t = String(title || "").slice(0, 18);
+      return geSvg("0 0 80 80",
+        '<circle cx="40" cy="40" r="36" fill="#fff6de" stroke="#b33" stroke-width="4"/>' +
+        '<circle cx="40" cy="40" r="30" fill="none" stroke="#c44" stroke-width="1.6" stroke-dasharray="3 2"/>' +
+        '<text x="40" y="36" text-anchor="middle" font-size="9" font-weight="700" font-family="Georgia,serif" fill="#a22">GLOBE</text>' +
+        '<text x="40" y="50" text-anchor="middle" font-size="7.2" font-weight="700" font-family="Georgia,serif" fill="#a22">' + t.replace(/&/g, "and") + "</text>");
+    }
+    function geIcoAnimal(k) {
+      const map = {
+        kangaroo: '<ellipse cx="40" cy="48" rx="16" ry="10" fill="#c47a2a"/><circle cx="54" cy="30" r="9" fill="#c47a2a"/><path d="M22 50 Q8 38 18 28" fill="none" stroke="#c47a2a" stroke-width="5"/><path d="M56 24 L66 16" stroke="#5a3" stroke-width="3"/><circle cx="57" cy="28" r="1.6" fill="#222"/>',
+        penguin: '<ellipse cx="40" cy="46" rx="14" ry="18" fill="#222"/><ellipse cx="40" cy="50" rx="9" ry="12" fill="#f4f0e4"/><circle cx="40" cy="24" r="8" fill="#222"/><circle cx="37" cy="23" r="1.5" fill="#fff"/><circle cx="43" cy="23" r="1.5" fill="#fff"/><path d="M36 26 L40 31 L44 26" fill="#f5a024"/>',
+        lion: '<circle cx="40" cy="40" r="16" fill="#e0a83a"/><circle cx="40" cy="40" r="22" fill="none" stroke="#d4891c" stroke-width="8"/><circle cx="34" cy="37" r="2" fill="#333"/><circle cx="46" cy="37" r="2" fill="#333"/><path d="M36 46 Q40 50 44 46" fill="none" stroke="#333" stroke-width="2"/>',
+        panda: '<ellipse cx="40" cy="44" rx="16" ry="14" fill="#f4f4f4"/><circle cx="40" cy="26" r="10" fill="#f4f4f4"/><circle cx="28" cy="22" r="7" fill="#222"/><circle cx="52" cy="22" r="7" fill="#222"/><circle cx="36" cy="26" r="3" fill="#222"/><circle cx="44" cy="26" r="3" fill="#222"/><ellipse cx="32" cy="50" rx="6" ry="7" fill="#222"/>',
+        bison: '<ellipse cx="42" cy="46" rx="18" ry="12" fill="#6a3e22"/><circle cx="24" cy="38" r="10" fill="#5a321c"/><rect x="14" y="36" width="8" height="4" fill="#5a321c"/><circle cx="20" cy="36" r="1.4" fill="#111"/><path d="M30 34 L28 24" stroke="#3a2" stroke-width="2"/>',
+        polarbear: '<ellipse cx="42" cy="48" rx="18" ry="11" fill="#f3f6fa"/><circle cx="24" cy="42" r="9" fill="#f3f6fa"/><circle cx="20" cy="40" r="1.5" fill="#222"/><circle cx="18" cy="44" r="2.2" fill="#f3c"/><ellipse cx="58" cy="58" rx="5" ry="3" fill="#f3f6fa"/>',
+        sloth: '<ellipse cx="40" cy="42" rx="18" ry="12" fill="#8b6a44"/><circle cx="22" cy="40" r="8" fill="#c9a07a"/><circle cx="19" cy="38" r="1.3" fill="#222"/><path d="M56 48 L70 58" stroke="#8b6a44" stroke-width="4"/><path d="M54 44 L70 50" stroke="#8b6a44" stroke-width="4"/>',
+        camel: '<path d="M16 54 C18 30 30 28 34 44 C40 24 52 24 56 44 C70 40 70 58 56 56 L16 56" fill="#d2a05a"/><circle cx="18" cy="32" r="6" fill="#d2a05a"/><circle cx="16" cy="30" r="1.2" fill="#222"/>',
+        koala: '<circle cx="40" cy="42" r="16" fill="#8d8d8d"/><circle cx="24" cy="28" r="9" fill="#8d8d8d"/><circle cx="56" cy="28" r="9" fill="#8d8d8d"/><circle cx="24" cy="28" r="5" fill="#e8b0b0"/><circle cx="34" cy="40" r="2" fill="#222"/><circle cx="46" cy="40" r="2" fill="#222"/><ellipse cx="40" cy="48" rx="4" ry="3" fill="#444"/>',
+        elephant: '<ellipse cx="44" cy="46" rx="18" ry="12" fill="#9aa3ad"/><circle cx="26" cy="40" r="10" fill="#9aa3ad"/><path d="M20 44 Q8 58 18 64" fill="none" stroke="#9aa3ad" stroke-width="5"/><circle cx="22" cy="38" r="1.5" fill="#222"/><path d="M58 40 L58 28" stroke="#9aa3ad" stroke-width="3"/>',
+        llama: '<ellipse cx="44" cy="50" rx="14" ry="10" fill="#e8d8b0"/><rect x="28" y="24" width="7" height="22" rx="3" fill="#e8d8b0"/><circle cx="30" cy="22" r="6" fill="#e8d8b0"/><circle cx="28" cy="21" r="1.2" fill="#222"/><path d="M26 16 L22 10" stroke="#e8d8b0" stroke-width="2"/>',
+        nene: '<ellipse cx="42" cy="48" rx="14" ry="9" fill="#b3843c"/><circle cx="26" cy="36" r="7" fill="#6a7a4a"/><path d="M20 36 L12 34" stroke="#333" stroke-width="2"/><path d="M48 44 Q62 36 66 44" fill="#6a7a4a"/>',
+        tiger: '<ellipse cx="42" cy="46" rx="18" ry="11" fill="#e08a22"/><circle cx="24" cy="38" r="8" fill="#e08a22"/><path d="M34 40 L34 52 M44 38 L44 52 M52 42 L52 52" stroke="#222" stroke-width="2"/><circle cx="21" cy="36" r="1.3" fill="#111"/>',
+        zebra: '<ellipse cx="42" cy="46" rx="18" ry="11" fill="#f4f4f4"/><circle cx="24" cy="38" r="8" fill="#f4f4f4"/><path d="M34 38 L34 54 M42 36 L42 54 M50 38 L50 54 M28 40 L28 50" stroke="#222" stroke-width="3"/><circle cx="21" cy="36" r="1.3" fill="#111"/>',
+        jaguar: '<ellipse cx="42" cy="46" rx="18" ry="11" fill="#d3922a"/><circle cx="24" cy="38" r="8" fill="#d3922a"/><circle cx="34" cy="44" r="2.2" fill="#3a2"/><circle cx="46" cy="42" r="2.2" fill="#3a2"/><circle cx="52" cy="48" r="2" fill="#3a2"/><circle cx="21" cy="36" r="1.3" fill="#111"/>',
+        moose: '<ellipse cx="44" cy="50" rx="16" ry="10" fill="#6a4424"/><rect x="26" y="28" width="8" height="18" fill="#6a4424"/><circle cx="28" cy="26" r="6" fill="#6a4424"/><path d="M24 24 L10 16 L16 22 L8 24" fill="none" stroke="#8a6238" stroke-width="3"/><path d="M32 24 L46 16 L40 22 L48 24" fill="none" stroke="#8a6238" stroke-width="3"/>'
+      };
+      return geSvg("0 0 80 80", '<rect width="80" height="80" rx="16" fill="#fff6de"/>' + (map[k] || ""));
+    }
+    function geIcoLand(k) {
+      const map = {
+        giza: '<rect x="8" y="58" width="64" height="8" fill="#c9a44c"/><path d="M16 58 L32 22 L48 58 Z" fill="#e0c16a"/><path d="M36 58 L52 28 L68 58 Z" fill="#d4b45a"/>',
+        eiffel: '<path d="M28 70 L36 30 L40 10 L44 30 L52 70 L46 70 L40 36 L34 70 Z" fill="#c47a2a"/><rect x="30" y="38" width="20" height="3" fill="#c47a2a"/>',
+        wall: '<rect x="8" y="36" width="64" height="22" fill="#b08968"/><rect x="12" y="28" width="10" height="12" fill="#a07858"/><rect x="35" y="26" width="10" height="14" fill="#a07858"/><rect x="58" y="28" width="10" height="12" fill="#a07858"/>',
+        canyon: '<rect x="6" y="18" width="68" height="48" fill="#e0a05a"/><path d="M6 30 Q24 50 40 28 Q56 52 74 32 L74 66 L6 66 Z" fill="#b85a32"/>',
+        volcano: '<path d="M14 66 L30 28 L50 28 L66 66 Z" fill="#6a5340"/><path d="M34 28 L40 12 L46 28" fill="#e24a2a"/><ellipse cx="40" cy="66" rx="28" ry="6" fill="#3d7a4a"/>',
+        liberty: '<rect x="28" y="58" width="24" height="10" fill="#3d6"/><path d="M36 58 L36 24 L44 24 L44 58" fill="#8fd4b0"/><path d="M40 24 L40 10 M34 16 L46 16" stroke="#8fd4b0" stroke-width="3"/><circle cx="40" cy="20" r="5" fill="#8fd4b0"/>',
+        taj: '<rect x="16" y="44" width="48" height="20" fill="#f4f0e8"/><path d="M24 44 Q40 16 56 44" fill="#f4f0e8"/><rect x="38" y="20" width="4" height="14" fill="#f4f0e8"/><rect x="10" y="36" width="8" height="28" fill="#e8e0d0"/><rect x="62" y="36" width="8" height="28" fill="#e8e0d0"/>',
+        machu: '<path d="M8 58 L22 30 L36 50 L50 22 L72 58 Z" fill="#6a8a4a"/><rect x="20" y="48" width="40" height="16" fill="#c4b08a"/><rect x="28" y="42" width="8" height="8" fill="#c4b08a"/><rect x="44" y="42" width="8" height="8" fill="#c4b08a"/>',
+        opera: '<path d="M10 58 Q20 20 40 36 Q52 16 70 40 L70 62 L10 62 Z" fill="#f4f0e4"/><path d="M10 62 Q40 50 70 62" fill="#4a90c4"/>',
+        redeemer: '<rect x="36" y="28" width="8" height="36" fill="#f0e6d0"/><rect x="16" y="34" width="48" height="6" fill="#f0e6d0"/><circle cx="40" cy="24" r="7" fill="#f0e6d0"/><path d="M10 66 L40 52 L70 66 Z" fill="#3d7a4a"/>',
+        colosseum: '<rect x="12" y="28" width="56" height="36" rx="16" fill="#d2b08a"/><ellipse cx="40" cy="28" rx="28" ry="8" fill="#c4a070"/><path d="M22 40 a6 8 0 0 1 12 0 M36 40 a6 8 0 0 1 12 0 M50 40 a6 8 0 0 1 8 0" fill="#6a4" opacity="0.35"/>',
+        everest: '<path d="M8 66 L28 22 L40 40 L52 16 L72 66 Z" fill="#d8dee8"/><path d="M28 22 L32 30 L40 40 L36 36 Z" fill="#fff"/><path d="M52 16 L56 26 L48 36 Z" fill="#fff"/>',
+        amazon: '<ellipse cx="40" cy="48" rx="30" ry="16" fill="#2f7a3a"/><circle cx="26" cy="40" r="10" fill="#3d9a48"/><circle cx="48" cy="36" r="12" fill="#3d9a48"/><circle cx="58" cy="48" r="9" fill="#287033"/>',
+        niagara: '<rect x="8" y="16" width="64" height="18" fill="#4a90c4"/><path d="M16 34 L16 62 L32 62 L32 40 L48 40 L48 62 L64 62 L64 34" fill="#7ec8e3"/><rect x="8" y="62" width="64" height="8" fill="#3d7a4a"/>',
+        harbor: '<rect x="8" y="48" width="64" height="16" fill="#3a6ea5"/><rect x="20" y="36" width="28" height="14" fill="#8aa"/><rect x="24" y="28" width="8" height="8" fill="#8aa"/><circle cx="60" cy="40" r="6" fill="#f0c14a"/>',
+        stone: '<rect x="8" y="58" width="64" height="8" fill="#6a7"/><rect x="16" y="28" width="8" height="30" fill="#9aa0a8"/><rect x="56" y="28" width="8" height="30" fill="#9aa0a8"/><rect x="16" y="22" width="48" height="8" fill="#8a9098"/>',
+        fuji: '<path d="M10 66 L32 22 L48 22 L70 66 Z" fill="#6a8a6a"/><path d="M32 22 L40 12 L48 22 Z" fill="#f4f8fc"/>',
+        uluru: '<ellipse cx="40" cy="50" rx="30" ry="16" fill="#c45a2a"/><rect x="8" y="58" width="64" height="10" fill="#e0c07a"/>',
+        victoria: '<rect x="8" y="20" width="64" height="14" fill="#4a90c4"/><path d="M12 34 L16 64 L32 64 L28 34" fill="#7ec8e3"/><path d="M30 34 L36 64 L52 64 L48 34" fill="#9ad4ee"/><path d="M50 34 L54 64 L70 64 L66 34" fill="#7ec8e3"/>',
+        bridge: '<path d="M8 50 L20 24 L40 50 L60 24 L72 50" fill="none" stroke="#e06a2a" stroke-width="4"/><rect x="8" y="50" width="64" height="4" fill="#e06a2a"/><rect x="18" y="24" width="5" height="36" fill="#e06a2a"/><rect x="57" y="24" width="5" height="36" fill="#e06a2a"/>',
+        petra: '<rect x="10" y="20" width="60" height="46" fill="#c47a5a"/><path d="M24 66 L24 36 Q40 18 56 36 L56 66" fill="#e8b090"/><rect x="36" y="44" width="8" height="22" fill="#6a3"/>',
+        angkor: '<rect x="12" y="44" width="56" height="20" fill="#c4b07a"/><path d="M28 44 L40 16 L52 44 Z" fill="#d4c48a"/><rect x="16" y="32" width="8" height="12" fill="#c4b07a"/><rect x="56" y="32" width="8" height="12" fill="#c4b07a"/>',
+        chichen: '<path d="M16 66 L28 28 L52 28 L64 66 Z" fill="#d2b06a"/><path d="M30 28 L40 16 L50 28 Z" fill="#c4a058"/><rect x="36" y="40" width="8" height="10" fill="#6a4"/>',
+        acropolis: '<rect x="14" y="38" width="52" height="24" fill="#e8e0cc"/><path d="M14 38 L40 18 L66 38 Z" fill="#f0ead8"/><rect x="20" y="42" width="6" height="20" fill="#fff"/><rect x="37" y="42" width="6" height="20" fill="#fff"/><rect x="54" y="42" width="6" height="20" fill="#fff"/>'
+      };
+      return geSvg("0 0 80 80", '<rect width="80" height="80" rx="16" fill="#eef6ff"/>' + (map[k] || ""));
+    }
+
+    function geAngDist(lat1, lon1, lat2, lon2) {
+      const p1 = Math.PI / 180;
+      const a1 = lat1 * p1, a2 = lat2 * p1, dL = (lon2 - lon1) * p1;
+      const s = Math.sin(a1) * Math.sin(a2) + Math.cos(a1) * Math.cos(a2) * Math.cos(dL);
+      return Math.acos(Math.max(-1, Math.min(1, s))) * 180 / Math.PI;
+    }
+    function geCountryAtUv(u, v) {
+      if (!ge.coData) return 0;
+      let x = Math.round(u * ge.coW);
+      const y = Math.max(0, Math.min(ge.coH - 1, Math.round((1 - v) * ge.coH)));
+      x = ((x % ge.coW) + ge.coW) % ge.coW;
+      let id = ge.coData[(y * ge.coW + x) * 4];
+      if (id) return id;
+      const rad = 3;
+      for (let d = 1; d <= rad; d++) {
+        for (let dy = -d; dy <= d; dy++) {
+          for (let dx = -d; dx <= d; dx++) {
+            const yy = y + dy, xx = ((x + dx) % ge.coW + ge.coW) % ge.coW;
+            if (yy < 0 || yy >= ge.coH) continue;
+            id = ge.coData[(yy * ge.coW + xx) * 4];
+            if (id) return id;
+          }
+        }
+      }
+      return 0;
+    }
+    function geCountryAtLatLon(lat, lon) {
+      const uv = geLatLonToUv(lat, lon);
+      return geCountryAtUv(uv.u, uv.v);
+    }
+    function geHitAt(clientX, clientY) {
+      if (!ge.ready || !ge.camera || !ge.earth) return null;
+      const rect = ge.renderer.domElement.getBoundingClientRect();
+      if (!rect.width || !rect.height) return null;
+      const x = ((clientX - rect.left) / rect.width) * 2 - 1;
+      const y = -((clientY - rect.top) / rect.height) * 2 + 1;
+      ge.ray.setFromCamera({ x: x, y: y }, ge.camera);
+      const hits = ge.ray.intersectObject(ge.earth);
+      if (!hits.length || !hits[0].uv) return null;
+      const u = hits[0].uv.x, v = hits[0].uv.y;
+      const ll = geUvToLatLon(u, v);
+      return { id: geIdAtUv(u, v), country: geCountryAtUv(u, v), lat: ll.lat, lon: ll.lon, u: u, v: v };
+    }
+
+    function geClearExtras() {
+      ge.nightOn = false;
+      geSetDayNight(false);
+      ge.level = "";
+      ge.clueN = 0;
+      ge.animal = "";
+      ge.drag = null;
+      ge.planeAnim = null;
+      ge.lastFly = null;
+      ge.huntMode = "";
+      ge.factKey = "";
+      if (ge.plane) ge.plane.visible = false;
+      geClearMarks();
+      geHidePins();
+      const ids = ["ge-tray", "ge-fact", "ge-clues", "ge-pass", "ge-times", "ge-stamp-pop", "ge-ghost", "ge-pins"];
+      for (let i = 0; i < ids.length; i++) {
+        const n = document.getElementById(ids[i]);
+        if (!n) continue;
+        if (ids[i] === "ge-stamp-pop" || ids[i] === "ge-ghost") { n.hidden = true; continue; }
+        n.hidden = true;
+        if (ids[i] !== "ge-pins") n.innerHTML = "";
+      }
+      const stage = document.getElementById("ge-stage");
+      if (stage) stage.hidden = false;
+      const note = document.getElementById("ge-note");
+      if (note) note.style.display = "";
+    }
+    function geClearMarks() {
+      if (!ge.marks) return;
+      const kids = ge.marks.children.slice();
+      for (let i = 0; i < kids.length; i++) {
+        const ch = kids[i];
+        ge.marks.remove(ch);
+        if (ch.geometry) try { ch.geometry.dispose(); } catch (e) {}
+        if (ch.material) try { ch.material.dispose(); } catch (e) {}
+      }
+    }
+    function geAddStar(lat, lon) {
+      if (!ge.T || !ge.marks) return;
+      const T = ge.T;
+      const m = new T.Mesh(new T.ConeGeometry(0.012, 0.028, 5), new T.MeshBasicMaterial({ color: 0xffe14a }));
+      const p = geLatLonToVec(lat, lon, 1.02);
+      m.position.copy(p);
+      m.lookAt(0, 0, 0);
+      m.rotateX(Math.PI);
+      ge.marks.add(m);
+    }
+    function geHidePins() {
+      const host = document.getElementById("ge-pins");
+      if (host) { host.innerHTML = ""; host.hidden = true; }
+      ge.pinItems = null;
+    }
+
+    function geTargetRec() {
+      if (!ge.target) return null;
+      if (ge.view === "fly") {
+        if (ge.level === "continents") return GE_ITEMS[ge.target];
+        if (ge.level === "countries") return GE_COUNTRY_BY_KEY[ge.target];
+        if (ge.level === "capitals") {
+          for (let i = 0; i < GE_CAPS.length; i++) if (GE_CAPS[i].key === ge.target) return GE_CAPS[i];
+        }
+        if (ge.level === "landmarks") return GE_LM_BY_KEY[ge.target];
+      }
+      if (ge.view === "mystery") {
+        for (let i = 0; i < GE_MYSTERIES.length; i++) if (GE_MYSTERIES[i].key === ge.target) return GE_MYSTERIES[i];
+      }
+      if (ge.view === "hunt" && ge.huntMode === "quiz") return GE_LM_BY_KEY[ge.target];
+      return GE_ITEMS[ge.target] || null;
+    }
+    function geTargetName() {
+      const r = geTargetRec();
+      if (!r) return "";
+      return r.short || r.name;
+    }
+    function geTargetLL(rec) {
+      if (!rec) rec = geTargetRec();
+      if (!rec) return null;
+      if (rec.lat != null) return { lat: rec.lat, lon: rec.lon };
+      const ll = GE_PLACE_LL[rec.key];
+      if (ll) return { lat: ll[0], lon: ll[1] };
+      return null;
+    }
+
+    function geMakePlane(T) {
+      const g = new T.Group();
+      const body = new T.Mesh(new T.ConeGeometry(0.012, 0.055, 8), new T.MeshBasicMaterial({ color: 0xfff4d0 }));
+      body.rotation.x = Math.PI / 2;
+      const wing = new T.Mesh(new T.BoxGeometry(0.08, 0.004, 0.022), new T.MeshBasicMaterial({ color: 0xf0c14a }));
+      const tail = new T.Mesh(new T.BoxGeometry(0.006, 0.02, 0.014), new T.MeshBasicMaterial({ color: 0xe24a4a }));
+      tail.position.y = 0.01;
+      tail.position.z = 0.02;
+      g.add(body); g.add(wing); g.add(tail);
+      g.visible = false;
+      return g;
+    }
+    function geSlerpVec(a, b, t) {
+      const T = ge.T;
+      const na = a.clone().normalize(), nb = b.clone().normalize();
+      let dot = na.dot(nb);
+      dot = Math.max(-1, Math.min(1, dot));
+      if (dot > 0.9995) return na.lerp(nb, t).normalize();
+      const th = Math.acos(dot);
+      const s = Math.sin(th);
+      const v = new T.Vector3();
+      v.addScaledVector(na, Math.sin((1 - t) * th) / s);
+      v.addScaledVector(nb, Math.sin(t * th) / s);
+      return v;
+    }
+    function geStartPlane(from, to, done) {
+      if (!ge.plane || !ge.T || ge.reduce) {
+        if (ge.plane) ge.plane.visible = false;
+        if (to && ge.level === "capitals") geAddStar(to.lat, to.lon);
+        if (done) done();
+        return;
+      }
+      const A = geLatLonToVec(from.lat, from.lon, 1);
+      const B = geLatLonToVec(to.lat, to.lon, 1);
+      ge.planeAnim = { a: A, b: B, t0: Date.now(), ms: 1100, to: to, done: done };
+      ge.flying = true;
+      ge.plane.visible = true;
+    }
+    function geStepPlane() {
+      const a = ge.planeAnim;
+      if (!a || !ge.plane) return;
+      const u = Math.min(1, (Date.now() - a.t0) / a.ms);
+      const e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      const p = geSlerpVec(a.a, a.b, e);
+      const alt = 0.16 * Math.sin(e * Math.PI);
+      p.multiplyScalar(1 + alt);
+      ge.plane.position.copy(p);
+      const look = geSlerpVec(a.a, a.b, Math.min(1, e + 0.05)).multiplyScalar(1 + alt);
+      ge.plane.up.copy(p.clone().normalize());
+      ge.plane.lookAt(look);
+      if (u >= 1) {
+        const fn = a.done, to = a.to;
+        ge.planeAnim = null;
+        ge.plane.visible = false;
+        ge.flying = false;
+        if (to && (ge.level === "capitals" || ge.view === "fly" && ge.level === "landmarks")) geAddStar(to.lat, to.lon);
+        if (fn) fn();
+      }
+    }
+
+    function geNthWeekday(year, month, weekday, n) {
+      const first = new Date(Date.UTC(year, month, 1));
+      const add = (weekday - first.getUTCDay() + 7) % 7;
+      return Date.UTC(year, month, 1 + add + (n - 1) * 7);
+    }
+    function geLastWeekday(year, month, weekday) {
+      const last = new Date(Date.UTC(year, month + 1, 0));
+      const sub = (last.getUTCDay() - weekday + 7) % 7;
+      return Date.UTC(year, month, last.getUTCDate() - sub);
+    }
+    function geInDst(rule, now) {
+      const y = new Date(now).getUTCFullYear();
+      if (rule === "us") {
+        const start = geNthWeekday(y, 2, 0, 2) + 7 * 3600000;
+        const end = geNthWeekday(y, 10, 0, 1) + 6 * 3600000;
+        return now >= start && now < end;
+      }
+      if (rule === "eu") {
+        const start = geLastWeekday(y, 2, 0) + 3600000;
+        const end = geLastWeekday(y, 9, 0) + 3600000;
+        return now >= start && now < end;
+      }
+      if (rule === "au") {
+        const start = geNthWeekday(y, 9, 0, 1) + 16 * 3600000;
+        const end = geNthWeekday(y, 3, 0, 1) + 16 * 3600000;
+        return now >= start || now < end;
+      }
+      return false;
+    }
+    function geCityOffsetMin(city, now) {
+      let off = city.off;
+      if (city.dst && geInDst(city.dst, now)) off += 60;
+      return off;
+    }
+    function geFmtHM(ms) {
+      const d = new Date(ms);
+      let h = d.getUTCHours();
+      const m = d.getUTCMinutes();
+      const ap = h >= 12 ? "PM" : "AM";
+      h = h % 12; if (!h) h = 12;
+      return h + ":" + (m < 10 ? "0" : "") + m + " " + ap;
+    }
+    function geSunPos(now) {
+      now = now || Date.now();
+      const d = new Date(now);
+      const start = Date.UTC(d.getUTCFullYear(), 0, 0);
+      const day = (now - start) / 86400000;
+      const dec = 23.44 * Math.sin((2 * Math.PI / 365) * (day - 81));
+      const utcH = d.getUTCHours() + d.getUTCMinutes() / 60 + d.getUTCSeconds() / 3600;
+      const lon = 15 * (12 - utcH);
+      return { dec: dec, lon: lon };
+    }
+    function geIsDayAt(lat, lon, now) {
+      const sun = geSunPos(now);
+      const p = Math.PI / 180;
+      const sinAlt = Math.sin(lat * p) * Math.sin(sun.dec * p) +
+        Math.cos(lat * p) * Math.cos(sun.dec * p) * Math.cos((lon - sun.lon) * p);
+      return sinAlt >= 0;
+    }
+    function geMakeNightMat() {
+      if (!ge.T || !ge.dayMap) return null;
+      const T = ge.T;
+      const mat = new T.ShaderMaterial({
+        uniforms: {
+          map: { value: ge.dayMap },
+          uSun: { value: new T.Vector3(0, 1, 0) }
+        },
+        vertexShader: "varying vec2 vUv; varying vec3 vP; void main(){ vUv = uv; vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+        fragmentShader: "uniform sampler2D map; uniform vec3 uSun; varying vec2 vUv; varying vec3 vP; void main(){ vec3 n = normalize(vP); float d = dot(n, normalize(uSun)); float day = smoothstep(-0.08, 0.14, d); vec3 tex = texture2D(map, vUv).rgb; vec3 night = tex * 0.34 + vec3(0.03, 0.05, 0.12); gl_FragColor = vec4(mix(night, tex, day), 1.0); }"
+      });
+      return mat;
+    }
+    function geUpdateSun() {
+      if (!ge.nightOn || !ge.nightMat) return;
+      const s = geSunPos(Date.now());
+      const v = geLatLonToVec(s.dec, s.lon, 1);
+      ge.nightMat.uniforms.uSun.value.copy(v);
+    }
+    function geSetDayNight(on) {
+      ge.nightOn = !!on;
+      if (!ge.earth) return;
+      if (!on) {
+        if (ge.dayMat) ge.earth.material = ge.dayMat;
+        if (ge.hemi) ge.hemi.intensity = 1.15;
+        return;
+      }
+      if (!ge.nightMat) ge.nightMat = geMakeNightMat();
+      if (ge.nightMat) ge.earth.material = ge.nightMat;
+      geUpdateSun();
+    }
+
+    function geAfterCorrect(place, then) {
+      geReward();
+      try { playTone(true); } catch (e) {}
+      if (place && (place.kind === "continent" || place.kind === "ocean") && place.key) geStampEarn(place.key);
+      if (place && GE_COUNTRY_BY_KEY[place.key || ""] && place.kind === "country") { /* no country stamps */ }
+      if (then) then();
+    }
+
+    function geFlyLevels() {
+      return [
+        { id: "continents", label: "Continents", list: GE_CONTINENTS },
+        { id: "countries", label: "Countries", list: GE_COUNTRIES.map(function (c) { return c.key; }) },
+        { id: "capitals", label: "Capitals", list: GE_CAPS.map(function (c) { return c.key; }) },
+        { id: "landmarks", label: "Landmarks", list: GE_LANDMARKS.map(function (c) { return c.key; }) }
+      ];
+    }
+    function geStartFlyPick() {
+      geClearExtras();
+      ge.view = "flypick";
+      ge.msg = "Pick a Fly To level. Spin and tap each place. A little plane will fly there when you get it right.";
+      ge.msgKind = "";
+      ge.spinning = !ge.reduce;
+      render();
+    }
+    function geStartFly(level) {
+      geClearExtras();
+      const levels = geFlyLevels();
+      let pack = null;
+      for (let i = 0; i < levels.length; i++) if (levels[i].id === level) pack = levels[i];
+      if (!pack) return;
+      ge.view = "fly";
+      ge.level = pack.id;
+      ge.found = {};
+      ge.queue = geShuffle(pack.list.slice());
+      ge.target = ge.queue[0];
+      ge.lastFly = { lat: 20, lon: -157 };
+      ge.msg = "Spin the globe and tap " + geTargetName() + ".";
+      ge.msgKind = "";
+      ge.spinning = !ge.reduce;
+      geClearMarks();
+      render();
+    }
+    function geNextFly() {
+      const levels = geFlyLevels();
+      let pack = null;
+      for (let i = 0; i < levels.length; i++) if (levels[i].id === ge.level) pack = levels[i];
+      if (!pack) { ge.target = ""; return false; }
+      const left = [];
+      pack.list.forEach(function (k) { if (!ge.found[k]) left.push(k); });
+      if (!left.length) { ge.target = ""; return false; }
+      ge.queue = geShuffle(left);
+      ge.target = ge.queue[0];
+      return true;
+    }
+    function geFlyOnHit(hit) {
+      if (ge.view !== "fly" || !ge.target || ge.flying) return;
+      const rec = geTargetRec();
+      if (!rec) return;
+      let ok = false;
+      let almost = "";
+      if (ge.level === "continents") {
+        const item = GE_BY_ID[hit.id];
+        ok = !!(item && item.key === rec.key);
+        if (!ok && item) almost = "That's " + geNameOfTap(item) + ".";
+      } else if (ge.level === "countries") {
+        const c = GE_COUNTRY_BY_ID[hit.country];
+        ok = !!(c && c.key === rec.key);
+        if (!ok && c) almost = "That's " + c.name + ".";
+        else if (!ok && hit.id) {
+          const item = GE_BY_ID[hit.id];
+          if (item) almost = "That's " + geNameOfTap(item) + ".";
+        }
+      } else {
+        const rad = rec.r || (ge.level === "capitals" ? 10 : 8);
+        const d = geAngDist(hit.lat, hit.lon, rec.lat, rec.lon);
+        ok = d <= rad;
+        if (!ok) {
+          if (rec.country && GE_COUNTRY_BY_ID[hit.country] && GE_COUNTRY_BY_ID[hit.country].key === rec.country && d <= rad + 12) {
+            almost = "That's " + GE_COUNTRY_BY_ID[hit.country].name + "! Now tap closer to " + rec.name + ".";
+          } else if (GE_COUNTRY_BY_ID[hit.country]) {
+            almost = "That's " + GE_COUNTRY_BY_ID[hit.country].name + ".";
+          } else if (GE_BY_ID[hit.id]) {
+            almost = "That's " + geNameOfTap(GE_BY_ID[hit.id]) + ".";
+          }
+        }
+      }
+      if (ok) {
+        ge.found[rec.key] = 1;
+        const to = geTargetLL(rec) || { lat: hit.lat, lon: hit.lon };
+        const from = ge.lastFly || { lat: hit.lat, lon: hit.lon };
+        ge.lastFly = to;
+        if (rec.key && GE_ITEMS[rec.key]) geStampEarn(rec.key);
+        geReward();
+        try { playTone(true); } catch (e) {}
+        geStartPlane(from, to, function () {
+          if (geNextFly()) {
+            ge.msg = "Yes! That's " + (rec.short || rec.name) + ". Now find " + geTargetName() + ".";
+            ge.msgKind = "ok";
+            say("Yes! That's " + (rec.short || rec.name) + ".");
+          } else {
+            ge.target = "";
+            ge.msg = "You finished the " + (ge.level === "continents" ? "continents" : ge.level) + " Fly To level!";
+            ge.msgKind = "ok";
+            say(ge.msg);
+            geStampEarn("g-fly");
+            try { if (typeof bbSound === "function") bbSound("win"); } catch (e) {}
+          }
+          gePaintHud();
+        });
+        ge.msg = "Yes! That's " + (rec.short || rec.name) + ".";
+        ge.msgKind = "ok";
+        gePaintHud();
+        return;
+      }
+      try { playTone(false); } catch (e) {}
+      ge.msg = (almost ? almost + " " : "Not quite. ") + "Look for " + (rec.short || rec.name) + ".";
+      ge.msgKind = "hint";
+      gePaintHud();
+    }
+
+    function geStartHunt() {
+      geClearExtras();
+      ge.view = "hunt";
+      ge.huntMode = "explore";
+      ge.found = {};
+      ge.target = "";
+      ge.factKey = "";
+      ge.msg = "Tap a pin to read a short fact. Then try the quiz.";
+      ge.msgKind = "";
+      ge.spinning = !ge.reduce;
+      render();
+      setTimeout(geBuildLmPins, 0);
+    }
+    function geStartHuntQuiz() {
+      ge.huntMode = "quiz";
+      ge.found = {};
+      ge.factKey = "";
+      const keys = GE_LANDMARKS.map(function (x) { return x.key; });
+      ge.queue = geShuffle(keys);
+      ge.target = ge.queue[0];
+      ge.msg = "Spin and tap the pin for " + geTargetName() + ".";
+      ge.msgKind = "";
+      const fact = document.getElementById("ge-fact");
+      if (fact) { fact.hidden = true; fact.innerHTML = ""; }
+      gePaintHud();
+      geBuildLmPins();
+    }
+    function geBuildLmPins() {
+      const host = document.getElementById("ge-pins");
+      if (!host) return;
+      host.innerHTML = "";
+      host.hidden = false;
+      ge.pinItems = [];
+      GE_LANDMARKS.forEach(function (lm) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "ge-lpin";
+        b.setAttribute("aria-label", lm.short);
+        geSetHtml(b, geIcoLand(lm.icon));
+        const lab = document.createElement("span");
+        lab.className = "ge-lpin-lab";
+        lab.textContent = ge.huntMode === "quiz" ? "" : lm.short;
+        b.appendChild(lab);
+        b.addEventListener("click", function (e) {
+          if (e && e.stopPropagation) e.stopPropagation();
+          geOnLandmark(lm.key);
+        });
+        host.appendChild(b);
+        ge.pinItems.push({ el: b, lm: lm });
+      });
+    }
+    function geUpdateLmPins() {
+      if (!ge.pinItems || !ge.camera || ge.view !== "hunt") return;
+      const wrap = ge.wrap && ge.wrap.getBoundingClientRect();
+      const stage = document.getElementById("ge-stage");
+      const sr = stage && stage.getBoundingClientRect();
+      if (!wrap || !sr) return;
+      const T = ge.T;
+      const cam = ge.camera.position;
+      for (let i = 0; i < ge.pinItems.length; i++) {
+        const it = ge.pinItems[i];
+        const p = geProjectLatLon(it.lm.lat, it.lm.lon);
+        const world = geLatLonToWorld(it.lm.lat, it.lm.lon, 1.02);
+        const front = cam.dot(world) > 0 && p && p.visible;
+        it.el.style.display = front ? "block" : "none";
+        if (!front || !p) continue;
+        it.el.style.left = ((p.ndcX * 0.5 + 0.5) * wrap.width + (wrap.left - sr.left)) + "px";
+        it.el.style.top = ((-p.ndcY * 0.5 + 0.5) * wrap.height + (wrap.top - sr.top)) + "px";
+      }
+    }
+    function geOnLandmark(key) {
+      const lm = GE_LM_BY_KEY[key];
+      if (!lm) return;
+      if (ge.view === "hunt" && ge.huntMode === "explore") {
+        ge.factKey = key;
+        geShowFact(lm);
+        return;
+      }
+      if (ge.view === "hunt" && ge.huntMode === "quiz") {
+        geFlyOnHuntTap(lm);
+        return;
+      }
+      if (ge.view === "fly" && ge.level === "landmarks") {
+        geFlyOnHit({ id: 0, country: 0, lat: lm.lat, lon: lm.lon });
+      }
+      if (ge.view === "mystery") {
+        geMysteryOnPoint(lm.key, lm.lat, lm.lon, 0, 0);
+      }
+    }
+    function geShowFact(lm) {
+      const box = document.getElementById("ge-fact");
+      if (!box) return;
+      box.innerHTML = "";
+      const ico = el("div", { class: "ge-fact-ico" });
+      geSetHtml(ico, geIcoLand(lm.icon));
+      box.appendChild(ico);
+      box.appendChild(el("h3", { text: lm.short }));
+      box.appendChild(el("p", { text: lm.fact }));
+      box.hidden = false;
+      ge.msg = lm.short;
+      ge.msgKind = "ok";
+      gePaintHud();
+    }
+    function geFlyOnHuntTap(lm) {
+      if (!ge.target) return;
+      if (lm.key === ge.target) {
+        ge.found[lm.key] = 1;
+        geReward();
+        try { playTone(true); } catch (e) {}
+        const left = [];
+        GE_LANDMARKS.forEach(function (x) { if (!ge.found[x.key]) left.push(x.key); });
+        if (left.length) {
+          ge.queue = geShuffle(left);
+          ge.target = ge.queue[0];
+          ge.msg = "Yes! That's " + lm.short + ". Now find " + geTargetName() + ".";
+          ge.msgKind = "ok";
+        } else {
+          ge.target = "";
+          ge.msg = "You found every landmark!";
+          ge.msgKind = "ok";
+          geStampEarn("g-hunt");
+          try { if (typeof bbSound === "function") bbSound("win"); } catch (e) {}
+        }
+        gePaintHud();
+        return;
+      }
+      try { playTone(false); } catch (e) {}
+      ge.msg = "That's " + lm.short + ". Look for " + geTargetName() + ".";
+      ge.msgKind = "hint";
+      gePaintHud();
+    }
+
+    function geStartAnimals() {
+      geClearExtras();
+      ge.view = "animals";
+      ge.found = {};
+      ge.animal = "";
+      ge.drag = null;
+      ge.target = "";
+      ge.msg = "Drag an animal onto its home continent \u2014 or tap the animal, then tap the continent.";
+      ge.msgKind = "";
+      ge.spinning = !ge.reduce;
+      render();
+      setTimeout(geFillTray, 0);
+    }
+    function geFillTray() {
+      const tray = document.getElementById("ge-tray");
+      if (!tray) return;
+      tray.innerHTML = "";
+      tray.hidden = false;
+      GE_ANIMALS.forEach(function (a) {
+        if (ge.found[a.key]) return;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "ge-an" + (ge.animal === a.key ? " on" : "");
+        b.setAttribute("aria-label", a.name);
+        b.setAttribute("data-an", a.key);
+        geSetHtml(b, geIcoAnimal(a.icon));
+        const lab = document.createElement("span");
+        lab.textContent = a.name;
+        b.appendChild(lab);
+        function start(ev, x, y) {
+          if (ev && ev.preventDefault) ev.preventDefault();
+          if (ev && ev.stopPropagation) ev.stopPropagation();
+          ge.animal = a.key;
+          ge.drag = { key: a.key, x: x, y: y, moved: false };
+          geShowGhost(a, x, y);
+          geFillTray();
+        }
+        b.addEventListener("pointerdown", function (e) { start(e, e.clientX, e.clientY); }, { passive: false });
+        b.addEventListener("touchstart", function (e) {
+          const t = e.changedTouches && e.changedTouches[0];
+          if (t) start(e, t.clientX, t.clientY);
+        }, { passive: false });
+        b.addEventListener("mousedown", function (e) {
+          if (window.PointerEvent) return;
+          start(e, e.clientX, e.clientY);
+        });
+        b.addEventListener("click", function (e) {
+          if (e && e.preventDefault) e.preventDefault();
+        });
+        tray.appendChild(b);
+      });
+      if (!tray.childNodes.length) tray.hidden = true;
+    }
+    function geShowGhost(a, x, y) {
+      let g = document.getElementById("ge-ghost");
+      if (!g) return;
+      g.hidden = false;
+      geSetHtml(g, geIcoAnimal(a.icon));
+      g.style.left = x + "px";
+      g.style.top = y + "px";
+    }
+    function geBindDrag() {
+      if (ge.dragBound) return;
+      ge.dragBound = true;
+      function move(x, y, ev) {
+        if (!ge.drag) return;
+        if (ev && ev.preventDefault) ev.preventDefault();
+        if (Math.abs(x - ge.drag.x) > 8 || Math.abs(y - ge.drag.y) > 8) ge.drag.moved = true;
+        const g = document.getElementById("ge-ghost");
+        if (g && !g.hidden) { g.style.left = x + "px"; g.style.top = y + "px"; }
+      }
+      function end(x, y) {
+        if (!ge.drag) return;
+        const d = ge.drag;
+        ge.drag = null;
+        const g = document.getElementById("ge-ghost");
+        if (g) g.hidden = true;
+        if (d.moved) geDropAnimal(d.key, x, y);
+      }
+      document.addEventListener("pointermove", function (e) { if (ge.drag) move(e.clientX, e.clientY, e); }, { passive: false });
+      document.addEventListener("pointerup", function (e) { end(e.clientX, e.clientY); });
+      document.addEventListener("touchmove", function (e) {
+        if (!ge.drag) return;
+        const t = e.touches && e.touches[0];
+        if (t) move(t.clientX, t.clientY, e);
+      }, { passive: false });
+      document.addEventListener("touchend", function (e) {
+        if (!ge.drag) return;
+        const t = e.changedTouches && e.changedTouches[0];
+        if (t) end(t.clientX, t.clientY);
+      });
+      document.addEventListener("mousemove", function (e) { if (ge.drag && !window.PointerEvent) move(e.clientX, e.clientY, e); });
+      document.addEventListener("mouseup", function (e) { if (!window.PointerEvent) end(e.clientX, e.clientY); });
+    }
+    function geAnimalFits(an, id) {
+      if (an.ids && an.ids.indexOf(id) >= 0) return true;
+      if (an.homes) {
+        for (let i = 0; i < an.homes.length; i++) {
+          const it = GE_ITEMS[an.homes[i]];
+          if (it && it.id === id) return true;
+        }
+      }
+      return false;
+    }
+    function geDropAnimal(key, x, y) {
+      const an = GE_AN_BY_KEY[key];
+      if (!an || ge.found[key]) return;
+      const hit = geHitAt(x, y);
+      if (!hit) {
+        ge.msg = "Drop the animal on a continent.";
+        ge.msgKind = "hint";
+        gePaintHud();
+        return;
+      }
+      geJudgeAnimal(an, hit.id);
+    }
+    function geJudgeAnimal(an, id) {
+      if (geAnimalFits(an, id)) {
+        ge.found[an.key] = 1;
+        ge.animal = "";
+        const item = GE_BY_ID[id];
+        if (item && item.kind === "continent") geStampEarn(item.key);
+        if (item && item.kind === "islands") geStampEarn("pacific");
+        geReward();
+        try { playTone(true); } catch (e) {}
+        const left = GE_ANIMALS.filter(function (x) { return !ge.found[x.key]; }).length;
+        if (left) {
+          ge.msg = "Yes! The " + an.name + " lives " + geAnimalHomeText(an) + ". Pick another animal.";
+          ge.msgKind = "ok";
+        } else {
+          ge.msg = "You found a home for every animal!";
+          ge.msgKind = "ok";
+          geStampEarn("g-animals");
+          try { if (typeof bbSound === "function") bbSound("win"); } catch (e) {}
+        }
+        geFillTray();
+        gePaintHud();
+        return;
+      }
+      try { playTone(false); } catch (e) {}
+      const item = GE_BY_ID[id];
+      ge.msg = (an.hint || ("The " + an.name + " does not live " + (item ? "in " + geNameOfTap(item) : "there") + ".")) + " Try another continent.";
+      ge.msgKind = "hint";
+      gePaintHud();
+    }
+    function geAnimalHomeText(an) {
+      if (an.ids && an.ids.indexOf(16) >= 0) return "in Hawaii";
+      if (an.homes && an.homes.length === 2) return "in " + GE_ITEMS[an.homes[0]].name + " or " + GE_ITEMS[an.homes[1]].name;
+      if (an.homes && an.homes[0] && GE_ITEMS[an.homes[0]]) return "in " + GE_ITEMS[an.homes[0]].name;
+      return "here";
+    }
+    function geAnimalsOnId(id) {
+      if (ge.view !== "animals" || !ge.animal || ge.drag) return;
+      const an = GE_AN_BY_KEY[ge.animal];
+      if (an) geJudgeAnimal(an, id);
+    }
+
+    function geStartDayNight() {
+      geClearExtras();
+      ge.view = "daynight";
+      ge.found = {};
+      ge.queue = [];
+      ge.target = "";
+      ge.msg = "This is Earth right now \u2014 the dark side is night. Try a quiz, or just look at the times.";
+      ge.msgKind = "";
+      ge.spinning = !ge.reduce;
+      ge.nightOn = true;
+      render();
+      setTimeout(function () {
+        geSetDayNight(true);
+        geFillTimes();
+        geLookAt(20, -157, 3.15, true);
+      }, 0);
+    }
+    function geStartDayQuiz() {
+      ge.found = {};
+      ge.queue = geShuffle(GE_CITIES.map(function (c) { return c.key; }));
+      ge.target = ge.queue[0];
+      ge.msg = "";
+      ge.msgKind = "";
+      gePaintHud();
+    }
+    function geCityByKey(k) {
+      for (let i = 0; i < GE_CITIES.length; i++) if (GE_CITIES[i].key === k) return GE_CITIES[i];
+      return null;
+    }
+    function geDayAnswer(isDayGuess) {
+      const c = geCityByKey(ge.target);
+      if (!c) return;
+      const now = Date.now();
+      const day = geIsDayAt(c.lat, c.lon, now);
+      const local = geFmtHM(now + geCityOffsetMin(c, now) * 60000);
+      const right = !!isDayGuess === day;
+      if (right) {
+        ge.found[c.key] = 1;
+        geReward();
+        try { playTone(true); } catch (e) {}
+        ge.msg = "Yes! It is " + (day ? "day" : "night") + " in " + c.name + " \u2014 " + local + " there.";
+        ge.msgKind = "ok";
+      } else {
+        try { playTone(false); } catch (e) {}
+        ge.msg = "It is " + (day ? "day" : "night") + " in " + c.name + " right now \u2014 " + local + " there. Try the next one.";
+        ge.msgKind = "hint";
+        ge.found[c.key] = 1;
+      }
+      const left = [];
+      ge.queue.forEach(function (k) { if (!ge.found[k]) left.push(k); });
+      if (left.length) ge.target = left[0];
+      else {
+        ge.target = "";
+        if (Object.keys(ge.found).length >= GE_CITIES.length) {
+          ge.msg += " You finished the Day and Night quiz!";
+          ge.msgKind = "ok";
+          geStampEarn("g-daynight");
+        }
+      }
+      gePaintHud();
+      geFillTimes();
+    }
+    function geFillTimes() {
+      const box = document.getElementById("ge-times");
+      if (!box || ge.view !== "daynight") { if (box) box.hidden = true; return; }
+      box.innerHTML = "";
+      box.hidden = false;
+      const now = Date.now();
+      for (let i = 0; i < GE_TIME_CITIES.length; i++) {
+        const c = geCityByKey(GE_TIME_CITIES[i]);
+        if (!c) continue;
+        const local = geFmtHM(now + geCityOffsetMin(c, now) * 60000);
+        const day = geIsDayAt(c.lat, c.lon, now);
+        const chip = el("span", { class: "ge-tchip", text: c.name + " \u00b7 " + local + " \u00b7 " + (day ? "day" : "night") });
+        box.appendChild(chip);
+      }
+    }
+
+    function geStartMystery() {
+      geClearExtras();
+      ge.view = "mystery";
+      ge.found = {};
+      ge.clueN = 1;
+      const keys = GE_MYSTERIES.map(function (m) { return m.key; });
+      ge.queue = geShuffle(keys).slice(0, 8);
+      ge.target = ge.queue[0];
+      ge.msg = "";
+      ge.msgKind = "";
+      ge.spinning = !ge.reduce;
+      render();
+    }
+    function geMysteryRec() {
+      for (let i = 0; i < GE_MYSTERIES.length; i++) if (GE_MYSTERIES[i].key === ge.target) return GE_MYSTERIES[i];
+      return null;
+    }
+    function geMysteryWantKey(m) {
+      if (!m) return "";
+      return m.ckey || m.key;
+    }
+    function geMoreClue() {
+      if (ge.clueN < 3) ge.clueN += 1;
+      gePaintHud();
+    }
+    function geMysteryOnPoint(keyOrNull, lat, lon, id, country) {
+      const m = geMysteryRec();
+      if (!m) return;
+      const want = geMysteryWantKey(m);
+      let ok = false;
+      if (m.kind === "continent" || m.kind === "ocean") {
+        const item = GE_BY_ID[id];
+        ok = !!(item && item.key === want);
+      } else if (m.kind === "country") {
+        const c = GE_COUNTRY_BY_ID[country];
+        ok = !!(c && c.key === want);
+      } else if (m.kind === "landmark") {
+        const lm = GE_LM_BY_KEY[want];
+        if (lm && geAngDist(lat, lon, lm.lat, lm.lon) <= (lm.r || 8) + 2) ok = true;
+        if (keyOrNull && keyOrNull === want) ok = true;
+      }
+      if (ok) {
+        ge.found[m.key] = 1;
+        if (m.kind === "continent" || m.kind === "ocean") geStampEarn(want);
+        geReward();
+        try { playTone(true); } catch (e) {}
+        const left = [];
+        ge.queue.forEach(function (k) { if (!ge.found[k]) left.push(k); });
+        ge.clueN = 1;
+        if (left.length) {
+          ge.target = left[0];
+          ge.msg = "Yes! That's " + m.name + ". Here is the next mystery.";
+          ge.msgKind = "ok";
+        } else {
+          ge.target = "";
+          ge.msg = "You solved every mystery in this set!";
+          ge.msgKind = "ok";
+          geStampEarn("g-mystery");
+          try { if (typeof bbSound === "function") bbSound("win"); } catch (e) {}
+        }
+        gePaintHud();
+        return;
+      }
+      try { playTone(false); } catch (e) {}
+      let almost = "";
+      if (GE_COUNTRY_BY_ID[country]) almost = "That's " + GE_COUNTRY_BY_ID[country].name + ".";
+      else if (GE_BY_ID[id]) almost = "That's " + geNameOfTap(GE_BY_ID[id]) + ".";
+      ge.msg = (almost ? almost + " " : "Not quite. ") + "Read the clue again, or open another clue.";
+      ge.msgKind = "hint";
+      gePaintHud();
+    }
+
+    function geStartPassport() {
+      geClearExtras();
+      ge.view = "passport";
+      ge.msg = "";
+      ge.msgKind = "";
+      render();
+    }
+    function geFillPassport() {
+      const box = document.getElementById("ge-pass");
+      const stage = document.getElementById("ge-stage");
+      if (!box) return;
+      if (ge.view !== "passport") { box.hidden = true; if (stage) stage.hidden = false; return; }
+      if (stage) stage.hidden = true;
+      box.hidden = false;
+      box.innerHTML = "";
+      box.appendChild(el("h3", { class: "ge-pass-h", text: "My Passport" }));
+      box.appendChild(el("p", { class: "ge-pass-n", text: "Earn a stamp for each continent, each ocean, and each Globe Explorer game you finish." }));
+      function section(title, keys) {
+        box.appendChild(el("h4", { class: "ge-pass-s", text: title }));
+        const row = el("div", { class: "ge-pass-row" });
+        keys.forEach(function (k) {
+          const got = geGpHas(k);
+          const cell = el("div", { class: "ge-scell" + (got ? " on" : "") });
+          if (got) geSetHtml(cell, geStampSvg(GE_STAMP_TITLE[k]));
+          else cell.appendChild(el("span", { class: "ge-sempty", text: " " }));
+          cell.appendChild(el("span", { class: "ge-slab", text: GE_STAMP_TITLE[k] }));
+          row.appendChild(cell);
+        });
+        box.appendChild(row);
+      }
+      section("Continents", GE_CONTINENTS);
+      section("Oceans", GE_OCEANS);
+      section("Games", ["g-continents", "g-oceans", "g-hawaii", "g-fly", "g-hunt", "g-animals", "g-daynight", "g-mystery"]);
+      const n = GE_STAMP_KEYS.filter(function (k) { return geGpHas(k); }).length;
+      box.appendChild(el("p", { class: "ge-pass-n", text: n + " of " + GE_STAMP_KEYS.length + " stamps earned." }));
+    }
+
     function bb3Url(f) { try { return new URL("assets/vendor/three/" + f, document.baseURI).href; } catch (e) { return "assets/vendor/three/" + f; } }
     function bb3HasGL() {
       try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); } catch (e) { return false; }

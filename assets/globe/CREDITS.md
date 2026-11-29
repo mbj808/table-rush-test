@@ -39,3 +39,22 @@ French Guiana is South America.
 ----------
 three.js r160 (MIT), already vendored at assets/vendor/three/ for Brick by Brick,
 is reused for the globe.
+
+Country id map (country-map.png)
+--------------------------------
+Derived from the same Natural Earth 110m admin-0 countries data (public domain)
+as the continent id map. It is a 2048×1024 lookup of about 40 well-known
+countries, used for Fly To and Mystery Place taps. Overseas territories of
+France and the United Kingdom are left off so a tap in Europe counts as that
+country. Hawaii, when present in the source, stays with the United States.
+
+Landmark facts, mystery clues, animal and landmark icons, and passport stamps
+are original to this game (simple flat SVG drawings, not photographs).
+
+City lights / Black Marble
+--------------------------
+Day and Night draws a real sunlight terminator from the current time and an
+approximate sun position. A public-domain NASA Black Marble night-lights
+texture of a reasonable size was not available to bundle here, so the night
+side is kept readable by dimming the daytime Blue Marble instead of adding
+city lights.

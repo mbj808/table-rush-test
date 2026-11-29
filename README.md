@@ -23,7 +23,7 @@ Table Rush is the secondary name. This is a one-page multiplication, division, f
 
 - **Vehicles** — ~26 land/water/air vehicles; clue → name or vehicle → type; chips by land/water/air.
 
-- **Globe Explorer** — a 3D NASA Blue Marble globe (drag to spin, pinch/scroll to zoom, tap to choose). Phase 1: Continent Quest, Ocean Explorer, and a Hawaii Zoom that flies down to a “You are here” pin on Waialua. Assets and licenses: `assets/globe/CREDITS.md`.
+- **Globe Explorer** — a 3D NASA Blue Marble globe (drag to spin, pinch/scroll to zoom, tap to choose). Continent Quest, Ocean Explorer, Hawaii Zoom, Fly To (continents, countries, capitals, landmarks), Landmark Hunt, Animal Homes, Day and Night, Mystery Place, and a Passport of stamps. Assets and licenses: `assets/globe/CREDITS.md`.
 
 - **Wonders of the World** — 14 real photos (the New 7 Wonders, the Great Pyramid of Giza, and famous places like Stonehenge and the Eiffel Tower); see the photo and pick its name from two choices; chips All / New 7 / More. Photo credits in `assets/wonders/CREDITS.md`.
 
