@@ -9192,7 +9192,7 @@
       q.attempted += 1;
       // Timed rounds have their own board and never change regular points.
       buddyMood(right ? "hop" : "shake");
-      if (right) { q.correct += 1; const grew = petGrowFromFact(); if (grew) setTimeout(function () { say(grew); }, 800); }
+      if (right) q.correct += 1;
       else {
         q.mistakes += 1;
         const pen = (q.mode === "all" ? QUIZ_ALL_PENALTY_S : QUIZ_WRONG_PENALTY_S) * 1000;
@@ -11426,7 +11426,7 @@
       });
       return '<svg class="ci-svg" viewBox="0 0 360 270" role="img" aria-label="' + scene.name + '">' + ciDefs(uid, thumb) + body + (scene.ink || "") + '<g class="ci-nums">' + nums + "</g></svg>";
     }
-    // My Pet. Kids hatch, grow, and name a pet. They can buy the next stage with coins (Grow), and fact practice, timed facts, and Say It still add a little growth. Food, toys, and pet games were removed. Old joy, room, and food fields in a save are kept but ignored.
+    // My Pet. Kids hatch, grow, and name a pet. Pets grow only when a kid spends coins on the Grow button. Food, toys, and pet games were removed. Old joy, room, and food fields in a save are kept but ignored.
     const PETS = [{ id: "pup", name: "Puppy" }, { id: "kit", name: "Kitten" }, { id: "dra", name: "Dragon" }, { id: "tur", name: "Turtle" }, { id: "bun", name: "Bunny" }, { id: "uni", name: "Unicorn" }, { id: "pan", name: "Panda" }, { id: "pen", name: "Penguin" }, { id: "fox", name: "Fox" }, { id: "owl", name: "Owl" }, { id: "din", name: "Dino" }, { id: "mon", name: "Monkey" }, { id: "koa", name: "Koala" }, { id: "lio", name: "Lion" }, { id: "axo", name: "Axolotl" }, { id: "sha", name: "Baby Shark" }];
     const PET_EGG_COST = 5;
     // Coin cost to buy the next stage: Egg to Baby, Baby to Kid, Kid to Teen, Teen to Grown-up.
@@ -13208,7 +13208,7 @@
       if (showEggs) {
         const have = avatar.pets || [];
         const eggCost = have.length ? PET_EGG_COST : 0;
-        card.appendChild(el("p", { class: "pet-stage", text: have.length ? "Tap a pet to visit it, or get another egg for $" + PET_EGG_COST + "." : "Pick an egg. Your first egg is free. Use Grow or practice facts to hatch it." }));
+        card.appendChild(el("p", { class: "pet-stage", text: have.length ? "Tap a pet to visit it, or get another egg for $" + PET_EGG_COST + "." : "Pick an egg. Your first egg is free. Spend coins on Grow to hatch it." }));
         const grid = el("div", { class: "pet-eggs" });
         PETS.forEach(function (k) {
           const owned = have.filter(function (p) { return p.kind === k.id; })[0];
@@ -14842,15 +14842,14 @@
       if (v === "again") { sayG.msg = "Try again \u2014 say the whole fact, like \u201C" + p.a + " " + sayWord() + " " + p.b + " is \u2026\u201D"; sayG.msgKind = "again"; sayPaint(); return; }
       const ok = v === "right";
       try { learnMark(p, ok); } catch (e) {}
-      // Say It pays double: 2 points per right answer (two +1 pops) and 5 coins every 5 in a row.
-      lbPoint(ok, sayOp()); if (ok) lbPoint(true, sayOp());
+      // Say It: each right answer is +1 point and +2 coins, nothing else.
+      lbPoint(ok, sayOp());
       if (ok) {
-        setTimeout(function () { plusOne(".say-q"); }, 0); setTimeout(function () { plusOne(".say-q"); }, 380);
+        setTimeout(function () { plusOne(".say-q"); }, 0);
         sayG.streak += 1; sayG.right += 1;
-        const grew = petGrowFromFact();
-        if (grew) setTimeout(function () { say(grew); }, 900);
+        coinSet(coinGet() + 2); try { coinPillUpdate(); } catch (e) {}
+        setTimeout(function () { coinDrop(true); const t = document.querySelector("#coin-drop .coin-plus"); if (t) t.textContent = "+2"; }, 200);
         buddyMood(sayG.streak % AV_PRIZE_EVERY === 0 ? "cheer" : "hop");
-        if (sayG.streak % AV_PRIZE_EVERY === 0) setTimeout(function () { coinSet(coinGet() + 5); say("You got 5 coins!"); coinDrop(true); const t = document.querySelector("#coin-drop .coin-plus"); if (t) t.textContent = "+5"; }, 300);
         sayG.msg = "\u2705 " + p.a + " " + saySign() + " " + p.b + " = " + sayAns(p) + "!"; sayG.msgKind = "right";
         sayNetFire(true);
         try { playTone(true); } catch (e) {}
@@ -15459,8 +15458,8 @@
         bs.hp = Math.max(0, bs.hp - dmg); bs.streak += 1; bs.anim = crit ? "crit" : "hit"; bs.fx = { crit: crit, dmg: dmg };
         bs.fb = bs.hp <= 0 ? "Final blow!" : crit ? "CRITICAL! Double damage!" : "Direct hit!";
         playTone(true); bsSnd(crit ? "crit" : "hit");
-        coinSet(coinGet() + 2); try { coinPillUpdate(); } catch (e) {}
-        setTimeout(function () { coinDrop(true); const t = document.querySelector("#coin-drop .coin-plus"); if (t) t.textContent = "+2"; }, 200);
+        coinSet(coinGet() + 1); try { coinPillUpdate(); } catch (e) {}
+        setTimeout(function () { coinDrop(true); }, 200);
         bs.ko = bs.hp <= 0;
         wait = bs.ko ? 1400 : 950;
         if (!bs.enraged && !bs.ko && bs.hp * 2 <= bs.boss.hp) { bs.enraged = true; bs.banner = true; wait = 1800; setTimeout(function () { bsSnd("enrage"); }, 450); }
@@ -17368,7 +17367,6 @@
         state.gain = 10 + Math.min(state.streak, 8) * 2;
         state.score += state.gain;
         state.correct += 1;
-        var petGrew = petGrowFromFact();
         var unlockedId = kqNoPrize ? "" : maybeUnlockBeats();
         var justBeat = null;
         if (unlockedId) {
@@ -17382,7 +17380,7 @@
         if (streakRewardId) mazeNote += " Congratulations. " + BEAT_REWARDS[streakRewardId].bar + " is unlocked. " + BEAT_REWARDS[streakRewardId].speak;
         state.streakReset = false;
         setTimeout(function () { plusOne(".prompt"); }, 0);
-        say("Correct. " + spokenFact(problem) + (justBeat ? " " + justBeat.label + " unlocked." : "") + mazeNote + (petGrew ? " " + petGrew : ""));
+        say("Correct. " + spokenFact(problem) + (justBeat ? " " + justBeat.label + " unlocked." : "") + mazeNote);
       } else {
         lbStreakEnded(state.streak, problem.operation || state.operation);
         lbPoint(false, problem.operation || state.operation);
