@@ -3607,6 +3607,28 @@
     .pet-grow:disabled { background: rgba(255,255,255,.18); color: #ffe58a; box-shadow: none; cursor: default; transform: none; }
     .pet-grow:focus-visible { outline: 3px solid #ffe58a; outline-offset: 2px; }
     @media (prefers-reduced-motion: reduce) { .pet-grow, .pet-grow:active { transform: none; } }
+    .glow-ov { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 0.7rem; background: rgba(12, 8, 24, 0.88); box-sizing: border-box; overflow: hidden; }
+    .glow-box { display: flex; flex-direction: column; align-items: center; gap: 0.65rem; width: min(100%, 24rem); max-width: 100%; box-sizing: border-box; }
+    .glow-status { margin: 0; min-height: 1.6em; text-align: center; font: 900 1.45rem/1.15 var(--ui-font); color: #fff8e8; text-shadow: 0 2px 0 #2a1830; padding: 0.2rem 0.8rem; border-radius: 999px; background: rgba(12, 8, 24, 0.78); }
+    .glow-pad { position: relative; width: min(72vw, 58dvh, 20.5rem); max-width: calc(100vw - 1.6rem); aspect-ratio: 1; border-radius: 50%; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 0.7rem; padding: 0.85rem; box-sizing: border-box; background: radial-gradient(circle at 50% 32%, #4a3568, #1a122c 72%); box-shadow: 0 0 0 6px #2a1c40, 0 10px 0 #0e0818, 0 0 28px rgba(255, 200, 120, 0.28); }
+    .glow-pet { border: 0; min-width: 0; min-height: 0; padding: 0; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; transition: filter 0.08s linear, box-shadow 0.08s linear; }
+    .glow-pet:focus-visible { outline: 3px solid #fff8e8; outline-offset: 3px; }
+    .glow-pet[disabled], .glow-pad.is-watch .glow-pet { pointer-events: none; cursor: default; }
+    .glow-pet[data-i="0"] { background: radial-gradient(circle at 38% 32%, #ffb197, #ff6a4a 58%, #c43a28); border-radius: 100% 42% 28% 42%; }
+    .glow-pet[data-i="1"] { background: radial-gradient(circle at 62% 32%, #ffe889, #ffc833 58%, #e09a10); border-radius: 42% 100% 42% 28%; }
+    .glow-pet[data-i="2"] { background: radial-gradient(circle at 38% 68%, #c9a4ff, #9b5cff 58%, #6a2ec8); border-radius: 42% 28% 42% 100%; }
+    .glow-pet[data-i="3"] { background: radial-gradient(circle at 62% 68%, #7ff0dc, #2ecdb6 58%, #0f8f86); border-radius: 28% 42% 100% 42%; }
+    .glow-pet.on[data-i="0"] { filter: brightness(1.55); box-shadow: 0 0 22px 6px rgba(255, 120, 80, 0.85); }
+    .glow-pet.on[data-i="1"] { filter: brightness(1.55); box-shadow: 0 0 22px 6px rgba(255, 210, 60, 0.85); }
+    .glow-pet.on[data-i="2"] { filter: brightness(1.55); box-shadow: 0 0 22px 6px rgba(170, 110, 255, 0.85); }
+    .glow-pet.on[data-i="3"] { filter: brightness(1.55); box-shadow: 0 0 22px 6px rgba(60, 220, 190, 0.85); }
+    .glow-hub { position: absolute; left: 50%; top: 50%; z-index: 2; width: 36%; height: 36%; transform: translate(-50%, -50%); border-radius: 50%; display: grid; place-items: center; padding: 0.25rem; box-sizing: border-box; background: radial-gradient(circle at 40% 32%, #fffaf0, #f3e0c0); color: #3a2040; font: 900 clamp(0.72rem, 3.5vw, 1rem)/1.15 var(--ui-font); text-align: center; box-shadow: inset 0 0 0 3px rgba(80, 40, 70, 0.2), 0 2px 0 #c9a878; pointer-events: none; }
+    .glow-close { min-height: 48px; min-width: 8rem; padding: 0 1.2rem; border: 0; border-radius: 999px; background: #fff8e8; color: #2a1830; font: 900 1.05rem/1 var(--ui-font); cursor: pointer; touch-action: manipulation; }
+    .glow-close:focus-visible { outline: 3px solid #ffe14a; outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      .glow-pet { transition: none; }
+      .glow-pet.on { box-shadow: none; filter: brightness(1.6); }
+    }
     .pet-rename, .pet-swap { align-self: center; min-height: 48px; padding: 0 16px; border-radius: 999px; border: 2px solid rgba(255,255,255,.5); background: transparent; color: #fff; font: 800 1rem/1 var(--ui-font); cursor: pointer; }
     .pet-namebox { display: flex; flex-wrap: wrap; gap: 8px; }
     .pet-namebox input { flex: 1 1 10rem; min-width: 0; min-height: 52px; border-radius: 14px; border: 3px solid #ffe58a; padding: 0 12px; font: 800 1.15rem/1 var(--ui-font); color: #1a120c; }
@@ -11426,7 +11448,7 @@
       });
       return '<svg class="ci-svg" viewBox="0 0 360 270" role="img" aria-label="' + scene.name + '">' + ciDefs(uid, thumb) + body + (scene.ink || "") + '<g class="ci-nums">' + nums + "</g></svg>";
     }
-    // My Pet. Kids hatch, grow, and name a pet. Pets grow only when a kid spends coins on the Grow button. Food, toys, and pet games were removed. Old joy, room, and food fields in a save are kept but ignored.
+    // My Pet. Kids hatch, grow, and name a pet. Pets grow only when a kid spends coins on the Grow button, then finishes a short memory light game. Food, toys, and pet games were removed. Old joy, room, and food fields in a save are kept but ignored.
     const PETS = [{ id: "pup", name: "Puppy" }, { id: "kit", name: "Kitten" }, { id: "dra", name: "Dragon" }, { id: "tur", name: "Turtle" }, { id: "bun", name: "Bunny" }, { id: "uni", name: "Unicorn" }, { id: "pan", name: "Panda" }, { id: "pen", name: "Penguin" }, { id: "fox", name: "Fox" }, { id: "owl", name: "Owl" }, { id: "din", name: "Dino" }, { id: "mon", name: "Monkey" }, { id: "koa", name: "Koala" }, { id: "lio", name: "Lion" }, { id: "axo", name: "Axolotl" }, { id: "sha", name: "Baby Shark" }];
     const PET_EGG_COST = 5;
     // Coin cost to buy the next stage: Egg to Baby, Baby to Kid, Kid to Teen, Teen to Grown-up.
@@ -11461,7 +11483,9 @@
       if (petBad(name)) name = "";
       const room = [];
       (Array.isArray(p.room) ? p.room : []).forEach(function (id) { if (PET_ROOM.some(function (r) { return r[0] === id; }) && room.indexOf(id) < 0) room.push(id); });
-      return { kind: kind, sp: sp, joy: joy, joyAt: joyAt, name: name, room: room };
+      const out = { kind: kind, sp: sp, joy: joy, joyAt: joyAt, name: name, room: room };
+      if (p.pg && kind && petStage(sp) < PET_STAGES.length - 1) out.pg = 1;
+      return out;
     }
     function petMerge(a, b) {
       a = petClean(a); b = petClean(b);
@@ -11469,7 +11493,8 @@
       if (!b.kind) return a;
       const win = a.sp > b.sp || (a.sp === b.sp && a.joyAt >= b.joyAt) ? a : b;
       const other = win === a ? b : a;
-      return petClean({ kind: win.kind, sp: Math.max(a.sp, b.sp), joy: a.joyAt >= b.joyAt ? a.joy : b.joy, joyAt: Math.max(a.joyAt, b.joyAt), name: win.name || other.name, room: win.room.concat(other.room) });
+      const sp = Math.max(a.sp, b.sp);
+      return petClean({ kind: win.kind, sp: sp, joy: a.joyAt >= b.joyAt ? a.joy : b.joy, joyAt: Math.max(a.joyAt, b.joyAt), name: win.name || other.name, room: win.room.concat(other.room), pg: (a.pg || b.pg) && petStage(sp) < PET_STAGES.length - 1 ? 1 : 0 });
     }
     function petListClean(list, current) {
       const by = {};
@@ -13169,22 +13194,153 @@
       return msg;
     }
     function petGrowCost(stage) { return PET_GROW_COST[stage] || 0; }
+    function petGrowLen(stage) { return [3, 4, 5, 6][stage] || 3; }
+    // Memory light game after a paid Grow. Original pad. A tiny pet.pg flag keeps a paid game pending if the pad is closed early.
+    const glowPad = { open: false, lock: true, seq: [], step: 0, need: 0, stage: 0, kind: "", t: [], ov: null };
+    function glowReduce() { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
+    function glowClearT() { (glowPad.t || []).forEach(function (id) { clearTimeout(id); }); glowPad.t = []; }
+    function glowLater(fn, ms) { const id = setTimeout(fn, ms); glowPad.t.push(id); return id; }
+    function glowSetMsg(text) {
+      glowPad.msg = text;
+      const a = document.getElementById("glow-status"), b = document.getElementById("glow-hub");
+      if (a) a.textContent = text;
+      if (b) b.textContent = text;
+    }
+    function glowTone(i) {
+      if (state.muted) return;
+      const freq = [392, 494, 587, 740][i] || 392;
+      sndAfterUnlock(function () { sndTone(freq, "triangle", audioCtx.currentTime + 0.01, glowReduce() ? 0.22 : 0.32, 0.14); });
+    }
+    function glowClose() {
+      glowClearT();
+      const ov = glowPad.ov || document.getElementById("glow-ov");
+      if (ov && ov.parentNode) ov.parentNode.removeChild(ov);
+      glowPad.open = false; glowPad.lock = true; glowPad.ov = null;
+      try { document.body.style.overflow = glowPad.prevOverflow || ""; } catch (e) {}
+      document.removeEventListener("keydown", glowKey);
+    }
+    function glowKey(e) { if (e.key === "Escape") glowClose(); }
+    function glowWin() {
+      if (!glowPad.open) return;
+      glowPad.lock = true;
+      glowSetMsg("You did it!");
+      const need = glowPad.need, kind = glowPad.kind;
+      glowLater(function () {
+        glowClose();
+        if (!avatar.pet || avatar.pet.kind !== kind) return;
+        if (avatar.pet.pg) delete avatar.pet.pg;
+        (avatar.pets || []).forEach(function (p) { if (p && p.kind === kind && p.pg) delete p.pg; });
+        const msg = petGrow(need);
+        if (msg) {
+          try { petSound("fanfare"); } catch (e) {}
+          say(msg);
+        }
+        render();
+      }, glowReduce() ? 280 : 520);
+    }
+    function glowMiss() {
+      glowPad.lock = true;
+      glowSetMsg("Try again!");
+      if (!state.muted) sndAfterUnlock(function () { sndTone(196, "triangle", audioCtx.currentTime + 0.01, 0.28, 0.1); });
+      glowLater(function () { if (glowPad.open) glowPlay(); }, 900);
+    }
+    function glowTap(i) {
+      if (!glowPad.open || glowPad.lock) return;
+      const btn = glowPad.ov && glowPad.ov.querySelector('.glow-pet[data-i="' + i + '"]');
+      if (btn) {
+        btn.classList.add("on");
+        glowLater(function () { if (btn) btn.classList.remove("on"); }, glowReduce() ? 120 : 200);
+      }
+      glowTone(i);
+      if (i !== glowPad.seq[glowPad.step]) { glowMiss(); return; }
+      glowPad.step += 1;
+      if (glowPad.step >= glowPad.seq.length) glowWin();
+    }
+    function glowFlash(i, done) {
+      if (!glowPad.open) return;
+      const btn = glowPad.ov && glowPad.ov.querySelector('.glow-pet[data-i="' + i + '"]');
+      if (btn) btn.classList.add("on");
+      glowTone(i);
+      glowLater(function () {
+        if (btn) btn.classList.remove("on");
+        glowLater(done, glowReduce() ? 70 : 160);
+      }, glowReduce() ? 220 : 420);
+    }
+    function glowPlay() {
+      if (!glowPad.open) return;
+      glowPad.lock = true; glowPad.step = 0;
+      if (glowPad.ov) glowPad.ov.querySelector(".glow-pad").classList.add("is-watch");
+      glowSetMsg("Watch...");
+      let k = 0;
+      function step() {
+        if (!glowPad.open) return;
+        if (k >= glowPad.seq.length) {
+          glowLater(function () {
+            if (!glowPad.open) return;
+            glowPad.lock = false;
+            if (glowPad.ov) glowPad.ov.querySelector(".glow-pad").classList.remove("is-watch");
+            glowSetMsg("Your turn!");
+          }, 240);
+          return;
+        }
+        glowFlash(glowPad.seq[k], function () { k += 1; step(); });
+      }
+      glowLater(step, 360);
+    }
+    function glowOpen(stage, need) {
+      if (glowPad.open) return;
+      glowClearT();
+      const names = ["Peach light", "Gold light", "Violet light", "Teal light"];
+      const n = petGrowLen(stage);
+      const seq = [];
+      for (let i = 0; i < n; i++) seq.push(Math.floor(Math.random() * 4));
+      glowPad.open = true; glowPad.lock = true; glowPad.seq = seq; glowPad.step = 0;
+      glowPad.need = need; glowPad.stage = stage; glowPad.kind = avatar.pet && avatar.pet.kind;
+      glowPad.prevOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      const ov = el("div", { id: "glow-ov", class: "glow-ov", role: "dialog", "aria-modal": "true", "aria-labelledby": "glow-status" });
+      const box = el("div", { class: "glow-box" });
+      box.appendChild(el("p", { id: "glow-status", class: "glow-status", role: "status", "aria-live": "polite", text: "Watch..." }));
+      const pad = el("div", { class: "glow-pad is-watch", role: "group", "aria-label": "Light pattern" });
+      for (let i = 0; i < 4; i++) {
+        (function (idx) {
+          const b = el("button", { type: "button", class: "glow-pet", "data-i": String(idx), "aria-label": names[idx] });
+          b.addEventListener("pointerdown", function (e) { e.preventDefault(); glowTap(idx); });
+          pad.appendChild(b);
+        })(i);
+      }
+      pad.appendChild(el("div", { id: "glow-hub", class: "glow-hub", "aria-hidden": "true", text: "Watch..." }));
+      box.appendChild(pad);
+      box.appendChild(el("button", { type: "button", class: "glow-close", text: "Close", onClick: function () { glowClose(); } }));
+      ov.appendChild(box);
+      ov.addEventListener("click", function (e) { if (e.target === ov) glowClose(); });
+      document.body.appendChild(ov);
+      glowPad.ov = ov;
+      document.addEventListener("keydown", glowKey);
+      try { ov.querySelector(".glow-close").focus(); } catch (e) {}
+      glowPlay();
+    }
+    window.addEventListener("hashchange", function () { if (glowPad.open) glowClose(); });
+
     function petBuyGrow() {
+      if (glowPad.open) return;
       if (!avatar.pet || !avatar.pet.kind) return;
       const stage = petStage(avatar.pet.sp);
       if (stage >= PET_STAGES.length - 1) return;
-      const cost = petGrowCost(stage), have = coinGet();
-      if (have < cost) return;
       const need = PET_STAGES[stage + 1].at - avatar.pet.sp;
       if (need <= 0) return;
-      coinSet(have - cost);
-      try { coinPillUpdate(); } catch (e) {}
-      const msg = petGrow(need);
-      if (msg) {
-        try { petSound("fanfare"); } catch (e) {}
-        say(msg);
+      if (!avatar.pet.pg) {
+        const cost = petGrowCost(stage), have = coinGet();
+        if (have < cost) return;
+        coinSet(have - cost);
+        try { coinPillUpdate(); } catch (e) {}
+        avatar.pet.pg = 1;
+        petRemember();
+        avatar.made = true;
+        avSaveSoon();
       }
       render();
+      glowOpen(stage, need);
     }
     function petCard() {
       let storedPet = null;
@@ -13266,9 +13422,10 @@
         card.appendChild(bar);
         if (next) {
           const cost = petGrowCost(stage), have = coinGet(), short = Math.max(0, cost - have);
-          const can = short === 0;
-          const label = can ? "Grow to " + next.name + " · $" + cost : "Need " + short + " more coin" + (short === 1 ? "" : "s");
-          const grow = el("button", { type: "button", class: "pet-grow", text: label, "aria-label": can ? "Grow to " + next.name + " for " + cost + " coins" : "Need " + short + " more coins to grow to " + next.name, onClick: petBuyGrow });
+          const pending = !!pet.pg;
+          const can = pending || short === 0;
+          const label = pending ? "Finish growing to " + next.name : (can ? "Grow to " + next.name + " · $" + cost : "Need " + short + " more coin" + (short === 1 ? "" : "s"));
+          const grow = el("button", { type: "button", class: "pet-grow", text: label, "aria-label": pending ? "Finish growing to " + next.name + ", already paid" : (can ? "Grow to " + next.name + " for " + cost + " coins" : "Need " + short + " more coins to grow to " + next.name), onClick: petBuyGrow });
           if (!can) grow.disabled = true;
           card.appendChild(grow);
         }
