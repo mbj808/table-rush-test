@@ -3602,6 +3602,11 @@
     .pet-stage { margin: 0; text-align: center; font: 800 1.05rem/1.2 var(--ui-font); color: #ffe58a; }
     .pet-barline { height: 18px; border-radius: 999px; background: rgba(0,0,0,.35); overflow: hidden; border: 2px solid rgba(255,255,255,.35); }
     .pet-barline span { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #7ee07a, #ffe14a); }
+    .pet-grow { align-self: stretch; min-width: 0; min-height: 3.4rem; padding: 0.55rem 1rem; border-radius: 1.1rem; border: 0; background: linear-gradient(135deg, #7ee07a, #ffe14a); color: #143018; font: 900 1.2rem/1.15 var(--ui-font); cursor: pointer; box-shadow: 0 3px 0 #2a6a28; overflow-wrap: anywhere; }
+    .pet-grow:active { transform: translateY(2px); box-shadow: 0 1px 0 #2a6a28; }
+    .pet-grow:disabled { background: rgba(255,255,255,.18); color: #ffe58a; box-shadow: none; cursor: default; transform: none; }
+    .pet-grow:focus-visible { outline: 3px solid #ffe58a; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { .pet-grow, .pet-grow:active { transform: none; } }
     .pet-rename, .pet-swap { align-self: center; min-height: 48px; padding: 0 16px; border-radius: 999px; border: 2px solid rgba(255,255,255,.5); background: transparent; color: #fff; font: 800 1rem/1 var(--ui-font); cursor: pointer; }
     .pet-namebox { display: flex; flex-wrap: wrap; gap: 8px; }
     .pet-namebox input { flex: 1 1 10rem; min-width: 0; min-height: 52px; border-radius: 14px; border: 3px solid #ffe58a; padding: 0 12px; font: 800 1.15rem/1 var(--ui-font); color: #1a120c; }
@@ -11421,9 +11426,11 @@
       });
       return '<svg class="ci-svg" viewBox="0 0 360 270" role="img" aria-label="' + scene.name + '">' + ciDefs(uid, thumb) + body + (scene.ink || "") + '<g class="ci-nums">' + nums + "</g></svg>";
     }
-    // My Pet. Kids hatch, grow, and name a pet. Growth is +1 per correct answer in fact practice, timed facts, Say It, and Boss Battle. Food, toys, and pet games were removed. Old joy, room, and food fields in a save are kept but ignored.
+    // My Pet. Kids hatch, grow, and name a pet. They can buy the next stage with coins (Grow), and fact practice, timed facts, and Say It still add a little growth. Food, toys, and pet games were removed. Old joy, room, and food fields in a save are kept but ignored.
     const PETS = [{ id: "pup", name: "Puppy" }, { id: "kit", name: "Kitten" }, { id: "dra", name: "Dragon" }, { id: "tur", name: "Turtle" }, { id: "bun", name: "Bunny" }, { id: "uni", name: "Unicorn" }, { id: "pan", name: "Panda" }, { id: "pen", name: "Penguin" }, { id: "fox", name: "Fox" }, { id: "owl", name: "Owl" }, { id: "din", name: "Dino" }, { id: "mon", name: "Monkey" }, { id: "koa", name: "Koala" }, { id: "lio", name: "Lion" }, { id: "axo", name: "Axolotl" }, { id: "sha", name: "Baby Shark" }];
     const PET_EGG_COST = 5;
+    // Coin cost to buy the next stage: Egg to Baby, Baby to Kid, Kid to Teen, Teen to Grown-up.
+    const PET_GROW_COST = [10, 20, 30, 40];
     const PET_STAGES = [{ at: 0, name: "Egg" }, { at: 5, name: "Baby" }, { at: 10, name: "Kid" }, { at: 15, name: "Teen" }, { at: 20, name: "Grown-up" }];
     const PET_ROOM = [["rug", "Rug", 2], ["bed", "Bed", 3], ["toys", "Toys", 5]];
     const PET_BAD_HARD = ["fuck", "shit", "bitch", "nigger", "nigga", "faggot", "retard", "porn", "whore", "slut", "cunt"];
@@ -13161,6 +13168,24 @@
       }
       return msg;
     }
+    function petGrowCost(stage) { return PET_GROW_COST[stage] || 0; }
+    function petBuyGrow() {
+      if (!avatar.pet || !avatar.pet.kind) return;
+      const stage = petStage(avatar.pet.sp);
+      if (stage >= PET_STAGES.length - 1) return;
+      const cost = petGrowCost(stage), have = coinGet();
+      if (have < cost) return;
+      const need = PET_STAGES[stage + 1].at - avatar.pet.sp;
+      if (need <= 0) return;
+      coinSet(have - cost);
+      try { coinPillUpdate(); } catch (e) {}
+      const msg = petGrow(need);
+      if (msg) {
+        try { petSound("fanfare"); } catch (e) {}
+        say(msg);
+      }
+      render();
+    }
     function petCard() {
       let storedPet = null;
       try { const raw = JSON.parse(localStorage.getItem(AV_KEY) || "null"); storedPet = raw && raw.pet ? raw.pet : null; } catch (e) {}
@@ -13183,7 +13208,7 @@
       if (showEggs) {
         const have = avatar.pets || [];
         const eggCost = have.length ? PET_EGG_COST : 0;
-        card.appendChild(el("p", { class: "pet-stage", text: have.length ? "Tap a pet to visit it, or get another egg for $" + PET_EGG_COST + "." : "Pick an egg. Your first egg is free. Practice facts to hatch and grow it." }));
+        card.appendChild(el("p", { class: "pet-stage", text: have.length ? "Tap a pet to visit it, or get another egg for $" + PET_EGG_COST + "." : "Pick an egg. Your first egg is free. Use Grow or practice facts to hatch it." }));
         const grid = el("div", { class: "pet-eggs" });
         PETS.forEach(function (k) {
           const owned = have.filter(function (p) { return p.kind === k.id; })[0];
@@ -13235,11 +13260,18 @@
           petArmPop();
         }
         card.appendChild(view);
-        card.appendChild(el("p", { class: "pet-stage", text: next ? left + " more correct " + (left === 1 ? "answer" : "answers") + " to " + next.name : "Grown-up" }));
+        if (next) card.appendChild(el("p", { class: "pet-stage", text: "Next: " + next.name }));
         const bar = el("div", { class: "pet-barline", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(pct), "aria-label": "Growth" });
         bar.appendChild(el("span", { style: "width:" + pct + "%" }));
         card.appendChild(bar);
-        if (next) card.appendChild(el("p", { class: "pet-stage", text: "Practice facts to grow your pet." }));
+        if (next) {
+          const cost = petGrowCost(stage), have = coinGet(), short = Math.max(0, cost - have);
+          const can = short === 0;
+          const label = can ? "Grow to " + next.name + " · $" + cost : "Need " + short + " more coin" + (short === 1 ? "" : "s");
+          const grow = el("button", { type: "button", class: "pet-grow", text: label, "aria-label": can ? "Grow to " + next.name + " for " + cost + " coins" : "Need " + short + " more coins to grow to " + next.name, onClick: petBuyGrow });
+          if (!can) grow.disabled = true;
+          card.appendChild(grow);
+        }
         if (petNaming || (stage > 0 && !pet.name)) {
           const box = el("div", { class: "pet-namebox" });
           const input = el("input", { type: "text", maxlength: "12", "aria-label": "Pet name", placeholder: "Name your pet" });
@@ -15248,7 +15280,7 @@
       if (wz.picked !== null || wz.view !== "play") return;
       const q = wz.cache[wz.book][wz.qs[wz.i]], ok = c === q[1];
       wz.picked = c;
-      if (ok) { wz.right += 1; wz.streak += 1; if (wz.streak % AV_PRIZE_EVERY === 0) setTimeout(coinDrop, 350); } else wz.streak = 0;
+      if (ok) { wz.right += 1; wz.streak += 1; coinSet(coinGet() + 2); try { coinPillUpdate(); } catch (e) {} setTimeout(function () { coinDrop(true); const t = document.querySelector("#coin-drop .coin-plus"); if (t) t.textContent = "+2"; }, 200); } else wz.streak = 0;
       lbPoint(ok, "Wizard Trivia");
       playTone(ok);
       say(ok ? "Right!" : "Not quite. The answer is " + q[1] + ".");
@@ -15427,8 +15459,8 @@
         bs.hp = Math.max(0, bs.hp - dmg); bs.streak += 1; bs.anim = crit ? "crit" : "hit"; bs.fx = { crit: crit, dmg: dmg };
         bs.fb = bs.hp <= 0 ? "Final blow!" : crit ? "CRITICAL! Double damage!" : "Direct hit!";
         playTone(true); bsSnd(crit ? "crit" : "hit");
-        if (bs.streak % AV_PRIZE_EVERY === 0) setTimeout(coinDrop, 350);
-        const grew = petGrowFromFact(); if (grew) setTimeout(function () { say(grew); }, 900);
+        coinSet(coinGet() + 2); try { coinPillUpdate(); } catch (e) {}
+        setTimeout(function () { coinDrop(true); const t = document.querySelector("#coin-drop .coin-plus"); if (t) t.textContent = "+2"; }, 200);
         bs.ko = bs.hp <= 0;
         wait = bs.ko ? 1400 : 950;
         if (!bs.enraged && !bs.ko && bs.hp * 2 <= bs.boss.hp) { bs.enraged = true; bs.banner = true; wait = 1800; setTimeout(function () { bsSnd("enrage"); }, 450); }
@@ -15450,13 +15482,12 @@
     }
     function bsWin() {
       const sec = Math.max(1, Math.round((Date.now() - bs.t0 - bs.paused) / 1000)), i = bs.i, b = bs.boss, first = !bsBeaten(i), bb = bbClean(avatar.bb);
-      const feat = bsFeaturedIdx() === i, coins = (first ? b.coin : 1) * (feat ? 2 : 1), oldBest = bb.t[i], newBest = !oldBest || sec < oldBest;
+      const oldBest = bb.t[i], newBest = !oldBest || sec < oldBest;
       if (first) bb.w = bbClean({ w: bb.w + i }).w;
       if (newBest) bb.t[i] = Math.min(3599, sec);
       avatar.bb = bb; avatar.made = true; avSaveSoon();
-      coinSet(coinGet() + coins); try { coinPillUpdate(); } catch (e) {}
-      bs.result = { sec: sec, first: first, best: newBest, coins: coins, hearts: bs.hearts, unlocked: first && i < BS_BOSSES.length - 1 ? BS_BOSSES[i + 1] : null, champ: first && i === BS_BOSSES.length - 1 };
-      bs.view = "win"; bsSnd("win"); say("You beat " + b.name + "! You got " + coins + " coins.");
+      bs.result = { sec: sec, first: first, best: newBest, hearts: bs.hearts, unlocked: first && i < BS_BOSSES.length - 1 ? BS_BOSSES[i + 1] : null, champ: first && i === BS_BOSSES.length - 1 };
+      bs.view = "win"; bsSnd("win"); say("You beat " + b.name + "!");
       render(); try { window.scrollTo(0, 0); } catch (e) {}
     }
     function bsReset() { bsClear(); bs.view = "ladder"; bs.boss = null; bs.picked = null; bs.tip = ""; }
@@ -15480,13 +15511,13 @@
         el("h2", { class: "bb-title", text: "\uD83D\uDC7E Boss Battle" })
       ]));
       if (v === "ladder") {
-        const n = BS_BOSSES.filter(function (b, i) { return bsBeaten(i); }).length, fi = bsFeaturedIdx();
+        const n = BS_BOSSES.filter(function (b, i) { return bsBeaten(i); }).length;
         card.appendChild(el("p", { class: "bs-tag", text: n >= BS_BOSSES.length ? "You beat every boss! Fight any of them again." : "Beat each boss to open the next. " + n + " of " + BS_BOSSES.length + " beaten." }));
         if (bs.tip) card.appendChild(el("p", { class: "bs-tag", role: "status", style: "color:#ffe39a", text: bs.tip }));
         const lad = el("div", { class: "bs-ladder" });
         for (let i = BS_BOSSES.length - 1; i >= 0; i--) {
           const b = BS_BOSSES[i], done = bsBeaten(i), open = bsOpenAt(i), next = open && !done, best = avatar.bb.t[i];
-          const sub = done ? "\uD83C\uDFC5 " + b.badge + (best ? " \u00B7 Best " + bsFmt(best * 1000) : "") : open ? b.diff + (fi === i ? " \u00B7 \u2B50 Double coins this week" : " \u00B7 Ready to fight!") : "\uD83D\uDD12 Beat " + BS_BOSSES[i - 1].name + " first";
+          const sub = done ? "\uD83C\uDFC5 " + b.badge + (best ? " \u00B7 Best " + bsFmt(best * 1000) : "") : open ? b.diff + " \u00B7 Ready to fight!" : "\uD83D\uDD12 Beat " + BS_BOSSES[i - 1].name + " first";
           const rung = el("button", { type: "button", class: "bs-rung" + (done ? " done" : "") + (next ? " next" : "") + (!open ? " locked" : "") + (i === BS_BOSSES.length - 1 ? " final" : ""),
             "aria-label": b.name + (i === BS_BOSSES.length - 1 ? ", final boss" : "") + ", " + (done ? "beaten, badge " + b.badge : open ? "ready to fight" : "locked, beat " + BS_BOSSES[i - 1].name + " first"), onClick: function () { if (open) { bs.tip = ""; bsOpen(i); } else { bs.tip = "Beat " + BS_BOSSES[i - 1].name + " to unlock " + b.name + "!"; render(); } } }, [
             bsImg(b, "", true),
@@ -15521,7 +15552,6 @@
         if (r.first) wrap.appendChild(el("p", { class: "bs-unlock", text: "\uD83C\uDFC5 New badge: " + b.badge + "!" }));
         if (r.unlocked) wrap.appendChild(el("p", { class: "bs-unlock", text: "\uD83D\uDD13 Unlocked: " + r.unlocked.name + "!" }));
         wrap.appendChild(el("p", { class: "bs-sub", text: "Time " + bsFmt(r.sec * 1000) + (r.best && !r.first ? " \u00B7 New best time!" : "") + " \u00B7 \u2764 " + r.hearts + " of 3 left" }));
-        wrap.appendChild(el("p", { class: "bs-sub", text: "+" + r.coins + " coin" + (r.coins === 1 ? "" : "s") + (r.first ? " first-win reward" : "") }));
         const acts = [];
         if (r.unlocked) acts.push(el("button", { type: "button", class: "bs-btn", text: "Next boss \u203A", onClick: function () { bsOpen(bs.i + 1); } }));
         acts.push(el("button", { type: "button", class: "bs-btn" + (r.unlocked ? " alt" : ""), text: "Battle again", onClick: bsStart }));
