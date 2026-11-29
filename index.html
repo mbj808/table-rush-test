@@ -4253,15 +4253,19 @@
     .wz-num { flex: 0 0 auto; width: 2.7rem; height: 2.7rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; font: 900 1.4rem/1 var(--ui-font); color: #1d1250; box-shadow: 0 0 10px rgba(255,255,255,0.35), inset 0 -3px 0 rgba(0,0,0,0.2); }
     .wz-shelf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem 0.6rem; }
     @media (min-width: 560px) { .wz-shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    .wz-tile { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; font-family: var(--ui-font); text-align: center; transition: transform 0.1s; }
+    .wz-tile { display: -webkit-box; display: flex; -webkit-box-orient: vertical; -webkit-box-direction: normal; flex-direction: column; min-width: 0; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; font-family: var(--ui-font); text-align: center; transition: transform 0.1s; }
+    .wz-tile > .wz-meta { margin-top: 0.3rem; }
+    .wz-tile { gap: 0.3rem; }
+    @supports (gap: 0.3rem) { .wz-tile > .wz-meta { margin-top: 0; } }
     .wz-tile:active { transform: scale(0.97); }
     .wz-tile:focus-visible { outline: 3px solid #ffe9a8; outline-offset: 3px; border-radius: 1rem; }
-    .wz-cv { position: relative; display: block; aspect-ratio: 3 / 4; border-radius: 0.9rem; overflow: hidden; border: 2px solid rgba(255,255,255,0.55); box-shadow: 0 4px 0 rgba(0,0,0,0.35); }
-    .wz-cv svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-    .wz-ct { position: absolute; left: 0; right: 0; top: 0; padding: 0.45rem 0.4rem 0.9rem; background: linear-gradient(180deg, rgba(0,0,0,0.62), rgba(0,0,0,0)); font: 900 0.92rem/1.12 var(--ui-font); color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.8); overflow-wrap: anywhere; }
+    .wz-cv { position: relative; display: block; width: 100%; border-radius: 0.9rem; overflow: hidden; border: 2px solid rgba(255,255,255,0.55); box-shadow: 0 4px 0 rgba(0,0,0,0.35); }
+    .wz-cv svg { display: block; width: 100%; height: auto; }
+    .wz-ct { position: absolute; left: 0; right: 0; top: 0; padding: 0.45rem 0.4rem 0.9rem; background: linear-gradient(180deg, rgba(0,0,0,0.62), rgba(0,0,0,0)); font: 900 0.92rem/1.12 var(--ui-font); color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.8); overflow-wrap: break-word; overflow-wrap: anywhere; }
     .wz-pill { position: absolute; bottom: 0.4rem; left: 50%; transform: translateX(-50%); padding: 0.1rem 0.55rem; border-radius: 1rem; background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.5); font: 800 0.8rem/1.3 var(--ui-font); color: #fff; white-space: nowrap; }
     .wz-pill.num { left: auto; right: 0.4rem; transform: none; width: 1.6rem; height: 1.6rem; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #ffd36a; color: #1d1250; border-color: #fff; }
-    .wz-meta { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.2rem; min-height: 1.3rem; font: 700 0.82rem/1.2 var(--ui-font); color: #ffe9a8; }
+    .wz-meta { display: -webkit-box; display: flex; -webkit-box-align: center; align-items: center; -webkit-box-pack: center; justify-content: center; flex-wrap: wrap; min-height: 1.3rem; font: 700 0.82rem/1.2 var(--ui-font); color: #ffe9a8; }
+    .wz-meta > * { margin: 0 0.1rem; }
     .wz-meta.dim { opacity: 0.7; color: #fff; }
     .wz-meta .wz-st { font-size: 0.95rem; }
     .wz-top-t { min-width: 0; overflow-wrap: anywhere; }
@@ -4326,9 +4330,12 @@
     .bs-hearts .off { color: rgba(255,255,255,0.25); }
     .bs-hearts .lost { display: inline-block; animation: bs-hlost 0.7s ease-out; }
     .bs-name { font: 900 1.15rem/1.1 var(--ui-font); color: #fff; min-width: 0; overflow-wrap: anywhere; }
-    .bs-hp { position: relative; height: 1.35rem; border-radius: 0.7rem; background: rgba(255,255,255,0.18); border: 2px solid rgba(255,255,255,0.55); overflow: hidden; }
-    .bs-hp i { display: block; height: 100%; background: linear-gradient(90deg, #ff4d6d, #ffb347); transition: width 0.4s; }
-    .bs-hp span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 900 0.8rem/1 var(--ui-font); color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.7); }
+    .bs-hp { position: relative; height: 1.45rem; border-radius: 0.7rem; background: rgba(255,255,255,0.18); border: 2px solid rgba(255,255,255,0.55); overflow: hidden; box-sizing: border-box; padding: 3px; }
+    .bs-hp-pips { display: -webkit-box; display: flex; -webkit-box-flex: 1; flex: 1; height: 100%; width: 100%; }
+    .bs-hp-pips i { display: block; -webkit-box-flex: 1; flex: 1 1 0; min-width: 0; height: 100%; margin-left: 2px; border-radius: 3px; background: rgba(255,255,255,0.22); }
+    .bs-hp-pips i:first-child { margin-left: 0; }
+    .bs-hp-pips i.on { background: linear-gradient(180deg, #ffb347, #ff4d6d); }
+    .bs-hp-txt { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: -webkit-box; display: flex; -webkit-box-align: center; align-items: center; -webkit-box-pack: center; justify-content: center; font: 900 0.8rem/1 var(--ui-font); color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.7); pointer-events: none; }
     .bs-stage { position: relative; display: flex; align-items: center; justify-content: center; height: min(27vh, 13rem); min-height: 9rem; border-radius: 1rem; overflow: hidden; background: radial-gradient(circle at 50% 70%, rgba(141,255,166,0.25), rgba(255,255,255,0.04) 70%); }
     .bs-stage.enr { background: radial-gradient(circle at 50% 60%, rgba(255,70,60,0.5), rgba(255,255,255,0.04) 75%); box-shadow: inset 0 0 22px rgba(255, 60, 40, 0.55); }
     .bs-bw { display: flex; align-items: center; justify-content: center; height: 100%; max-height: 100%; max-width: 72%; }
@@ -4407,7 +4414,7 @@
       .bs-dmg, .bs-critpop, .bs-ouch { animation: bs-fade 1.2s ease-in forwards; transform: none; }
       .bs-critpop, .bs-ouch { transform: translateX(-50%); }
       .bs-banner { animation: bs-fade 2s ease-in forwards; }
-      .bs-hp i, .bs-atk i, .bs-rung, .bs-ans { transition: none; }
+      .bs-hp-pips i, .bs-atk i, .bs-rung, .bs-ans { transition: none; }
     }
     .bs-dodge-ov { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 0.7rem; background: rgba(10, 6, 22, 0.88); box-sizing: border-box; overflow: hidden; }
     .bs-dodge-box { display: flex; flex-direction: column; align-items: center; gap: 0.55rem; width: min(100%, 24rem); max-width: 100%; box-sizing: border-box; }
@@ -15404,7 +15411,7 @@
     }
     function wzCoverSvg(b) {
       const c = b.c, id = "wzg" + (b.id || b.title).replace(/[^a-z0-9]/gi, "");
-      return '<svg viewBox="0 0 120 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c[0] + '"/><stop offset="1" stop-color="' + c[1] + '"/></linearGradient></defs><rect width="120" height="160" fill="url(#' + id + ')"/>' + wzArt(b.m, b.n, c[2]) + "</svg>";
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160" width="120" height="160" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c[0] + '"/><stop offset="1" stop-color="' + c[1] + '"/></linearGradient></defs><rect width="120" height="160" fill="url(#' + id + ')"/>' + wzArt(b.m, b.n, c[2]) + "</svg>";
     }
     function wzTile(b, kind, onClick) {
       const best = wzBestRead(), bs = kind === "book" ? best[b.id] : null, st = bs ? bs.st || 0 : 0;
@@ -15566,14 +15573,14 @@
     // ===== Boss Battle: a ladder of 5 original bosses. Beat one to open the next. Progress lives in avatar.bb (short, saved with the kid). =====
     // bb = { w: "01" (beaten boss numbers), t: [best seconds per boss, 0 = none] }
     const BS_BOSSES = [
-      { id: "lava", name: "Lava Blob", hp: 16, base: 0, atk: 10, diff: "Easy", badge: "Lava Tamer", coin: 5, line: "A wobbly puddle of hot goo. Don't let it get comfy!" },
-      { id: "shark", name: "Sneaky Shark", hp: 22, base: 1, atk: 9, diff: "Medium", badge: "Shark Spotter", coin: 8, line: "Tiptoes in to swipe your snacks." },
-      { id: "cloud", name: "Grumpy Storm Cloud", hp: 26, base: 1, atk: 9, diff: "Medium", badge: "Cloud Calmer", coin: 10, line: "Rains on every parade and never says sorry." },
-      { id: "crab", name: "Robot Crab", hp: 32, base: 2, atk: 8, diff: "Hard", badge: "Crab Cracker", coin: 15, line: "A wind-up pincher. Click, clack, zap it back!" },
-      { id: "gecko", name: "Giant Gecko King", hp: 40, base: 3, atk: 8, diff: "Final boss", badge: "Gecko Champion", coin: 25, line: "Rules the wall and is very proud of his crown." }
+      { id: "lava", name: "Lava Blob", hp: 10, base: 0, atk: 10, diff: "Easy", badge: "Lava Tamer", coin: 5, line: "A wobbly puddle of hot goo. Don't let it get comfy!" },
+      { id: "shark", name: "Sneaky Shark", hp: 10, base: 1, atk: 9, diff: "Medium", badge: "Shark Spotter", coin: 8, line: "Tiptoes in to swipe your snacks." },
+      { id: "cloud", name: "Grumpy Storm Cloud", hp: 10, base: 1, atk: 9, diff: "Medium", badge: "Cloud Calmer", coin: 10, line: "Rains on every parade and never says sorry." },
+      { id: "crab", name: "Robot Crab", hp: 10, base: 2, atk: 8, diff: "Hard", badge: "Crab Cracker", coin: 15, line: "A wind-up pincher. Click, clack, zap it back!" },
+      { id: "gecko", name: "Giant Gecko King", hp: 10, base: 3, atk: 8, diff: "Final boss", badge: "Gecko Champion", coin: 25, line: "Rules the wall and is very proud of his crown." }
     ];
     const BS_RANGES = [[2, 5, 2, 5], [2, 9, 2, 5], [2, 9, 2, 9], [3, 12, 6, 12], [6, 12, 6, 12]];
-    const BS_OLD_KEY = "mf-boss-trophies", BS_HIT = 2, BS_CRIT_MS = 2200, BS_COLS = ["#ffe23a", "#ff9a3c", "#fff3a0", "#ff6b9a", "#8dffa6"];
+    const BS_OLD_KEY = "mf-boss-trophies", BS_HIT = 1, BS_CRIT_MS = 2200, BS_COLS = ["#ffe23a", "#ff9a3c", "#fff3a0", "#ff6b9a", "#8dffa6"];
     const bs = { view: "ladder", boss: null, i: 0, hp: 0, hearts: 3, streak: 0, q: null, picked: null, fb: "", anim: "", fx: null, ko: false, enraged: false, banner: false, lost: false, t0: 0, paused: 0, qStart: 0, qEnd: 0, qMs: 0, fill: 0, last: 0, last2: 0, tick: 0, timer: 0, result: null, tip: "", ansN: 0, dodge: null };
     function bbClean(raw) {
       raw = raw && typeof raw === "object" ? raw : {};
@@ -15760,16 +15767,16 @@
       lbPoint(ok, "Boss Battle");
       let wait;
       if (ok) {
-        const crit = took <= BS_CRIT_MS, dmg = crit ? BS_HIT * 2 : BS_HIT;
+        const crit = took <= BS_CRIT_MS, dmg = BS_HIT;
         bs.hp = Math.max(0, bs.hp - dmg); bs.streak += 1; bs.anim = crit ? "crit" : "hit"; bs.fx = { crit: crit, dmg: dmg };
-        bs.fb = bs.hp <= 0 ? "Final blow!" : crit ? "CRITICAL! Double damage!" : "Direct hit!";
+        bs.fb = bs.hp <= 0 ? "Final blow!" : crit ? "CRITICAL!" : "Direct hit!";
         playTone(true); bsSnd(crit ? "crit" : "hit");
         coinSet(coinGet() + 1); try { coinPillUpdate(); } catch (e) {}
         setTimeout(function () { coinDrop(true); }, 200);
         bs.ko = bs.hp <= 0;
         wait = bs.ko ? 1400 : 950;
         if (!bs.enraged && !bs.ko && bs.hp * 2 <= bs.boss.hp) { bs.enraged = true; bs.banner = true; wait = 1800; setTimeout(function () { bsSnd("enrage"); }, 450); }
-        say(crit ? "Critical hit! " + dmg + " damage." : "Hit! " + dmg + " damage.");
+        say(crit ? "Critical hit!" : "Hit!");
       } else {
         bs.hearts -= 1; bs.streak = 0; bs.anim = "atk"; bs.lost = true;
         bs.fb = (c === null ? "Too slow! The boss attacked. " : "Oops! The boss hits back. ") + (q.mf ? q.a + " \u00D7 " + q.ans + " = " + q.p : q.a + " \u00D7 " + q.b + " = " + q.p) + ".";
@@ -15842,7 +15849,7 @@
           bsImg(b, "big"),
           el("p", { class: "bs-big", text: b.name }),
           el("p", { class: "bs-sub", text: b.line }),
-          el("p", { class: "bs-tag", text: b.diff + " \u00B7 3 hearts \u00B7 answer fast for CRITICAL hits!" }),
+          el("p", { class: "bs-tag", text: b.diff + " \u00B7 10 hits to win \u00B7 3 hearts \u00B7 answer fast for CRITICAL hits!" }),
           el("button", { type: "button", class: "bs-btn", text: "Battle!", onClick: bsStart })
         ]));
         return card;
@@ -15871,7 +15878,7 @@
         card.appendChild(el("div", { class: "bs-mid" }, [
           bsImg(b, "big"),
           el("p", { class: "bs-big", text: b.name + " wins this round!" }),
-          el("p", { class: "bs-sub", text: "That was a tough one! The boss has " + bs.hp + " of " + b.hp + " health left. You can do it. Try again?" }),
+          el("p", { class: "bs-sub", text: "That was a tough one! The boss has " + bs.hp + " hit" + (bs.hp === 1 ? "" : "s") + " left. You can do it. Try again?" }),
           el("div", { class: "bs-acts" }, [
             el("button", { type: "button", class: "bs-btn", text: "Try again", onClick: bsStart }),
             el("button", { type: "button", class: "bs-btn alt", text: "Boss ladder", onClick: function () { bs.view = "ladder"; render(); } }),
@@ -15886,7 +15893,12 @@
       const hearts = el("span", { class: "bs-hearts", role: "img", "aria-label": "Hearts left: " + bs.hearts });
       for (let i = 0; i < 3; i++) hearts.appendChild(el("span", { class: i < bs.hearts ? "on" : "off" + (bs.lost && i === bs.hearts ? " lost" : ""), text: "\u2665" }));
       card.appendChild(el("div", { class: "bs-top" }, [el("span", { class: "bs-name", text: b.name + (bs.enraged ? " \uD83D\uDCA2" : "") }), hearts]));
-      card.appendChild(el("div", { class: "bs-hp", role: "progressbar", "aria-label": "Boss health", "aria-valuemin": "0", "aria-valuemax": String(b.hp), "aria-valuenow": String(bs.hp) }, [el("i", { style: "width:" + Math.round((bs.hp / b.hp) * 100) + "%" }), el("span", { text: (bs.enraged ? "ENRAGED \u00B7 " : "") + "Boss health " + bs.hp + " / " + b.hp })]));
+      const hpBar = el("div", { class: "bs-hp", role: "progressbar", "aria-label": "Hits left: " + bs.hp + " of " + b.hp, "aria-valuemin": "0", "aria-valuemax": String(b.hp), "aria-valuenow": String(bs.hp) });
+      const pips = el("span", { class: "bs-hp-pips", "aria-hidden": "true" });
+      for (let h = 0; h < b.hp; h++) pips.appendChild(el("i", { class: h < bs.hp ? "on" : "" }));
+      hpBar.appendChild(pips);
+      hpBar.appendChild(el("span", { class: "bs-hp-txt", text: (bs.enraged ? "ENRAGED \u00B7 " : "") + bs.hp + " hit" + (bs.hp === 1 ? "" : "s") + " left" }));
+      card.appendChild(hpBar);
       const stage = el("div", { class: "bs-stage" + (bs.enraged ? " enr" : "") });
       stage.appendChild(el("div", { class: "bs-bw" }, [bsImg(b, "bs-boss" + (bs.ko ? " down" : bs.anim && answered ? " " + bs.anim : ""))]));
       if (bs.enraged) stage.appendChild(el("span", { class: "bs-vein", "aria-hidden": "true", text: "\uD83D\uDCA2" }));
