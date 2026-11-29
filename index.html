@@ -4409,6 +4409,47 @@
       .bs-banner { animation: bs-fade 2s ease-in forwards; }
       .bs-hp i, .bs-atk i, .bs-rung, .bs-ans { transition: none; }
     }
+    .bs-dodge-ov { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 0.7rem; background: rgba(10, 6, 22, 0.88); box-sizing: border-box; overflow: hidden; }
+    .bs-dodge-box { display: flex; flex-direction: column; align-items: center; gap: 0.55rem; width: min(100%, 24rem); max-width: 100%; box-sizing: border-box; }
+    .bs-dodge-label { margin: 0; padding: 0.2rem 0.85rem; border-radius: 999px; background: rgba(12, 8, 24, 0.8); color: #fff8e8; font: 900 1.45rem/1.15 var(--ui-font); text-align: center; text-shadow: 0 2px 0 #4a1020; }
+    .bs-dodge-arena { position: relative; width: 100%; max-width: 100%; min-height: 16.5rem; padding: 0.6rem 0.5rem 0.4rem; box-sizing: border-box; border-radius: 1.3rem; overflow: hidden; background: linear-gradient(180deg, #3a2060 0%, #1a1440 46%, #3a2a18 46%, #5a3f22 100%); box-shadow: 0 0 0 4px #2a1848, 0 8px 0 #0e0818; }
+    .bs-dodge-arena.enr { background: linear-gradient(180deg, #5a1830 0%, #2a1020 46%, #4a2214 46%, #5a3f22 100%); }
+    .bs-dodge-fuse { position: relative; height: 0.7rem; border-radius: 999px; background: rgba(0,0,0,0.35); overflow: hidden; border: 2px solid rgba(255,255,255,0.35); }
+    .bs-dodge-fuse i { display: block; height: 100%; width: 100%; transform-origin: left center; background: linear-gradient(90deg, #ffe14a, #ff6a4a); }
+    .bs-dodge-boss-wrap { display: flex; justify-content: center; height: 6.4rem; pointer-events: none; }
+    .bs-dodge-boss { max-height: 6.4rem; max-width: 8.5rem; object-fit: contain; transform-origin: 50% 80%; }
+    .bs-dodge-boss.wind { animation: bs-dodge-wind 0.7s ease-in-out infinite alternate; }
+    .bs-dodge-boss.slam { animation: bs-dodge-slam 0.45s ease-in; }
+    .bs-dodge-boss.miss { animation: bs-dodge-miss 0.55s ease-out; }
+    .bs-dodge-hero { position: absolute; z-index: 3; left: 50%; bottom: 6.6rem; width: 3.2rem; height: 3.2rem; margin-left: -1.6rem; transition: left 0.22s cubic-bezier(0.2, 1.2, 0.4, 1), bottom 0.22s ease-out; pointer-events: none; }
+    .bs-dodge-hero svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 3px 0 rgba(0,0,0,0.35)); }
+    .bs-dodge-hero.zip-0 { left: 16.6%; }
+    .bs-dodge-hero.zip-1 { left: 50%; }
+    .bs-dodge-hero.zip-2 { left: 83.4%; }
+    .bs-dodge-hero.hop { bottom: 7.2rem; }
+    .bs-dodge-spots { display: flex; justify-content: space-around; align-items: flex-end; gap: 0.45rem; margin-top: 0.15rem; }
+    .bs-dodge-spot { flex: 1 1 0; min-width: 0; max-width: 6.4rem; aspect-ratio: 1; min-height: 4.8rem; border: 0; border-radius: 50%; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; position: relative; }
+    .bs-dodge-spot:focus-visible { outline: 3px solid #fff8e8; outline-offset: 3px; }
+    .bs-dodge-spot.hot { background: radial-gradient(circle at 40% 35%, #ff8a7a, #e53a2a 55%, #8a1010); box-shadow: 0 0 16px 4px rgba(255, 60, 40, 0.75), inset 0 -8px 10px rgba(80,0,0,0.35); animation: bs-dodge-hot 0.45s ease-in-out infinite alternate; }
+    .bs-dodge-spot.safe { background: radial-gradient(circle at 40% 35%, #d8ff9a, #3edc6a 55%, #0f7a38); box-shadow: 0 0 18px 5px rgba(80, 255, 140, 0.7), inset 0 -8px 10px rgba(0,60,20,0.3); }
+    .bs-dodge-spot.safe::after { content: ""; position: absolute; inset: 18%; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.9) 0 22%, transparent 24%), radial-gradient(circle at 70% 30%, rgba(255,255,200,0.95) 0 10%, transparent 12%), radial-gradient(circle at 30% 70%, rgba(255,255,255,0.8) 0 8%, transparent 10%); pointer-events: none; animation: bs-dodge-spark 0.7s ease-in-out infinite alternate; }
+    .bs-dodge-spot:disabled { cursor: default; }
+    .bs-dodge-pop { position: absolute; left: 50%; top: 42%; z-index: 5; transform: translate(-50%, -50%) scale(0.6); padding: 0.35rem 0.9rem; border-radius: 999px; background: #ffe14a; color: #3a2400; font: 900 1.7rem/1 var(--ui-font); box-shadow: 0 4px 0 #c9a010; pointer-events: none; animation: bs-dodge-pop 0.45s ease-out forwards; }
+    .bs-dodge-pop.no { background: #ff6a6a; color: #fff; box-shadow: 0 4px 0 #8a1010; }
+    .bs-dodge-flash { position: absolute; inset: 0; z-index: 4; background: rgba(255, 50, 40, 0.45); pointer-events: none; animation: bs-fade 0.5s ease-out forwards; }
+    @keyframes bs-dodge-wind { from { transform: scale(0.94) rotate(-6deg) translateY(2%); } to { transform: scale(1.08) rotate(6deg) translateY(-4%); } }
+    @keyframes bs-dodge-slam { 0% { transform: scale(1.1) translateY(-6%); } 100% { transform: scale(1.25) translateY(18%); } }
+    @keyframes bs-dodge-miss { 0% { transform: scale(1.2) translateY(16%); } 40% { transform: scale(1) translate(18%, 4%) rotate(12deg); } 100% { transform: scale(1) translate(0,0); } }
+    @keyframes bs-dodge-hot { from { filter: brightness(1); } to { filter: brightness(1.35); } }
+    @keyframes bs-dodge-spark { from { opacity: 0.7; transform: scale(0.92); } to { opacity: 1; transform: scale(1.08); } }
+    @keyframes bs-dodge-pop { to { transform: translate(-50%, -50%) scale(1); } }
+    @media (prefers-reduced-motion: reduce) {
+      .bs-dodge-boss.wind, .bs-dodge-boss.slam, .bs-dodge-boss.miss, .bs-dodge-spot.hot, .bs-dodge-spot.safe::after { animation: none; }
+      .bs-dodge-boss.wind { filter: brightness(1.25); }
+      .bs-dodge-hero { transition: none; }
+      .bs-dodge-pop { animation: bs-fade 0.8s ease-in 0.2s forwards; transform: translate(-50%, -50%) scale(1); }
+      .bs-dodge-flash { animation: bs-fade 0.6s ease-out forwards; }
+    }
     body[data-page="hand"] header h1, body[data-page="hand"] .page-head { display: none; }
     .hw-card { max-width: 40rem; margin: 0 auto; color: #fff; display: flex; flex-direction: column; gap: 12px; padding-bottom: 2rem; }
     .hw-bar { position: relative; z-index: 6; display: flex; align-items: center; gap: .5rem; min-height: 56px; }
@@ -15533,7 +15574,7 @@
     ];
     const BS_RANGES = [[2, 5, 2, 5], [2, 9, 2, 5], [2, 9, 2, 9], [3, 12, 6, 12], [6, 12, 6, 12]];
     const BS_OLD_KEY = "mf-boss-trophies", BS_HIT = 2, BS_CRIT_MS = 2200, BS_COLS = ["#ffe23a", "#ff9a3c", "#fff3a0", "#ff6b9a", "#8dffa6"];
-    const bs = { view: "ladder", boss: null, i: 0, hp: 0, hearts: 3, streak: 0, q: null, picked: null, fb: "", anim: "", fx: null, ko: false, enraged: false, banner: false, lost: false, t0: 0, paused: 0, qStart: 0, qEnd: 0, qMs: 0, fill: 0, last: 0, last2: 0, tick: 0, timer: 0, result: null, tip: "" };
+    const bs = { view: "ladder", boss: null, i: 0, hp: 0, hearts: 3, streak: 0, q: null, picked: null, fb: "", anim: "", fx: null, ko: false, enraged: false, banner: false, lost: false, t0: 0, paused: 0, qStart: 0, qEnd: 0, qMs: 0, fill: 0, last: 0, last2: 0, tick: 0, timer: 0, result: null, tip: "", ansN: 0, dodge: null };
     function bbClean(raw) {
       raw = raw && typeof raw === "object" ? raw : {};
       let w = ""; for (let i = 0; i < 5; i++) if (String(raw.w || "").indexOf(String(i)) >= 0) w += i;
@@ -15558,7 +15599,7 @@
       } catch (e) {}
     }
     function bsTier() { const p = (bs.boss.hp - bs.hp) / bs.boss.hp; return Math.min(4, bs.boss.base + Math.floor(p * 3)); }
-    function bsClear() { clearInterval(bs.tick); clearTimeout(bs.timer); bs.tick = 0; bs.timer = 0; }
+    function bsClear() { clearInterval(bs.tick); clearTimeout(bs.timer); bs.tick = 0; bs.timer = 0; bsDodgeClose(); }
     function bsSnd(kind) {
       if (state.muted) return;
       sndAfterUnlock(function () {
@@ -15569,6 +15610,8 @@
         else if (kind === "enrage") { sndTone(110, "sawtooth", t, 0.5, 0.3, 190); sndTone(165, "square", t + 0.15, 0.4, 0.2, 90); }
         else if (kind === "win") [523, 659, 784, 1047].forEach(function (f, i) { sndTone(f, "triangle", t + i * 0.12, 0.2, 0.22); });
         else if (kind === "lose") [392, 330, 262].forEach(function (f, i) { sndTone(f, "sine", t + i * 0.16, 0.24, 0.2); });
+        else if (kind === "windup") { sndTone(220, "square", t, 0.18, 0.16, 330); sndTone(330, "square", t + 0.16, 0.2, 0.16, 520); }
+        else if (kind === "dodge") { sndNoise(t, 0.1, 0.16, 1400); sndTone(523, "triangle", t, 0.12, 0.16, 784); sndTone(784, "sine", t + 0.1, 0.16, 0.2); }
       });
     }
     function bsMakeQ() {
@@ -15602,11 +15645,117 @@
       }, 100);
     }
     function bsOpen(i) { bsClear(); bs.i = i; bs.boss = BS_BOSSES[i]; bs.view = "intro"; render(); try { window.scrollTo(0, 0); } catch (e) {} }
-    function bsStart() { bsClear(); bs.hp = bs.boss.hp; bs.hearts = 3; bs.streak = 0; bs.ko = false; bs.enraged = false; bs.last = 0; bs.t0 = Date.now(); bs.paused = 0; bs.view = "play"; bsNextQ(); render(); try { window.scrollTo(0, 0); } catch (e) {} }
+    function bsStart() { bsClear(); bs.hp = bs.boss.hp; bs.hearts = 3; bs.streak = 0; bs.ko = false; bs.enraged = false; bs.last = 0; bs.ansN = 0; bs.dodge = null; bs.t0 = Date.now(); bs.paused = 0; bs.view = "play"; bsNextQ(); render(); try { window.scrollTo(0, 0); } catch (e) {} }
+    function bsDodgeMs() {
+      const base = bs.i <= 0 ? 2000 : (bs.i <= 2 ? 1800 : (bs.i === 3 ? 1600 : 1500));
+      return bs.enraged ? Math.round(base * 0.7) : base;
+    }
+    function bsDodgeClose() {
+      clearTimeout(bs.dodgeT); clearInterval(bs.dodgeTick); bs.dodgeT = 0; bs.dodgeTick = 0;
+      const ov = document.getElementById("bs-dodge");
+      if (ov && ov.parentNode) ov.parentNode.removeChild(ov);
+      try { if (bs.dodgePrevOverflow != null) document.body.style.overflow = bs.dodgePrevOverflow; } catch (e) {}
+      bs.dodgePrevOverflow = null;
+      if (bs.dodge) bs.dodge.open = false;
+    }
+    function bsHeroSvg() {
+      return '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="60" rx="14" ry="3" fill="rgba(0,0,0,0.25)"/><path d="M20 28c-8 10-8 20 2 18 4-1 6-6 6-10" fill="#c43a8a"/><path d="M26 22c0 14 2 28 6 28s6-14 6-28c0-6-12-6-12 0z" fill="#2a6adf"/><circle cx="32" cy="16" r="9" fill="#f3c39a"/><path d="M24 14c2-8 16-8 16 1 0 3-16 3-16-1z" fill="#2a1a12"/><circle cx="29" cy="16" r="1.3" fill="#1a120c"/><circle cx="35" cy="16" r="1.3" fill="#1a120c"/><path d="M29 20c2 2 4 2 6 0" fill="none" stroke="#c36" stroke-width="1.2" stroke-linecap="round"/></svg>';
+    }
+    function bsDodgeOpen() {
+      if (bs.view !== "play" || (bs.dodge && bs.dodge.open)) return;
+      bsDodgeClose();
+      const safe = Math.floor(Math.random() * 3), ms = bsDodgeMs();
+      bs.dodge = { open: true, done: false, ok: null, safe: safe, ms: ms, t0: Date.now(), tEnd: Date.now() + ms, last: Date.now(), picked: null };
+      bs.dodgePrevOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      const ov = el("div", { id: "bs-dodge", class: "bs-dodge-ov", role: "dialog", "aria-modal": "true", "aria-labelledby": "bs-dodge-label" });
+      const box = el("div", { class: "bs-dodge-box" });
+      box.appendChild(el("p", { id: "bs-dodge-label", class: "bs-dodge-label", role: "status", "aria-live": "assertive", text: "Watch out!" }));
+      const arena = el("div", { class: "bs-dodge-arena" + (bs.enraged ? " enr" : "") });
+      const fuse = el("div", { class: "bs-dodge-fuse", role: "timer", "aria-label": "Time to dodge" });
+      fuse.appendChild(el("i", { id: "bs-dodge-fuse-i" }));
+      arena.appendChild(fuse);
+      const wrap = el("div", { class: "bs-dodge-boss-wrap" });
+      wrap.appendChild(bsImg(bs.boss, "bs-dodge-boss wind"));
+      arena.appendChild(wrap);
+      const hero = el("div", { class: "bs-dodge-hero", "aria-hidden": "true" });
+      hero.innerHTML = bsHeroSvg();
+      arena.appendChild(hero);
+      const row = el("div", { class: "bs-dodge-spots", role: "group", "aria-label": "Dodge spots" });
+      for (let i = 0; i < 3; i++) {
+        (function (idx) {
+          const safeSpot = idx === safe;
+          const b = el("button", { type: "button", class: "bs-dodge-spot " + (safeSpot ? "safe" : "hot"), "aria-label": safeSpot ? "Safe spot" : "Danger spot" });
+          b.addEventListener("pointerdown", function (e) { e.preventDefault(); bsDodgeTap(idx); });
+          row.appendChild(b);
+        })(i);
+      }
+      arena.appendChild(row);
+      box.appendChild(arena);
+      ov.appendChild(box);
+      document.body.appendChild(ov);
+      bsSnd("windup");
+      say("Watch out! Tap the green spot!");
+      clearInterval(bs.dodgeTick);
+      bs.dodgeTick = setInterval(function () {
+        if (!bs.dodge || !bs.dodge.open || bs.dodge.done) { clearInterval(bs.dodgeTick); return; }
+        if (location.hash !== "#boss") { bsDodgeClose(); return; }
+        const now = Date.now(), dt = now - bs.dodge.last; bs.dodge.last = now;
+        if (document.hidden || dt > 400) { bs.dodge.tEnd += dt; bs.dodge.t0 += dt; bs.paused += dt; return; }
+        const left = Math.max(0, bs.dodge.tEnd - now), bar = document.getElementById("bs-dodge-fuse-i");
+        if (bar) bar.style.transform = "scaleX(" + (left / bs.dodge.ms) + ")";
+        if (left <= 0) bsDodgeFinish(false, null);
+      }, 50);
+    }
+    function bsDodgeTap(i) {
+      if (!bs.dodge || !bs.dodge.open || bs.dodge.done) return;
+      bsDodgeFinish(i === bs.dodge.safe, i);
+    }
+    function bsDodgeFinish(ok, picked) {
+      if (!bs.dodge || !bs.dodge.open || bs.dodge.done) return;
+      bs.dodge.done = true; bs.dodge.ok = !!ok; bs.dodge.picked = picked;
+      clearInterval(bs.dodgeTick); bs.dodgeTick = 0;
+      bs.paused += Math.max(0, Date.now() - bs.dodge.t0);
+      const ov = document.getElementById("bs-dodge");
+      const arena = ov && ov.querySelector(".bs-dodge-arena");
+      const hero = ov && ov.querySelector(".bs-dodge-hero");
+      const boss = ov && ov.querySelector(".bs-dodge-boss");
+      const label = document.getElementById("bs-dodge-label");
+      (ov ? ov.querySelectorAll(".bs-dodge-spot") : []).forEach(function (b) { b.disabled = true; });
+      if (hero) {
+        const dest = picked == null ? 1 : picked;
+        hero.classList.add("zip-" + dest, "hop");
+      }
+      if (boss) { boss.classList.remove("wind"); boss.classList.add(ok ? "miss" : "slam"); }
+      if (ok) {
+        if (label) label.textContent = "DODGED!";
+        if (arena) arena.appendChild(el("div", { class: "bs-dodge-pop", text: "DODGED!" }));
+        bsSnd("dodge");
+        say("Dodged!");
+      } else {
+        bs.hearts -= 1; bs.lost = true;
+        if (label) label.textContent = "Ouch!";
+        if (arena) {
+          arena.appendChild(el("div", { class: "bs-dodge-flash", "aria-hidden": "true" }));
+          arena.appendChild(el("div", { class: "bs-dodge-pop no", text: "OUCH!" }));
+        }
+        playTone(false); bsSnd("atk");
+        say("The boss hit you! You have " + bs.hearts + " hearts left.");
+        try { render(); } catch (e) {}
+      }
+      const wait = ok ? 750 : 950;
+      bs.dodgeT = setTimeout(function () {
+        bsDodgeClose();
+        if (location.hash !== "#boss") return;
+        if (bs.hearts <= 0) { bs.view = "lose"; bsSnd("lose"); render(); try { window.scrollTo(0, 0); } catch (e) {} }
+        else if (bs.view === "play") { bsNextQ(); render(); }
+      }, wait);
+    }
     function bsAnswer(c) {
-      if (bs.picked !== null || bs.view !== "play") return;
+      if (bs.picked !== null || bs.view !== "play" || (bs.dodge && bs.dodge.open)) return;
       const q = bs.q, ok = c === q.ans, took = Date.now() - bs.qStart;
       bs.picked = c === null ? "timeout" : c;
+      bs.ansN += 1;
       clearInterval(bs.tick); bs.tick = 0;
       lbPoint(ok, "Boss Battle");
       let wait;
@@ -15633,6 +15782,7 @@
         if (location.hash !== "#boss" || bs.view !== "play") return;
         if (bs.ko) bsWin();
         else if (bs.hearts <= 0) { bs.view = "lose"; bsSnd("lose"); render(); try { window.scrollTo(0, 0); } catch (e) {} }
+        else if (bs.ansN % 3 === 0) bsDodgeOpen();
         else { bsNextQ(); render(); }
       }, wait);
     }
