@@ -4224,6 +4224,20 @@
     .wz-book:active { transform: scale(0.98); }
     .wz-book:focus-visible, .wz-ans:focus-visible, .wz-btn:focus-visible { outline: 3px solid #ffe9a8; outline-offset: 2px; }
     .wz-num { flex: 0 0 auto; width: 2.7rem; height: 2.7rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; font: 900 1.4rem/1 var(--ui-font); color: #1d1250; box-shadow: 0 0 10px rgba(255,255,255,0.35), inset 0 -3px 0 rgba(0,0,0,0.2); }
+    .wz-shelf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem 0.6rem; }
+    @media (min-width: 560px) { .wz-shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .wz-tile { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; font-family: var(--ui-font); text-align: center; transition: transform 0.1s; }
+    .wz-tile:active { transform: scale(0.97); }
+    .wz-tile:focus-visible { outline: 3px solid #ffe9a8; outline-offset: 3px; border-radius: 1rem; }
+    .wz-cv { position: relative; display: block; aspect-ratio: 3 / 4; border-radius: 0.9rem; overflow: hidden; border: 2px solid rgba(255,255,255,0.55); box-shadow: 0 4px 0 rgba(0,0,0,0.35); }
+    .wz-cv svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .wz-ct { position: absolute; left: 0; right: 0; top: 0; padding: 0.45rem 0.4rem 0.9rem; background: linear-gradient(180deg, rgba(0,0,0,0.62), rgba(0,0,0,0)); font: 900 0.92rem/1.12 var(--ui-font); color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.8); overflow-wrap: anywhere; }
+    .wz-pill { position: absolute; bottom: 0.4rem; left: 50%; transform: translateX(-50%); padding: 0.1rem 0.55rem; border-radius: 1rem; background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.5); font: 800 0.8rem/1.3 var(--ui-font); color: #fff; white-space: nowrap; }
+    .wz-pill.num { left: auto; right: 0.4rem; transform: none; width: 1.6rem; height: 1.6rem; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #ffd36a; color: #1d1250; border-color: #fff; }
+    .wz-meta { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.2rem; min-height: 1.3rem; font: 700 0.82rem/1.2 var(--ui-font); color: #ffe9a8; }
+    .wz-meta.dim { opacity: 0.7; color: #fff; }
+    .wz-meta .wz-st { font-size: 0.95rem; }
+    .wz-top-t { min-width: 0; overflow-wrap: anywhere; }
     .wz-bt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 0.15rem; }
     .wz-bt b { font: 800 1.05rem/1.15 var(--ui-font); overflow-wrap: anywhere; }
     .wz-bt span { font: 600 0.85rem/1.2 var(--ui-font); opacity: 0.85; }
@@ -4290,13 +4304,13 @@
     .bs-hp span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 900 0.8rem/1 var(--ui-font); color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.7); }
     .bs-stage { position: relative; display: flex; align-items: center; justify-content: center; height: min(27vh, 13rem); min-height: 9rem; border-radius: 1rem; overflow: hidden; background: radial-gradient(circle at 50% 70%, rgba(141,255,166,0.25), rgba(255,255,255,0.04) 70%); }
     .bs-stage.enr { background: radial-gradient(circle at 50% 60%, rgba(255,70,60,0.5), rgba(255,255,255,0.04) 75%); box-shadow: inset 0 0 22px rgba(255, 60, 40, 0.55); }
-    .bs-bw { display: flex; align-items: center; justify-content: center; max-height: 100%; max-width: 72%; }
+    .bs-bw { display: flex; align-items: center; justify-content: center; height: 100%; max-height: 100%; max-width: 72%; }
     .enr .bs-bw { filter: drop-shadow(0 0 10px #ff3b2a) saturate(1.35); animation: bs-pulse 0.7s ease-in-out infinite alternate; }
     .bs-boss { max-height: 100%; max-width: 100%; object-fit: contain; display: block; }
     .bs-boss.hit { animation: bs-hit 0.5s ease-out; }
     .bs-boss.crit { animation: bs-crit 0.7s ease-out; }
     .bs-boss.atk { animation: bs-atk 0.95s ease-in-out; }
-    .bs-boss.down { transform: rotate(16deg) translateY(8%); filter: saturate(0.45) brightness(0.9); }
+    .bs-boss.down { transform: translateY(4%) rotate(12deg) scale(0.86); filter: saturate(0.45) brightness(0.9); }
     .bs-flash { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle, rgba(255,255,255,0.95), rgba(255,240,150,0.5) 45%, rgba(255,255,255,0) 72%); animation: bs-fade 0.45s ease-out forwards; }
     .bs-flash.red { background: rgba(255, 40, 70, 0.5); animation: bs-fade 0.7s ease-out 0.45s both; }
     .bs-pt { position: absolute; left: 50%; top: 50%; width: 0.6rem; height: 0.6rem; margin: -0.3rem; border-radius: 50%; pointer-events: none; animation: bs-pt 0.65s ease-out forwards; }
@@ -12968,7 +12982,7 @@
       return card;
     }
     const PAGES = ["menu", "beats", "backgrounds", "games", "minigames", "leaders", "closet", "scene", "bricks", "h2h", "sayit", "grammar", "signin", "pet", "hand", "color", "wiz", "boss"];
-    const PAGE_TITLES = { beats: "Beats", backgrounds: "Backgrounds", games: "Fact Challenge", minigames: "Mini Games", leaders: "Leaders", closet: "Avatar", scene: "My Scene", bricks: "Brick by Brick", h2h: "Head to Head", sayit: "Say It", grammar: "Grammar", signin: "Your class", pet: "My Pet", hand: "Handwriting", color: "Color It", wiz: "Wizard Trivia", boss: "Boss Battle" };
+    const PAGE_TITLES = { beats: "Beats", backgrounds: "Backgrounds", games: "Fact Challenge", minigames: "Mini Games", leaders: "Leaders", closet: "Avatar", scene: "My Scene", bricks: "Brick by Brick", h2h: "Head to Head", sayit: "Say It", grammar: "Grammar", signin: "Your class", pet: "My Pet", hand: "Handwriting", color: "Color It", wiz: "Book Trivia", boss: "Boss Battle" };
     let menuSmooth = false;
     function currentPage() {
       const h = (location.hash || "").replace(/^#/, "");
@@ -13629,9 +13643,9 @@
         el("span", { class: "hb-label", text: "Color It" }),
         el("span", { class: "hb-go", "aria-hidden": "true", text: "\u203A" })
       ]));
-      fcRow.appendChild(el("button", { type: "button", class: "menu-lb home-wz", "aria-label": "Wizard Trivia", onClick: function () { wzReset(); goPage("wiz"); } }, [
-        (function () { const i = el("span", { class: "menu-lb-ico", "aria-hidden": "true" }); i.innerHTML = wzSvgCastle(true); return i; })(),
-        el("span", { class: "hb-label", text: "Wizard Trivia" }),
+      fcRow.appendChild(el("button", { type: "button", class: "menu-lb home-wz", "aria-label": "Book Trivia", onClick: function () { wzReset(); goPage("wiz"); } }, [
+        (function () { const i = el("span", { class: "menu-lb-ico", "aria-hidden": "true" }); i.innerHTML = wzSvgBook(); return i; })(),
+        el("span", { class: "hb-label", text: "Book Trivia" }),
         el("span", { class: "hb-go", "aria-hidden": "true", text: "\u203A" })
       ]));
       fcRow.appendChild(el("button", { type: "button", class: "menu-lb home-bs", "aria-label": "Boss Battle", onClick: function () { bsReset(); goPage("boss"); } }, [
@@ -15099,23 +15113,101 @@
     }
     // ===== Wizard Trivia: 7 books x 50 questions in assets/trivia/hpN.json. A book's file loads only when that book is picked. =====
     // Item format: [question, right answer, wrong 1, wrong 2, wrong 3, why]. Rounds are 10 questions drawn without repeats.
-    const WZ_BOOKS = [["The Sorcerer's Stone", "#ffd36a"], ["The Chamber of Secrets", "#7be0a1"], ["The Prisoner of Azkaban", "#8fb7ff"], ["The Goblet of Fire", "#ff9a5c"], ["The Order of the Phoenix", "#ff7a8a"], ["The Half-Blood Prince", "#b78bff"], ["The Deathly Hallows", "#e8e8f4"]];
+    const WZ_HP = [["The Sorcerer's Stone", "#ffd36a"], ["The Chamber of Secrets", "#7be0a1"], ["The Prisoner of Azkaban", "#8fb7ff"], ["The Goblet of Fire", "#ff9a5c"], ["The Order of the Phoenix", "#ff7a8a"], ["The Half-Blood Prince", "#b78bff"], ["The Deathly Hallows", "#e8e8f4"]];
+    // Book registry. id = key for saved best scores (wizard books keep "1".."7"); file = assets/trivia/<file>.json; m = cover motif; c = [top, bottom, accent].
+    const WZ_BOOKS = WZ_HP.map(function (b, i) { return { id: String(i + 1), file: "hp" + (i + 1), title: b[0], series: "hp", n: i + 1, m: "castle", c: ["#1b1450", "#4a2fb8", b[1]] }; });
+    [
+      ["wr1", "The Wild Robot", "wr", 1, "robot", ["#0f3d3a", "#2f9a7a", "#ffd36a"]], ["wr2", "The Wild Robot Escapes", "wr", 2, "robot2", ["#1d3557", "#3d8fb8", "#ff9a5c"]], ["wr3", "The Wild Robot Protects", "wr", 3, "robot3", ["#2a2d57", "#6b5fbf", "#8dffa6"]],
+      ["fudge1", "Tales of a Fourth Grade Nothing", "fudge", 0, "turtle", ["#1c5d99", "#58b6e8", "#ffd36a"]], ["sheila", "Otherwise Known as Sheila the Great", "fudge", 0, "swim", ["#0b6b86", "#4fd0c8", "#ff6b6b"]], ["fudge2", "Superfudge", "fudge", 0, "cape", ["#6a1b9a", "#d05ce3", "#ffe23a"]], ["fudge3", "Fudge-a-Mania", "fudge", 0, "boat", ["#0d3b66", "#4aa3d8", "#ffcf56"]], ["fudge4", "Double Fudge", "fudge", 0, "coins", ["#1f6b3a", "#6cc47d", "#ffd36a"]],
+      ["mth1", "Dinosaurs Before Dark", "mth", 1, "dino", ["#4a2b0f", "#d9822b", "#ffe9a8"]], ["mth2", "The Knight at Dawn", "mth", 2, "tower", ["#2b2d5c", "#7b6fc4", "#ffd36a"]], ["mth3", "Mummies in the Morning", "mth", 3, "pyramid", ["#7a4a12", "#f0b84a", "#fff3c4"]], ["mth4", "Pirates Past Noon", "mth", 4, "ship", ["#0d3b66", "#2fa0c8", "#fff3c4"]], ["mth5", "Night of the Ninjas", "mth", 5, "ninja", ["#101436", "#3b3f8c", "#e9d9ff"]], ["mth6", "Afternoon on the Amazon", "mth", 6, "leaf", ["#0d4a2a", "#3fae5a", "#ff6b4a"]], ["mth7", "Sunset of the Sabertooth", "mth", 7, "ice", ["#1d3b66", "#8fc7ee", "#ffffff"]], ["mth8", "Midnight on the Moon", "mth", 8, "moon", ["#06061f", "#2a2a6a", "#e8e8f4"]],
+      ["hatchet", "Hatchet", "", 0, "axe", ["#14361f", "#3e8a4f", "#ffd36a"]], ["esperanza", "Esperanza Rising", "", 0, "rose", ["#7a1d3a", "#ee7a6a", "#ffe9a8"]], ["peach", "James and the Giant Peach", "", 0, "peach", ["#1d4a8a", "#6cc8ee", "#ffb27a"]], ["narnia", "The Lion, the Witch and the Wardrobe", "", 0, "lamp", ["#16294d", "#6f9bd1", "#ffd36a"]], ["matilda", "Matilda", "", 0, "books", ["#7a2a6a", "#e86aa6", "#ffe23a"]], ["indian", "The Indian in the Cupboard", "", 0, "cupboard", ["#3a2210", "#a8682a", "#ffe23a"]], ["wander", "A Wolf Called Wander", "", 0, "wolf", ["#0b1030", "#33407a", "#f3f0d0"]], ["ramona", "Ramona the Pest", "", 0, "boots", ["#2b5d8a", "#8cc4e8", "#e23b3b"]], ["ivan", "The One and Only Ivan", "", 0, "crayon", ["#5a3a1a", "#d9a35a", "#fff8e8"]]
+    ].forEach(function (b) { WZ_BOOKS.push({ id: b[0], file: b[0], title: b[1], series: b[2], n: b[3], m: b[4], c: b[5] }); });
+    const WZ_SERIES = [
+      { id: "hp", title: "Wizard School", m: "castle", c: ["#1b1450", "#4a2fb8", "#ffd36a"] },
+      { id: "wr", title: "The Wild Robot", m: "robot", c: ["#0f3d3a", "#2f9a7a", "#ffd36a"] },
+      { id: "fudge", title: "Fudge Books", m: "turtle", c: ["#1c5d99", "#58b6e8", "#ffd36a"] },
+      { id: "mth", title: "Magic Tree House", m: "tree", c: ["#0d4a2a", "#4fb56a", "#ffd36a"] }
+    ];
+    const WZ_SHELF = ["s:hp", "s:wr", "s:fudge", "s:mth", "hatchet", "esperanza", "peach", "narnia", "matilda", "indian", "wander", "ramona", "ivan"];
+    function wzBookOf(id) { for (let i = 0; i < WZ_BOOKS.length; i++) if (WZ_BOOKS[i].id === String(id)) return WZ_BOOKS[i]; return null; }
+    function wzSeriesOf(id) { for (let i = 0; i < WZ_SERIES.length; i++) if (WZ_SERIES[i].id === id) return WZ_SERIES[i]; return null; }
+    function wzSeriesBooks(id) { return WZ_BOOKS.filter(function (b) { return b.series === id; }); }
+    // Original flat cover art (no real cover art, characters or logos). Drawn on a 120x160 board; the title sits in the top band.
+    function wzArt(m, n, a) {
+      const R = function (x, y, w, h, f, r, x2) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (r || 0) + '" fill="' + f + '"' + (x2 || "") + '/>'; };
+      const C = function (x, y, r, f, o) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + f + '"' + (o ? ' opacity="' + o + '"' : "") + '/>'; };
+      const P = function (d, f, x) { return '<path d="' + d + '" fill="' + f + '"' + (x || "") + '/>'; };
+      const star = function (x, y, k, f) { return P("M" + x + " " + (y - k) + "l" + (k * 0.3) + " " + (k * 0.7) + " " + (k * 0.7) + " " + (k * 0.3) + " -" + (k * 0.7) + " " + (k * 0.3) + " -" + (k * 0.3) + " " + (k * 0.7) + " -" + (k * 0.3) + " -" + (k * 0.7) + " -" + (k * 0.7) + " -" + (k * 0.3) + " " + (k * 0.7) + " -" + (k * 0.3) + "z", f); };
+      const pine = function (x, y, k, f) { return P("M" + x + " " + y + "l" + (-k * 0.5) + " " + k + "h" + k + "z", f) + P("M" + x + " " + (y + k * 0.45) + "l" + (-k * 0.65) + " " + (k * 0.9) + "h" + (k * 1.3) + "z", f) + R(x - 2, y + k * 1.3, 4, k * 0.3, "#3a2210"); };
+      const hill = function (f) { return P("M0 148Q60 126 120 146V160H0z", f); };
+      let g = "";
+      switch (m) {
+        case "castle": g = star(20, 74, 7, a) + star(98, 66, 9, "#fff") + P("M18 152V108l8-18 8 18v8h6V98l12-26 12 26v18h6v-8l8-18 8 18v44z", "#0d0830") + R(56, 120, 8, 32, "#2b1b6e", 4) + R(24, 112, 4, 7, a, 2) + R(92, 112, 4, 7, a, 2) + R(58, 96, 4, 8, a, 2); break;
+        case "robot": g = hill("#173f35") + pine(24, 96, 26, "#1f6b4a") + pine(98, 100, 22, "#1f6b4a") + P("M60 74v14", "none", ' stroke="' + a + '" stroke-width="3"') + C(60, 72, 4.5, a) + R(36, 88, 48, 38, "#e9f2ee", 11) + C(50, 105, 5.5, "#1b3d36") + C(70, 105, 5.5, "#1b3d36") + R(46, 114, 28, 3, "#9db9b0", 1.5) + R(43, 128, 34, 20, "#cfe0da", 7); break;
+        case "robot2": g = C(92, 76, 14, a) + hill("#1b4d6b") + P("M10 154Q50 136 70 150t50 -6", "none", ' stroke="#ffe9a8" stroke-width="3" stroke-dasharray="4 5"') + P("M60 80v10", "none", ' stroke="#fff" stroke-width="3"') + C(60, 78, 4, "#fff") + R(40, 90, 40, 32, "#e9f2ee", 10) + C(52, 105, 5, "#1b3d36") + C(68, 105, 5, "#1b3d36") + R(44, 124, 32, 18, "#cfe0da", 6) + R(34, 128, 8, 4, "#9db9b0", 2) + R(78, 128, 8, 4, "#9db9b0", 2); break;
+        case "robot3": g = hill("#2a2d57") + P("M24 96h40v26q0 16-20 24q-20-8-20-24z", a, ' opacity="0.9"') + P("M44 104v36M30 118h28", "none", ' stroke="#0f3d3a" stroke-width="4"') + R(72, 88, 34, 30, "#e9f2ee", 9) + C(83, 102, 4.5, "#1b3d36") + C(95, 102, 4.5, "#1b3d36") + R(75, 120, 28, 24, "#cfe0da", 7) + P("M89 88v-8", "none", ' stroke="' + a + '" stroke-width="3"') + C(89, 78, 4, a); break;
+        case "turtle": g = hill("#3a8f56") + P("M26 112h68q-2 30-34 30t-34-30z", "#d8ecff") + P("M40 112q20-38 40 0z", "#3a9a52") + P("M52 112l4-14M64 112l-2-18M72 106l6-10", "none", ' stroke="#1f6b3a" stroke-width="2"') + C(86, 100, 7, "#58b36a") + C(88, 98, 1.6, "#102a18") + C(30, 82, 2, a) + C(96, 78, 2, "#fff") + star(24, 76, 6, a); break;
+        case "swim": g = P("M0 120q15-10 30 0t30 0t30 0t30 0V160H0z", "#2aa3c8") + P("M0 136q15-10 30 0t30 0t30 0t30 0V160H0z", "#1b7ea0") + '<circle cx="60" cy="100" r="22" fill="none" stroke="#fff" stroke-width="10"/><circle cx="60" cy="100" r="22" fill="none" stroke="' + a + '" stroke-width="10" stroke-dasharray="17 17"/>' + C(98, 78, 9, "#ffe23a"); break;
+        case "cape": g = P("M60 100L26 150h68z", a, ' opacity="0.95"') + C(60, 92, 12, "#ffd9b0") + P("M60 80l3 8 8 1-6 6 2 8-7-4-7 4 2-8-6-6 8-1z", "#fff") + R(50, 102, 20, 22, "#e63b5a", 6) + star(24, 80, 7, "#fff") + star(98, 72, 6, "#fff"); break;
+        case "boat": g = C(92, 76, 14, a) + P("M0 132q15-9 30 0t30 0t30 0t30 0V160H0z", "#1b73b0") + P("M26 128h68l-10 14H38z", "#c0392b") + R(58, 84, 3.5, 44, "#fff3c4") + P("M62 86l26 38H62z", "#fff") + P("M56 92L36 124h20z", "#ffe9a8"); break;
+        case "coins": g = '<ellipse cx="60" cy="138" rx="28" ry="9" fill="#d9a21b"/><rect x="32" y="122" width="56" height="16" fill="#d9a21b"/><ellipse cx="60" cy="122" rx="28" ry="9" fill="' + a + '"/><ellipse cx="60" cy="108" rx="28" ry="9" fill="#d9a21b"/><rect x="32" y="108" width="56" height="14" fill="#d9a21b"/><ellipse cx="60" cy="108" rx="28" ry="9" fill="' + a + '"/><text x="60" y="113" font-size="14" font-weight="900" text-anchor="middle" fill="#8a5a0b" font-family="sans-serif">$</text>' + star(24, 84, 6, "#fff") + star(98, 90, 7, a); break;
+        case "tree": g = hill("#1f6b3a") + R(54, 104, 12, 46, "#7a4a22") + C(60, 92, 32, "#2f8f4e") + C(36, 106, 18, "#38a05a") + C(86, 104, 18, "#38a05a") + R(46, 78, 28, 20, "#d9954b", 2) + P("M42 80L60 64l18 16z", "#a53a2a") + R(56, 86, 8, 12, "#5a3314", 1) + P("M66 98L72 150M78 98L84 150", "none", ' stroke="#6a4020" stroke-width="2"'); break;
+        case "dino": g = P("M0 150L38 96l16 18 12-12 30 36z", "#6b3a14") + P("M38 96l-5-9M54 108l3-12", "none", ' stroke="#ff6b3a" stroke-width="3"') + hill("#a9561a") + '<ellipse cx="80" cy="132" rx="15" ry="20" fill="#fff3d6"/>' + C(75, 126, 3, "#e0a96a") + C(86, 138, 3.5, "#e0a96a") + C(80, 144, 2.5, "#e0a96a"); break;
+        case "tower": g = hill("#2a2150") + R(44, 84, 32, 66, "#8e87c9") + R(40, 76, 8, 12, "#8e87c9") + R(56, 76, 8, 12, "#8e87c9") + R(72, 76, 8, 12, "#8e87c9") + P("M44 56v22", "none", ' stroke="#e9d9ff" stroke-width="2"') + P("M44 56l16 6-16 6z", a) + R(54, 124, 12, 26, "#241a52", 6) + R(56, 98, 8, 14, a, 4) + C(96, 76, 14, "#fff3c4") + C(102, 72, 12, "#2b2d5c", 0.4); break;
+        case "pyramid": g = C(94, 78, 13, "#fff3c4") + P("M0 150Q60 140 120 150V160H0z", "#d99a2a") + P("M16 150L58 84l42 66z", "#fff3c4") + P("M58 84l42 66H58z", "#e0b865") + P("M44 150L58 126l14 24z", "#6b4a12"); break;
+        case "ship": g = P("M0 132q15-9 30 0t30 0t30 0t30 0V160H0z", "#1b73b0") + P("M24 128h72l-12 16H36z", "#6b3a14") + R(58, 84, 3.5, 44, "#3a2210") + P("M62 86l26 36H62z", "#fff") + P("M56 92L34 122h22z", "#ffe9a8") + P("M58 80h14l-3 5 3 5H58z", "#111") + C(64, 84, 2, "#fff"); break;
+        case "ninja": g = C(84, 82, 18, "#f1ecff") + C(92, 78, 16, "#101436", 0.55) + P("M40 150l-4-8H20l4 8z", "#1a1f55") + P("M42 80l7 14 14 7-14 7-7 14-7-14-14-7 14-7z", a) + C(42, 101, 4, "#101436") + P("M0 150Q60 134 120 148V160H0z", "#0a0d28") + pine(100, 120, 24, "#0a0d28"); break;
+        case "leaf": g = P("M60 148Q10 120 20 80Q62 90 60 148z", "#2f9e52") + P("M60 148Q110 120 100 80Q58 90 60 148z", "#43b865") + P("M60 148V94", "none", ' stroke="#1d6b36" stroke-width="3"') + C(84, 132, 11, a) + P("M84 122q4-6 9-4", "none", ' stroke="#2f7a3a" stroke-width="3"') + C(30, 84, 3, "#ffd36a") + C(94, 70, 3, "#ffd36a"); break;
+        case "ice": g = P("M0 150L40 104l22 24 22-36 36 58z", "#dff1ff") + P("M40 104l10 14-14 6z", "#fff") + hill("#f5fbff") + P("M60 78v36M42 86l36 20M78 86L42 106", "none", ' stroke="#fff" stroke-width="3" stroke-linecap="round"') + P("M30 86q-4 14 6 18q0-10-6-18zM90 86q4 14-6 18q0-10 6-18z", a) + C(24, 120, 2.5, "#fff") + C(98, 124, 2.5, "#fff"); break;
+        case "moon": g = star(24, 76, 6, "#fff") + star(100, 90, 5, "#ffe9a8") + C(60, 116, 30, "#e8e8f4") + C(48, 108, 6, "#c3c3d8") + C(70, 124, 8, "#c3c3d8") + C(66, 104, 4, "#c3c3d8") + C(96, 70, 10, "#4aa3d8") + P("M96 60q8 6 0 20", "none", ' stroke="#8dffa6" stroke-width="3"') + P("M0 152Q60 140 120 152V160H0z", "#c3c3d8"); break;
+        case "axe": g = hill("#1a4a2a") + pine(24, 92, 28, "#1f6b3a") + pine(98, 98, 24, "#1f6b3a") + '<g transform="rotate(22 60 118)">' + R(57, 84, 7, 62, "#9a6a35", 3) + P("M57 86h-22q-5 12 0 24h22z", "#d3dce0") + P("M35 86q-5 12 0 24", "none", ' stroke="#fff" stroke-width="2"') + "</g>" + C(98, 74, 9, "#fff3c4"); break;
+        case "rose": g = C(60, 84, 22, a, 0.9) + P("M0 148Q40 124 60 138T120 130V160H0z", "#8a2a3a") + P("M10 154Q40 132 62 144T120 138", "none", ' stroke="#4a8a3a" stroke-width="3"') + P("M60 152V112", "none", ' stroke="#3a7a3a" stroke-width="4"') + C(60, 106, 9, "#e23b5a") + C(53, 100, 7, "#c92a4a") + C(67, 100, 7, "#c92a4a") + C(60, 94, 7, "#e23b5a") + P("M60 128q14-12 22-4q-8 12-22 4z", "#43a855"); break;
+        case "peach": g = P("M0 136q15-9 30 0t30 0t30 0t30 0V160H0z", "#1b73b0") + C(60, 108, 34, a) + P("M48 84q-10 14-6 32", "none", ' stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.6"') + P("M60 76v8", "none", ' stroke="#6b3a14" stroke-width="3"') + P("M62 78q14-14 26-4q-8 14-26 4z", "#43a855") + P("M16 76q5-6 10 0q5-6 10 0M86 66q5-6 10 0q5-6 10 0", "none", ' stroke="#fff" stroke-width="2"'); break;
+        case "lamp": g = hill("#eaf4ff") + pine(24, 96, 30, "#3a6a8a") + pine(98, 100, 26, "#3a6a8a") + R(58, 80, 4, 70, "#2b2b3a") + R(52, 66, 16, 16, a, 3) + C(60, 74, 18, a, 0.3) + P("M52 66l8-8 8 8z", "#2b2b3a") + C(30, 74, 2, "#fff") + C(90, 84, 2, "#fff") + C(102, 70, 2, "#fff") + C(44, 120, 2, "#fff"); break;
+        case "books": g = star(94, 76, 9, a) + star(26, 86, 6, "#fff") + R(26, 136, 68, 14, "#2f7bd1", 2) + R(32, 122, 58, 14, "#e23b5a", 2) + R(30, 108, 62, 14, "#43b865", 2) + R(36, 94, 50, 14, "#ffe23a", 2) + R(30, 111, 4, 8, "#fff", 1) + R(36, 125, 4, 8, "#fff", 1); break;
+        case "cupboard": g = C(60, 112, 34, a, 0.2) + R(36, 78, 48, 70, "#8a5a2b", 3) + R(41, 84, 38, 58, "#6a3f18", 2) + R(59, 84, 2, 58, "#3a2210") + C(55, 114, 2.5, a) + C(65, 114, 2.5, a) + '<g fill="none" stroke="' + a + '" stroke-width="3" stroke-linecap="round"><circle cx="60" cy="100" r="5"/><path d="M60 105v16M60 114h5M60 120h4"/></g>' + R(28, 148, 64, 4, "#3a2210"); break;
+        case "wolf": g = C(84, 82, 18, a) + P("M20 152Q24 118 44 110Q56 104 58 94L52 76l12 8 8-4 2 14 14-8-8 18Q70 104 76 118Q82 136 90 152z", "#080b22") + C(70, 90, 1.8, a) + star(26, 80, 5, "#fff") + star(104, 112, 4, "#fff") + C(40, 100, 1.5, "#fff"); break;
+        case "boots": g = P("M0 150Q60 136 120 150V160H0z", "#4a8a3a", ' opacity="0.0"') + '<ellipse cx="60" cy="146" rx="46" ry="9" fill="#6fb0e0"/>' + P("M32 84h14v32q16 2 16 16v6H28v-16q4-6 4-16z", a) + P("M70 90h14v28q16 2 16 16v6H66v-16q4-6 4-12z", "#c92a2a") + R(30, 84, 18, 5, "#8a1a1a", 2) + R(68, 90, 18, 5, "#8a1a1a", 2) + P("M24 70l-3 10M40 62l-2 10M92 66l-3 10M104 72l-2 10M12 92l-2 8", "none", ' stroke="#fff" stroke-width="2" stroke-linecap="round"'); break;
+        case "crayon": g = '<g transform="rotate(-6 60 112)">' + R(32, 82, 56, 66, "#fff8e8", 3, ' stroke="#d9c9a8" stroke-width="2"') + C(60, 106, 10, "#ffd36a") + P("M60 90v-5M72 94l4-4M48 94l-4-4", "none", ' stroke="#ffd36a" stroke-width="2.5" stroke-linecap="round"') + P("M40 126q10-10 20 0t20 0", "none", ' stroke="#e23b5a" stroke-width="3"') + P("M42 138q8-6 16 0", "none", ' stroke="#2f7bd1" stroke-width="3"') + "</g>" + P("M20 156l6-30 8 3-3 30z", "#e23b5a") + P("M26 126l4-14 4 14z", "#e23b5a") + P("M36 158l10-28 7 4-6 26z", "#2f9e52") + P("M46 130l6-14 3 15z", "#2f9e52") + P("M96 158l-2-30 8-2 2 30z", "#2f7bd1") + P("M94 128l4-14 4 13z", "#2f7bd1"); break;
+        default: g = star(60, 110, 20, a);
+      }
+      return g;
+    }
+    function wzCoverSvg(b) {
+      const c = b.c, id = "wzg" + (b.id || b.title).replace(/[^a-z0-9]/gi, "");
+      return '<svg viewBox="0 0 120 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c[0] + '"/><stop offset="1" stop-color="' + c[1] + '"/></linearGradient></defs><rect width="120" height="160" fill="url(#' + id + ')"/>' + wzArt(b.m, b.n, c[2]) + "</svg>";
+    }
+    function wzTile(b, kind, onClick) {
+      const best = wzBestRead(), bs = kind === "book" ? best[b.id] : null, st = bs ? bs.st || 0 : 0;
+      const cv = el("span", { class: "wz-cv" });
+      cv.innerHTML = wzCoverSvg(b);
+      cv.appendChild(el("span", { class: "wz-ct", "aria-hidden": "true", text: b.title }));
+      if (kind === "series") cv.appendChild(el("span", { class: "wz-pill", "aria-hidden": "true", text: wzSeriesBooks(b.id).length + " books" }));
+      else if (b.n) cv.appendChild(el("span", { class: "wz-pill num", "aria-hidden": "true", text: String(b.n) }));
+      const meta = kind === "series" ? el("span", { class: "wz-meta", text: "Pick a book" }) : (bs ? el("span", { class: "wz-meta" }, [document.createTextNode("Best " + bs.s + "/" + WZ_ROUND + " "), wzStarsRow(st, "wz-st")]) : el("span", { class: "wz-meta dim", text: "New" }));
+      const label = b.title + (kind === "series" ? ", " + wzSeriesBooks(b.id).length + " books" : (b.n ? ", book " + b.n : "") + (bs ? ", best " + bs.s + " of " + WZ_ROUND + ", " + st + " stars" : ", not played yet"));
+      return el("button", { type: "button", class: "wz-tile", "aria-label": label, onClick: onClick }, [cv, meta]);
+    }
     const WZ_BEST_KEY = "mf-wiz-best", WZ_ROUND = 10;
-    const wz = { view: "pick", book: 0, cache: {}, bag: {}, qs: [], i: 0, right: 0, streak: 0, picked: null, order: null, newBest: false, stars: 0 };
+    const wz = { view: "pick", series: "", book: "", cache: {}, bag: {}, qs: [], i: 0, right: 0, streak: 0, picked: null, order: null, newBest: false, stars: 0 };
     function wzSvgCastle(small) {
       // Original art: a towered castle, a lightning bolt and a wand with a sparkle. No film or book imagery.
       const c = small ? "#ffe9a8" : "#1b1450", w = small ? "#2b1b6e" : "#ffd36a";
       return '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M6 54V32l7-18 7 18v6h4V24L32 4l8 20v14h4v-6l7-14 7 14v22z" fill="' + c + '"/><rect x="28" y="40" width="8" height="14" rx="4" fill="' + w + '"/><rect x="11" y="36" width="4" height="6" rx="2" fill="' + w + '"/><rect x="49" y="36" width="4" height="6" rx="2" fill="' + w + '"/><rect x="30" y="22" width="4" height="7" rx="2" fill="' + w + '"/><path d="M57 2l-7 11h5l-4 10 10-13h-6z" fill="#ffd36a" stroke="#fff" stroke-width="1" stroke-linejoin="round"/><path d="M4 22l12-12" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M3 5l1.2 2.8L7 9l-2.8 1.2L3 13l-1.2-2.8L-1 9l2.8-1.2z" fill="#fff"/></svg>';
     }
+    function wzSvgBook() {
+      // Original icon: an open book with a sparkle.
+      return '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M6 14q14-4 26 4v34q-12-8-26-4z" fill="#ffe9a8"/><path d="M58 14q-14-4-26 4v34q12-8 26-4z" fill="#fff3c4"/><path d="M12 22q8-2 14 1M12 30q8-2 14 1M12 38q8-2 14 1M52 22q-8-2-14 1M52 30q-8-2-14 1M52 38q-8-2-14 1" stroke="#8b6cff" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M32 18v34" stroke="#4a2fb8" stroke-width="2"/><path d="M50 2l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffd36a" stroke="#fff" stroke-width="1" stroke-linejoin="round"/></svg>';
+    }
     function wzSvgBanner() {
-      let s = '<svg viewBox="0 0 400 130" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A castle on a hill under a starry sky"><defs><linearGradient id="wzsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140a45"/><stop offset="1" stop-color="#6b3fa8"/></linearGradient></defs><rect width="400" height="130" fill="url(#wzsky)"/>';
-      [[30, 20], [70, 50], [110, 14], [150, 40], [250, 18], [300, 46], [340, 12], [380, 36], [220, 52], [60, 90]].forEach(function (p, i) { s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (i % 3 ? 1.4 : 2.2) + '" fill="#fff" opacity="0.85"/>'; });
-      s += '<circle cx="318" cy="34" r="17" fill="#fff3c4"/><circle cx="325" cy="29" r="15" fill="#2a1a6a" opacity="0.35"/>';
-      s += '<path d="M0 130V104Q90 78 200 98T400 90V130z" fill="#0d0830"/>';
-      s += '<path d="M130 112V80l8-20 8 20v8h8V62l12-30 12 30v26h8v-8l8-20 8 20v32z" fill="#0d0830" stroke="#2a1a6a" stroke-width="1"/>';
-      [[138, 84], [182, 78], [200, 62], [218, 78], [242, 84], [190, 98], [210, 98]].forEach(function (p) { s += '<rect x="' + p[0] + '" y="' + p[1] + '" width="4" height="7" rx="2" fill="#ffd36a"/>'; });
-      s += '<path d="M60 20l-9 15h7l-5 13 13-17h-8z" fill="#ffd36a" stroke="#fff3c4" stroke-width="1" stroke-linejoin="round"/>';
-      s += '<path d="M268 108L336 52" stroke="#e9d9ff" stroke-width="4" stroke-linecap="round"/><path d="M336 52l4-14 4 14 14 4-14 4-4 14-4-14-14-4z" fill="#fff3c4"/>';
+      // Original banner: a starry sky over a shelf of colorful book spines.
+      let s = '<svg viewBox="0 0 400 110" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A shelf of colorful books under a starry sky"><defs><linearGradient id="wzsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140a45"/><stop offset="1" stop-color="#6b3fa8"/></linearGradient></defs><rect width="400" height="110" fill="url(#wzsky)"/>';
+      [[30, 16], [70, 40], [110, 12], [150, 30], [250, 14], [300, 36], [340, 10], [380, 28], [220, 40]].forEach(function (p, i) { s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (i % 3 ? 1.4 : 2.2) + '" fill="#fff" opacity="0.85"/>'; });
+      s += '<circle cx="330" cy="30" r="14" fill="#fff3c4"/><circle cx="336" cy="26" r="12" fill="#2a1a6a" opacity="0.35"/>';
+      const cols = ["#e23b5a", "#2f7bd1", "#ffd36a", "#43b865", "#8b6cff", "#ff9a5c", "#4fd0c8", "#e86aa6"];
+      let x = 18, i = 0;
+      while (x < 380) { const w = 14 + (i * 7) % 11, h = 40 + (i * 13) % 26; s += '<rect x="' + x + '" y="' + (96 - h) + '" width="' + w + '" height="' + h + '" rx="2" fill="' + cols[i % cols.length] + '"/><rect x="' + (x + 3) + '" y="' + (96 - h + 8) + '" width="' + (w - 6) + '" height="3" fill="#fff" opacity="0.5"/>'; x += w + 3; i++; }
+      s += '<rect x="0" y="96" width="400" height="14" fill="#2a1a6a"/><rect x="0" y="96" width="400" height="3" fill="#ffe9a8" opacity="0.6"/>';
       return s + '</svg>';
     }
     function wzStar(on, pop, i) {
@@ -15132,7 +15224,7 @@
     }
     function wzStarsFor(n) { return n >= 9 ? 3 : n >= 7 ? 2 : n >= 5 ? 1 : 0; }
     function wzShuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-    function wzReset() { wz.view = "pick"; wz.book = 0; wz.qs = []; wz.i = 0; wz.right = 0; wz.streak = 0; wz.picked = null; wz.order = null; wz.newBest = false; }
+    function wzReset() { wz.view = "pick"; wz.series = ""; wz.book = ""; wz.qs = []; wz.i = 0; wz.right = 0; wz.streak = 0; wz.picked = null; wz.order = null; wz.newBest = false; }
     function wzOrder() { const d = wz.cache[wz.book]; wz.order = wzShuffle(d[wz.qs[wz.i]].slice(1, 5)); wz.picked = null; }
     function wzStart() {
       const d = wz.cache[wz.book];
@@ -15142,10 +15234,11 @@
       wz.i = 0; wz.right = 0; wz.newBest = false; wz.view = "play"; wzOrder();
     }
     function wzOpen(n) {
-      wz.book = n; wz.streak = 0;
+      n = String(n); wz.book = n; wz.streak = 0;
+      const bk = wzBookOf(n);
       if (wz.cache[n]) { wzStart(); render(); return; }
       wz.view = "load"; render();
-      fetch("assets/trivia/hp" + n + ".json").then(function (r) { if (!r.ok) throw new Error("x"); return r.json(); }).then(function (d) {
+      fetch("assets/trivia/" + (bk ? bk.file : "hp" + n) + ".json").then(function (r) { if (!r.ok) throw new Error("x"); return r.json(); }).then(function (d) {
         if (!Array.isArray(d) || d.length < WZ_ROUND) throw new Error("x");
         wz.cache[n] = d;
         if (wz.view === "load" && wz.book === n) { wzStart(); if (location.hash === "#wiz") render(); }
@@ -15168,6 +15261,7 @@
       wzBestSave(wz.book, wz.right, wz.stars);
       wz.view = "done"; render(); try { window.scrollTo(0, 0); } catch (e) {}
     }
+    function wzBackToShelf() { const bk = wzBookOf(wz.book); wz.view = bk && bk.series ? "series" : "pick"; wz.series = bk && bk.series ? bk.series : ""; wz.picked = null; wz.streak = 0; render(); try { window.scrollTo(0, 0); } catch (e) {} }
     function wzStarsRow(n, cls) {
       const s = el("span", { class: cls, "aria-hidden": "true" });
       for (let i = 0; i < 3; i++) s.appendChild(el("span", { class: i < n ? "" : "off", text: i < n ? "\u2605" : "\u2606" }));
@@ -15175,20 +15269,20 @@
     }
     function wzCard() {
       const v = wz.view, card = el("div", { class: "bb-card wz-card wz-" + v });
-      const backTo = v === "pick" ? function () { wzReset(); goPage("menu"); } : function () { wz.view = "pick"; wz.picked = null; wz.streak = 0; render(); };
+      const backTo = v === "pick" ? function () { wzReset(); goPage("menu"); } : v === "series" ? function () { wz.view = "pick"; wz.series = ""; render(); try { window.scrollTo(0, 0); } catch (e) {} } : wzBackToShelf;
       card.appendChild(el("div", { class: "bb-head" }, [
         el("button", { type: "button", class: "bb-back", text: "\u2039 Back", onClick: backTo }),
-        el("h2", { class: "bb-title", text: "\u26A1 Wizard Trivia" })
+        el("h2", { class: "bb-title", text: "\uD83D\uDCD6 Book Trivia" })
       ]));
-      if (v === "pick") {
+      if (v === "pick" || v === "series") {
         const ban = el("div", { class: "wz-banner" }); ban.innerHTML = wzSvgBanner(); card.appendChild(ban);
-        card.appendChild(el("p", { class: "wz-tag", text: "Pick a book. Each round is 10 questions." }));
-        const best = wzBestRead(), grid = el("div", { class: "wz-books", role: "group", "aria-label": "Books" });
-        WZ_BOOKS.forEach(function (b, i) {
-          const n = i + 1, bs = best[n], st = bs ? bs.st || 0 : 0;
-          const num = el("span", { class: "wz-num", "aria-hidden": "true", text: String(n), style: "background:" + b[1] });
-          const t = el("span", { class: "wz-bt" }, [el("b", { text: b[0] }), el("span", { text: bs ? "Best: " + bs.s + " of " + WZ_ROUND : "Not played yet" })]);
-          grid.appendChild(el("button", { type: "button", class: "wz-book", "aria-label": "Book " + n + ", " + b[0] + (bs ? ", best " + bs.s + " of " + WZ_ROUND + ", " + st + " stars" : ", not played yet"), onClick: function () { wzOpen(n); } }, [num, t, wzStarsRow(st, "wz-st")]));
+        const ser = v === "series" ? wzSeriesOf(wz.series) : null;
+        card.appendChild(el("p", { class: "wz-tag", text: ser ? ser.title + ": pick a book. Each round is 10 questions." : "Pick a book. Each round is 10 questions." }));
+        const grid = el("div", { class: "wz-shelf", role: "group", "aria-label": ser ? ser.title + " books" : "Books" });
+        if (ser) wzSeriesBooks(ser.id).forEach(function (b) { grid.appendChild(wzTile(b, "book", function () { wzOpen(b.id); })); });
+        else WZ_SHELF.forEach(function (k) {
+          if (k.indexOf("s:") === 0) { const sr = wzSeriesOf(k.slice(2)); grid.appendChild(wzTile(sr, "series", function () { wz.view = "series"; wz.series = sr.id; render(); try { window.scrollTo(0, 0); } catch (e) {} })); }
+          else { const b = wzBookOf(k); grid.appendChild(wzTile(b, "book", function () { wzOpen(b.id); })); }
         });
         card.appendChild(grid);
         return card;
@@ -15199,7 +15293,7 @@
         card.appendChild(el("button", { type: "button", class: "wz-btn", text: "Try again", onClick: function () { wzOpen(wz.book); } }));
         return card;
       }
-      const b = WZ_BOOKS[wz.book - 1];
+      const bk = wzBookOf(wz.book);
       if (v === "done") {
         const wrap = el("div", { class: "wz-done" });
         const row = el("div", { class: "wz-stars", "aria-hidden": "true" });
@@ -15211,7 +15305,7 @@
         say("Round finished. " + wz.right + " of " + WZ_ROUND + " right, " + wz.stars + " stars.");
         wrap.appendChild(el("div", { class: "wz-acts" }, [
           el("button", { type: "button", class: "wz-btn", text: "Play again", onClick: function () { wzStart(); render(); } }),
-          el("button", { type: "button", class: "wz-btn alt", text: "Pick another book", onClick: function () { wz.view = "pick"; render(); } }),
+          el("button", { type: "button", class: "wz-btn alt", text: "Pick another book", onClick: wzBackToShelf }),
           el("button", { type: "button", class: "wz-btn alt", text: "Home", onClick: function () { wzReset(); goPage("menu"); } })
         ]));
         card.appendChild(wrap);
@@ -15219,7 +15313,7 @@
       }
       const q = wz.cache[wz.book][wz.qs[wz.i]], answered = wz.picked !== null;
       card.appendChild(el("div", { class: "wz-top" }, [
-        el("span", { text: "Book " + wz.book + " \u00B7 Question " + (wz.i + 1) + " of " + wz.qs.length }),
+        el("span", { class: "wz-top-t", text: (bk ? (bk.series === "hp" ? "Book " + bk.n : bk.title) : "Book") + " \u00B7 Question " + (wz.i + 1) + " of " + wz.qs.length }),
         el("span", { "aria-label": "Streak " + wz.streak, text: "\u26A1 " + wz.streak })
       ]));
       card.appendChild(el("div", { class: "wz-bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(wz.qs.length), "aria-valuenow": String(wz.i + (answered ? 1 : 0)) }, [el("i", { style: "width:" + Math.round(((wz.i + (answered ? 1 : 0)) / wz.qs.length) * 100) + "%" })]));
