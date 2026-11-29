@@ -9,3 +9,11 @@ License: Creative Commons CC0 1.0 Universal (public domain dedication)
 
 Each file under assets/states/ is a single-state path extracted from that map,
 restyled with a light classroom fill and dark outline for Table Rush.
+
+
+Globe Explorer (assets/globe/)
+==============================
+
+NASA Blue Marble Earth textures (public domain / not subject to U.S. copyright)
+and a Natural Earth 110m-derived id map (public domain). Full credit, sources,
+and license notes are in assets/globe/CREDITS.md.

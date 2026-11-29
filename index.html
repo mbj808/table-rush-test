@@ -4305,6 +4305,40 @@
     .home-fc-row > .home-bs { background: linear-gradient(135deg, #8dffa6 0%, #19b8a0 52%, #0e6b93 100%); color: #06303a; box-shadow: 0 4px 0 #0a4558, 0 0 16px rgba(40, 220, 190, 0.45), inset 0 1px 0 rgba(255,255,255,0.55); }
     .home-fc-row > .home-bs .hb-label { text-shadow: none; }
     .home-fc-row > .home-bs .menu-lb-ico svg { width: 1.9em; height: 1.9em; display: block; }
+    /* ===== Globe Explorer (own home button, 3D globe, continent/ocean quests, Hawaii zoom) ===== */
+    body[data-page="globe"] header h1, body[data-page="globe"] .page-head { display: none; }
+    body[data-page="globe"] { overflow-x: hidden; }
+    .home-fc-row > .home-ge { background: linear-gradient(135deg, #f0d5a0 0%, #c4a574 14%, #3d7a4a 40%, #1e5c48 58%, #185a7a 80%, #123a5c 100%); color: #fff8e8; box-shadow: 0 4px 0 #2a3d18, 0 0 16px rgba(196, 165, 116, 0.45), inset 0 1px 0 rgba(255, 244, 214, 0.5); }
+    .home-fc-row > .home-ge .hb-label { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45); }
+    .home-fc-row > .home-ge .menu-lb-ico svg { width: 1.9em; height: 1.9em; display: block; }
+    .ge-card { max-width: 44rem; margin: 0 auto; width: 100%; display: -webkit-box; display: flex; -webkit-box-orient: vertical; -webkit-box-direction: normal; flex-direction: column; color: #fff; font-family: var(--ui-font); padding-top: 0.6rem; overflow-x: hidden; box-sizing: border-box; }
+    .ge-card .bb-head { display: -webkit-box; display: flex; -webkit-box-align: center; align-items: center; margin: 0 0 0.55rem; }
+    .ge-card .bb-back { margin-right: 0.7rem; }
+    .ge-card .bb-title { margin: 0; -webkit-box-flex: 1; flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; overflow-wrap: anywhere; }
+    .ge-hud { margin: 0 0 0.5rem; text-align: center; }
+    .ge-prompt { margin: 0; font: 800 1.25rem/1.25 var(--ui-font); color: #ffe9a8; text-shadow: 0 1px 3px rgba(0,0,0,0.7); overflow-wrap: break-word; overflow-wrap: anywhere; }
+    .ge-prompt b { color: #fff; }
+    .ge-progress { margin: 0.25rem 0 0; font: 700 0.95rem/1.3 var(--ui-font); color: #fff7ea; text-shadow: 0 1px 3px rgba(0,0,0,0.7); }
+    .ge-msg { margin: 0.35rem 0 0; min-height: 1.4em; font: 600 1.02rem/1.35 var(--ui-font); color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.75); overflow-wrap: break-word; overflow-wrap: anywhere; }
+    .ge-msg.ok { color: #b8ffd0; }
+    .ge-msg.hint { color: #ffe9a8; }
+    .ge-found { margin: 0.35rem 0 0; font: 700 0.88rem/1.4 var(--ui-font); color: #fff7ea; overflow-wrap: break-word; }
+    .ge-found span { display: inline-block; margin: 0.1rem 0.15rem; padding: 0.08rem 0.45rem; border-radius: 1rem; color: #102010; background: #ffe9a8; }
+    .ge-stage { position: relative; width: 100%; height: 62vh; min-height: 18rem; max-height: 38rem; margin: 0 0 0.55rem; border-radius: 1.1rem; overflow: hidden; background: #02010c; border: 2px solid rgba(255, 233, 168, 0.28); box-shadow: 0 4px 0 rgba(0,0,0,0.35); box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    .ge-wrap { position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; }
+    .ge-wrap canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+    .ge-wrap canvas.dragging { cursor: grabbing; }
+    .ge-cap { position: absolute; left: 0.6rem; right: 0.6rem; bottom: 0.7rem; margin: 0; padding: 0.45rem 0.7rem; border-radius: 0.9rem; background: rgba(8, 16, 32, 0.72); border: 1px solid rgba(255,255,255,0.28); font: 800 1.15rem/1.25 var(--ui-font); color: #fff8e8; text-align: center; text-shadow: 0 1px 3px rgba(0,0,0,0.7); pointer-events: none; }
+    .ge-pin-lab { position: absolute; left: 0; top: 0; padding: 0.15rem 0.5rem; border-radius: 0.7rem; background: #ffe9a8; color: #1d1250; font: 800 0.82rem/1.3 var(--ui-font); white-space: nowrap; pointer-events: none; -webkit-transform: translate(-50%, -130%); transform: translate(-50%, -130%); box-shadow: 0 2px 0 rgba(0,0,0,0.25); }
+    .ge-pin-lab[hidden] { display: none; }
+    .ge-actions { display: -webkit-box; display: flex; -webkit-box-orient: vertical; -webkit-box-direction: normal; flex-direction: column; -webkit-box-align: stretch; align-items: stretch; margin: 0; }
+    .ge-btn { display: block; width: 100%; box-sizing: border-box; margin: 0 0 0.5rem; min-height: 3.1rem; padding: 0.55rem 0.9rem; border-radius: 0.95rem; border: 2px solid rgba(255,255,255,0.35); background: linear-gradient(135deg, #3d7a4a 0%, #185a7a 100%); color: #fff8e8; font: 800 1.12rem/1.2 var(--ui-font); cursor: pointer; box-shadow: 0 3px 0 #14351f; text-align: center; }
+    .ge-btn:last-child { margin-bottom: 0; }
+    .ge-btn:active { -webkit-transform: translateY(2px); transform: translateY(2px); box-shadow: 0 1px 0 #14351f; }
+    .ge-btn.alt { background: rgba(255,255,255,0.12); box-shadow: 0 3px 0 rgba(0,0,0,0.25); }
+    .ge-note { margin: 0.45rem 0 0; font: 600 0.9rem/1.35 var(--ui-font); color: #fff7ea; text-align: center; text-shadow: 0 1px 3px rgba(0,0,0,0.7); overflow-wrap: break-word; overflow-wrap: anywhere; }
+    .ge-fail { margin: 2rem 1rem; text-align: center; font: 600 1.05rem/1.4 var(--ui-font); color: #fff7ea; }
+    #ge-holder { position: absolute; left: -9999px; top: 0; width: 2px; height: 2px; overflow: hidden; }
     .bs-card { background: rgba(20, 12, 52, 0.84); border: 2px solid rgba(141, 255, 166, 0.4); border-radius: 1.3rem; padding: 0.8rem; box-sizing: border-box; overflow: hidden; position: relative; }
     .bs-tag { margin: 0; text-align: center; font: 700 1.05rem/1.3 var(--ui-font); color: #c9ffd6; }
     .bs-sec { margin: 0.2rem 0 0; font: 800 1.05rem/1.2 var(--ui-font); color: #ffe9a8; }
@@ -9514,6 +9548,7 @@
       try { if (avatar && avatar.snd && avatar.snd.on === "animals") sndAnimalFetch(); } catch (e) {}
       cleanMathTables();
       bb3Leave();
+      try { geLeave(); } catch (e) {}
       applyUnlockedBackground();
       const app = document.getElementById("app");
       const muteBtn = document.getElementById("mute");
@@ -9908,6 +9943,7 @@
       if (page === "grammar") { stack.appendChild(grCard()); app.appendChild(stack); return; }
       if (page === "wiz") { stack.appendChild(wzCard()); app.appendChild(stack); return; }
       if (page === "boss") { stack.appendChild(bsCard()); app.appendChild(stack); return; }
+      if (page === "globe") { stack.appendChild(geCard()); app.appendChild(stack); return; }
       if (page === "signin") { stack.appendChild(siCard()); app.appendChild(stack); return; }
       if (page === "leaders") { stack.appendChild(leaderboardCard()); app.appendChild(stack); return; }
       if (page === "pet") { stack.appendChild(petCard()); app.appendChild(stack); return; }
@@ -13061,8 +13097,8 @@
       paintAll();
       return card;
     }
-    const PAGES = ["menu", "beats", "backgrounds", "games", "minigames", "leaders", "closet", "scene", "bricks", "h2h", "sayit", "grammar", "signin", "pet", "hand", "color", "wiz", "boss"];
-    const PAGE_TITLES = { beats: "Beats", backgrounds: "Backgrounds", games: "Fact Challenge", minigames: "Mini Games", leaders: "Leaders", closet: "Avatar", scene: "My Scene", bricks: "Brick by Brick", h2h: "Head to Head", sayit: "Say It", grammar: "Grammar", signin: "Your class", pet: "My Pet", hand: "Handwriting", color: "Color It", wiz: "Book Trivia", boss: "Boss Battle" };
+    const PAGES = ["menu", "beats", "backgrounds", "games", "minigames", "leaders", "closet", "scene", "bricks", "h2h", "sayit", "grammar", "signin", "pet", "hand", "color", "wiz", "boss", "globe"];
+    const PAGE_TITLES = { beats: "Beats", backgrounds: "Backgrounds", games: "Fact Challenge", minigames: "Mini Games", leaders: "Leaders", closet: "Avatar", scene: "My Scene", bricks: "Brick by Brick", h2h: "Head to Head", sayit: "Say It", grammar: "Grammar", signin: "Your class", pet: "My Pet", hand: "Handwriting", color: "Color It", wiz: "Book Trivia", boss: "Boss Battle", globe: "Globe Explorer" };
     let menuSmooth = false;
     function currentPage() {
       const h = (location.hash || "").replace(/^#/, "");
@@ -13888,6 +13924,11 @@
       fcRow.appendChild(el("button", { type: "button", class: "menu-lb home-bs", "aria-label": "Boss Battle", onClick: function () { bsReset(); goPage("boss"); } }, [
         (function () { const i = el("span", { class: "menu-lb-ico", "aria-hidden": "true" }); i.innerHTML = bsSvgIcon(); return i; })(),
         el("span", { class: "hb-label", text: "Boss Battle" }),
+        el("span", { class: "hb-go", "aria-hidden": "true", text: "\u203A" })
+      ]));
+      fcRow.appendChild(el("button", { type: "button", class: "menu-lb home-ge", "aria-label": "Globe Explorer", onClick: function () { geReset(); goPage("globe"); } }, [
+        (function () { const i = el("span", { class: "menu-lb-ico", "aria-hidden": "true" }); i.innerHTML = geSvgIcon(); return i; })(),
+        el("span", { class: "hb-label", text: "Globe Explorer" }),
         el("span", { class: "hb-go", "aria-hidden": "true", text: "\u203A" })
       ]));
       // 3. Leaderboard spans the full row under them
@@ -16039,6 +16080,768 @@
 
     // ===== Brick by Brick 3D shelf: three.js is loaded only when the shelf opens. Flat pictures if WebGL is missing. =====
     const BB3 = { T: null, Orbit: null, loading: null, failed: false, host: null, shelf: null, pop: null };
+    // ===== Globe Explorer (phase 1). Later phases not built: Fly To (plane to
+    // continents / countries / capitals / landmarks), Landmark Hunt, Animal Homes,
+    // Day and Night real sunlight, Mystery Place clues, and Passport stamps.
+    const GE_LATER = ["fly", "landmarks", "animals", "daynight", "mystery", "passport"];
+    const GE_ITEMS = {
+      africa:          { id: 1,  kind: "continent", name: "Africa",          color: "#e6b308", rgb: [230, 179, 8],   hint: "Look for the big continent south of Europe, between the Atlantic and Indian oceans." },
+      antarctica:      { id: 2,  kind: "continent", name: "Antarctica",      color: "#e8f4ff", rgb: [232, 244, 255], hint: "Look all the way at the bottom \u2014 the icy land around the South Pole." },
+      asia:            { id: 3,  kind: "continent", name: "Asia",            color: "#ff6347", rgb: [255, 99, 71],   hint: "It's the biggest continent, east of Europe." },
+      australia:       { id: 4,  kind: "continent", name: "Australia",       color: "#d99114", rgb: [217, 145, 20],  hint: "Look for the island continent in the southern Pacific, near the Indian Ocean." },
+      europe:          { id: 5,  kind: "continent", name: "Europe",          color: "#7c5cff", rgb: [124, 92, 255],  hint: "It's north of Africa and west of Asia." },
+      "north america": { id: 6,  kind: "continent", name: "North America",   color: "#3ddc84", rgb: [61, 220, 132],  hint: "Look north of South America, between the Pacific and Atlantic oceans." },
+      "south america": { id: 7,  kind: "continent", name: "South America",   color: "#ff8c42", rgb: [255, 140, 66],  hint: "Look south of North America \u2014 the continent that comes to a point at the bottom." },
+      pacific:         { id: 8,  kind: "ocean",     name: "Pacific Ocean",   color: "#2ee6d6", rgb: [46, 230, 214],  hint: "It's the biggest ocean, between Asia and the Americas. Hawaii is in it!" },
+      atlantic:        { id: 9,  kind: "ocean",     name: "Atlantic Ocean",  color: "#4d9fff", rgb: [77, 159, 255],  hint: "It's between the Americas and Europe and Africa." },
+      indian:          { id: 10, kind: "ocean",     name: "Indian Ocean",    color: "#3ed0a3", rgb: [62, 208, 163],  hint: "It's between Africa, Asia, and Australia." },
+      arctic:          { id: 11, kind: "ocean",     name: "Arctic Ocean",    color: "#b8e0ff", rgb: [184, 224, 255], hint: "Look at the very top of the globe, around the North Pole." },
+      southern:        { id: 12, kind: "ocean",     name: "Southern Ocean",  color: "#7ec8e3", rgb: [126, 200, 227], hint: "Look at the bottom, around Antarctica." },
+      mediterranean:   { id: 13, kind: "sea",       name: "the Mediterranean Sea", color: "#50608c", rgb: [80, 90, 140] },
+      caribbean:       { id: 14, kind: "sea",       name: "the Caribbean Sea",     color: "#286e96", rgb: [40, 110, 150] },
+      inland:          { id: 15, kind: "sea",       name: "a sea or a lake",       color: "#28506e", rgb: [40, 80, 110] },
+      islands:         { id: 16, kind: "islands",   name: "Pacific islands",       color: "#ffd250", rgb: [255, 210, 80] }
+    };
+    const GE_BY_ID = {};
+    Object.keys(GE_ITEMS).forEach(function (k) { GE_BY_ID[GE_ITEMS[k].id] = GE_ITEMS[k]; GE_ITEMS[k].key = k; });
+    const GE_CONTINENTS = ["africa", "antarctica", "asia", "australia", "europe", "north america", "south america"];
+    const GE_OCEANS = ["pacific", "atlantic", "indian", "arctic", "southern"];
+    const GE_WAIALUA = { lat: 21.5767, lon: -158.1303 };
+    const ge = {
+      view: "hub", found: {}, queue: [], target: "", msg: "", msgKind: "",
+      ready: false, lite: false, reduce: false, flying: false, hawStep: 0,
+      wrap: null, holder: null, renderer: null, scene: null, camera: null,
+      controls: null, earth: null, ball: null, glowMesh: null, glowCanvas: null, glowTex: null,
+      atmo: null, stars: null, pin: null, sun: null, ray: null, T: null,
+      idW: 0, idH: 0, idData: null, raf: 0, spinning: true, pointer: null,
+      needResize: true, status: ""
+    };
+
+    function geSvgIcon() {
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false"><defs><linearGradient id="geHbOg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ec8ff"/><stop offset="0.55" stop-color="#1a6a8c"/><stop offset="1" stop-color="#0b3d5c"/></linearGradient></defs><circle cx="20" cy="20" r="17" fill="url(#geHbOg)"/><path fill="#3d7a4a" d="M8 16c3-4 7-5 11-3 2 1 3 4 2 6-2 3-6 2-8 4-2 1-4 0-5-2 0-2 0-3 0-5z"/><path fill="#c4a574" d="M22 14c3-1 6 0 8 2 1 2 0 4-2 5-3 1-5-1-7-1-1-1-1-5 1-6z"/><path fill="#2f6b3a" d="M14 24c3-1 6 0 8 2 1 2-1 4-3 5-3 1-6 0-8-2-1-2 0-4 3-5z"/><path fill="#d9c198" d="M26 23c2 0 4 1 5 3 0 2-2 3-4 3-2 0-4-1-4-3 0-2 1-3 3-3z"/><circle cx="20" cy="20" r="17" fill="none" stroke="#e8c88a" stroke-width="1.7"/><path fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="0.8" d="M20 3c4 6 4 28 0 34M3 20c6-4 28-4 34 0"/></svg>';
+    }
+    function geShuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+      }
+      return a;
+    }
+    function geLite() {
+      const ua = navigator.userAgent || "";
+      const iOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      let iosVer = 99;
+      const m = ua.match(/OS (\d+)[_\d]*/);
+      if (m) iosVer = parseInt(m[1], 10);
+      if (iOS && /Safari/.test(ua) && !/CriOS|FxiOS/.test(ua) && !m) {
+        const v = ua.match(/Version\/(\d+)/);
+        if (v) iosVer = parseInt(v[1], 10);
+      }
+      return iOS && iosVer <= 15;
+    }
+    function geReduce() {
+      return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    }
+    function geUse4K() {
+      if (ge.lite || ge.reduce) return false;
+      const iPad = /iPad/.test(navigator.userAgent || "") || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      if (iPad) return false;
+      const touch = "ontouchstart" in window;
+      if (touch && Math.min(screen.width, screen.height) < 900) return false;
+      return window.innerWidth >= 1100;
+    }
+    function geEarthSrc() {
+      if (geUse4K()) return "assets/globe/earth-4k.jpg";
+      if (ge.lite) return "assets/globe/earth-1k.jpg";
+      return "assets/globe/earth-2k.jpg";
+    }
+    function geReset() {
+      geDispose();
+      ge.view = "hub"; ge.found = {}; ge.queue = []; ge.target = "";
+      ge.msg = ""; ge.msgKind = ""; ge.flying = false; ge.hawStep = 0;
+      ge.spinning = true; ge.status = "";
+    }
+    function geLeave() {
+      if (state.phase !== "setup" || currentPage() !== "globe") { geDispose(); return; }
+      gePark();
+    }
+    function gePark() {
+      if (!ge.wrap) return;
+      if (!ge.holder) ge.holder = el("div", { id: "ge-holder", "aria-hidden": "true" });
+      if (!ge.holder.parentNode) document.body.appendChild(ge.holder);
+      if (ge.wrap.parentNode !== ge.holder) ge.holder.appendChild(ge.wrap);
+    }
+    function geDispose() {
+      if (ge.raf) { try { cancelAnimationFrame(ge.raf); } catch (e) {} ge.raf = 0; }
+      window.removeEventListener("resize", geOnResize);
+      document.removeEventListener("visibilitychange", geOnVis);
+      if (ge.controls) { try { ge.controls.dispose(); } catch (e) {} ge.controls = null; }
+      if (ge.renderer) {
+        try { ge.renderer.dispose(); } catch (e) {}
+        try { if (ge.renderer.forceContextLoss) ge.renderer.forceContextLoss(); } catch (e) {}
+        ge.renderer = null;
+      }
+      if (ge.wrap && ge.wrap.parentNode) ge.wrap.parentNode.removeChild(ge.wrap);
+      if (ge.holder && ge.holder.parentNode) ge.holder.parentNode.removeChild(ge.holder);
+      ge.wrap = null; ge.holder = null; ge.scene = null; ge.camera = null;
+      ge.earth = null; ge.ball = null; ge.glowMesh = null; ge.glowCanvas = null; ge.glowTex = null;
+      ge.atmo = null; ge.stars = null; ge.pin = null; ge.sun = null; ge.ray = null;
+      ge.T = null; ge.ready = false; ge.idData = null;
+    }
+    function geOnResize() { ge.needResize = true; }
+    function geOnVis() {
+      if (document.hidden) {
+        if (ge.raf) { cancelAnimationFrame(ge.raf); ge.raf = 0; }
+      } else if (ge.renderer && currentPage() === "globe" && !ge.raf) {
+        ge.raf = requestAnimationFrame(geLoop);
+      }
+    }
+
+    function geReward() {
+      coinSet(coinGet() + 2);
+      try { coinPillUpdate(); } catch (e) {}
+      setTimeout(function () {
+        coinDrop(true);
+        const t = document.querySelector("#coin-drop .coin-plus");
+        if (t) t.textContent = "+2";
+      }, 200);
+      lbPoint(true, "Globe Explorer");
+    }
+
+    function geToHub() {
+      ge.view = "hub"; ge.flying = false; ge.msg = ""; ge.msgKind = "";
+      ge.spinning = !ge.reduce; ge.hawStep = 0;
+      if (ge.pin) ge.pin.visible = false;
+      const lab = document.getElementById("ge-pin-lab");
+      if (lab) lab.hidden = true;
+      geSetCap("", false);
+      if (ge.controls) { ge.controls.enabled = true; ge.controls.minDistance = 1.35; ge.controls.maxDistance = 6; }
+      geLookAt(20, -157, 3.15, false);
+      render();
+    }
+    function geBack() {
+      if (ge.view !== "hub") { geToHub(); return; }
+      geReset();
+      goPage("menu");
+    }
+
+    function geStartContinents() {
+      ge.view = "continents"; ge.found = {}; ge.queue = geShuffle(GE_CONTINENTS);
+      ge.target = ge.queue[0]; ge.msg = "Spin the globe and tap " + GE_ITEMS[ge.target].name + ".";
+      ge.msgKind = ""; ge.spinning = !ge.reduce;
+      gePaintGlow();
+      render();
+    }
+    function geStartOceans() {
+      ge.view = "oceans"; ge.found = {}; ge.queue = geShuffle(GE_OCEANS);
+      ge.target = ge.queue[0]; ge.msg = "Spin the globe and tap the " + GE_ITEMS[ge.target].name + ".";
+      ge.msgKind = ""; ge.spinning = !ge.reduce;
+      gePaintGlow();
+      render();
+    }
+    function geStartHawaii() {
+      ge.view = "hawaii"; ge.flying = true; ge.hawStep = 0; ge.spinning = false;
+      ge.msg = ""; ge.msgKind = "";
+      render();
+      geFlySequence();
+    }
+
+    function geNextTarget() {
+      const list = ge.view === "oceans" ? GE_OCEANS : GE_CONTINENTS;
+      const left = [];
+      list.forEach(function (k) { if (!ge.found[k]) left.push(k); });
+      if (!left.length) { ge.target = ""; return false; }
+      ge.queue = geShuffle(left);
+      ge.target = ge.queue[0];
+      return true;
+    }
+
+    function geNameOfTap(item) {
+      if (!item) return "that spot";
+      if (item.kind === "ocean") return "the " + item.name;
+      if (item.kind === "sea") return item.name;
+      if (item.kind === "islands") return "the Hawaiian Islands, in the Pacific Ocean";
+      return item.name;
+    }
+
+    function geOnTapId(id) {
+      if (ge.flying || ge.view === "hub" || ge.view === "hawaii") return;
+      if (ge.view !== "continents" && ge.view !== "oceans") return;
+      if (!ge.target) return;
+      const item = GE_BY_ID[id];
+      const want = GE_ITEMS[ge.target];
+      if (!item) {
+        ge.msg = "Try tapping a little closer to land or an ocean. " + want.hint;
+        ge.msgKind = "hint";
+        gePaintHud();
+        return;
+      }
+      if (ge.found[item.key]) {
+        ge.msg = "You already found " + item.name + ". " + (want ? "Now look for " + want.name + "." : "");
+        ge.msgKind = "hint";
+        gePaintHud();
+        return;
+      }
+      const ok = item.key === ge.target;
+      if (ok) {
+        ge.found[item.key] = 1;
+        geReward();
+        try { playTone(true); } catch (e) {}
+        gePaintGlow();
+        if (geNextTarget()) {
+          ge.msg = "Yes! That's " + item.name + ". Now find " + GE_ITEMS[ge.target].name + ".";
+          ge.msgKind = "ok";
+          say("Yes! That's " + item.name + ".");
+        } else {
+          ge.target = "";
+          ge.msg = ge.view === "oceans" ? "You found all 5 oceans!" : "You found all 7 continents!";
+          ge.msgKind = "ok";
+          say(ge.msg);
+          try { if (typeof bbSound === "function") bbSound("win"); } catch (e) {}
+        }
+        gePaintHud();
+        return;
+      }
+      try { playTone(false); } catch (e) {}
+      let hint;
+      if (ge.view === "continents") {
+        if (item.kind === "islands") hint = "Hawaii is in the Pacific Ocean, in a region called Oceania. " + want.hint;
+        else if (item.kind === "ocean" || item.kind === "sea") hint = "That's " + geNameOfTap(item) + ". " + want.name + " is land. " + want.hint;
+        else hint = "Not quite. That's " + item.name + ". " + want.hint;
+      } else {
+        if (item.kind === "sea") hint = "That's " + item.name + " \u2014 not one of the five oceans. " + want.hint;
+        else if (item.kind === "islands") hint = "Those islands sit in the Pacific Ocean. " + want.hint;
+        else if (item.kind === "continent") hint = "That's " + item.name + ", which is land. " + want.hint;
+        else hint = "Not quite. That's the " + item.name + ". " + want.hint;
+      }
+      ge.msg = hint;
+      ge.msgKind = "hint";
+      say(hint);
+      gePaintHud();
+    }
+
+    function gePaintHud() {
+      const prompt = document.getElementById("ge-prompt");
+      const progress = document.getElementById("ge-progress");
+      const msg = document.getElementById("ge-msg");
+      const found = document.getElementById("ge-found");
+      const actions = document.getElementById("ge-actions");
+      const cap = document.getElementById("ge-cap");
+      if (!prompt) { render(); return; }
+      let list = [], total = 0, label = "";
+      if (ge.view === "continents") { list = GE_CONTINENTS; total = 7; label = "Continents"; }
+      if (ge.view === "oceans") { list = GE_OCEANS; total = 5; label = "Oceans"; }
+      const n = Object.keys(ge.found).length;
+      if (ge.view === "hub") {
+        prompt.textContent = "Explore planet Earth!";
+        progress.textContent = "";
+        msg.textContent = "";
+        msg.className = "ge-msg";
+        found.innerHTML = "";
+        if (cap) cap.hidden = true;
+      } else if (ge.view === "hawaii") {
+        prompt.textContent = "Hawaii Zoom";
+        progress.textContent = "";
+        msg.textContent = ge.msg;
+        msg.className = "ge-msg" + (ge.msgKind ? " " + ge.msgKind : "");
+        found.innerHTML = "";
+      } else if (!ge.target && n >= total) {
+        prompt.textContent = ge.msg;
+        progress.textContent = label + ": " + n + " / " + total;
+        msg.textContent = "Nice exploring!";
+        msg.className = "ge-msg ok";
+        geFillFound(found, list);
+      } else {
+        const w = GE_ITEMS[ge.target];
+        prompt.innerHTML = "Find: <b>" + (w ? w.name : "") + "</b>";
+        progress.textContent = label + ": " + n + " / " + total;
+        msg.textContent = ge.msg || "";
+        msg.className = "ge-msg" + (ge.msgKind ? " " + ge.msgKind : "");
+        geFillFound(found, list);
+      }
+      if (actions) geFillActions(actions);
+    }
+    function geFillFound(host, list) {
+      host.innerHTML = "";
+      list.forEach(function (k) {
+        if (!ge.found[k]) return;
+        const it = GE_ITEMS[k];
+        const s = el("span", { text: it.name });
+        s.style.background = it.color;
+        s.style.color = (k === "antarctica" || k === "arctic") ? "#1d1250" : "#102010";
+        host.appendChild(s);
+      });
+    }
+    function geFillActions(host) {
+      host.innerHTML = "";
+      if (ge.view === "hub") {
+        host.appendChild(el("button", { type: "button", class: "ge-btn", text: "Continent Quest", onClick: geStartContinents }));
+        host.appendChild(el("button", { type: "button", class: "ge-btn", text: "Ocean Explorer", onClick: geStartOceans }));
+        host.appendChild(el("button", { type: "button", class: "ge-btn alt", text: "Hawaii Zoom", onClick: geStartHawaii }));
+        return;
+      }
+      if (ge.view === "continents" && !ge.target && Object.keys(ge.found).length >= 7) {
+        host.appendChild(el("button", { type: "button", class: "ge-btn", text: "Play again", onClick: geStartContinents }));
+        host.appendChild(el("button", { type: "button", class: "ge-btn alt", text: "Back to globe", onClick: geToHub }));
+        return;
+      }
+      if (ge.view === "oceans" && !ge.target && Object.keys(ge.found).length >= 5) {
+        host.appendChild(el("button", { type: "button", class: "ge-btn", text: "Play again", onClick: geStartOceans }));
+        host.appendChild(el("button", { type: "button", class: "ge-btn alt", text: "Back to globe", onClick: geToHub }));
+        return;
+      }
+      if (ge.view === "hawaii" && !ge.flying) {
+        host.appendChild(el("button", { type: "button", class: "ge-btn", text: "Fly again", onClick: geStartHawaii }));
+        host.appendChild(el("button", { type: "button", class: "ge-btn alt", text: "Back to globe", onClick: geToHub }));
+      }
+    }
+
+    function geCard() {
+      const card = el("div", { class: "bb-card ge-card" });
+      card.appendChild(el("div", { class: "bb-head" }, [
+        el("button", { type: "button", class: "bb-back", text: "\u2039 Back", onClick: geBack }),
+        el("h2", { class: "bb-title", text: "Globe Explorer" })
+      ]));
+      const hud = el("div", { class: "ge-hud" });
+      hud.appendChild(el("p", { class: "ge-prompt", id: "ge-prompt", text: "Explore planet Earth!" }));
+      hud.appendChild(el("p", { class: "ge-progress", id: "ge-progress", text: "" }));
+      hud.appendChild(el("p", { class: "ge-msg", id: "ge-msg", role: "status", text: "" }));
+      hud.appendChild(el("div", { class: "ge-found", id: "ge-found" }));
+      card.appendChild(hud);
+      const stage = el("div", { class: "ge-stage", id: "ge-stage" });
+      if (!ge.wrap) ge.wrap = el("div", { class: "ge-wrap" });
+      stage.appendChild(ge.wrap);
+      stage.appendChild(el("div", { class: "ge-pin-lab", id: "ge-pin-lab", hidden: true, text: "You are here" }));
+      stage.appendChild(el("p", { class: "ge-cap", id: "ge-cap", hidden: true, text: "" }));
+      card.appendChild(stage);
+      card.appendChild(el("div", { class: "ge-actions", id: "ge-actions" }));
+      card.appendChild(el("p", { class: "ge-note", text: "Drag to spin \u00B7 pinch or scroll to zoom \u00B7 tap to choose" }));
+      setTimeout(function () { gePaintHud(); geEnsure(); }, 0);
+      return card;
+    }
+
+    function geEnsure() {
+      const stage = document.getElementById("ge-stage");
+      if (!stage) return;
+      if (ge.wrap && ge.wrap.parentNode !== stage) stage.appendChild(ge.wrap);
+      if (ge.ready && ge.renderer) { ge.needResize = true; if (!ge.raf) ge.raf = requestAnimationFrame(geLoop); return; }
+      if (ge.status === "loading") return;
+      ge.lite = geLite();
+      ge.reduce = geReduce();
+      ge.spinning = !ge.reduce;
+      if (typeof bb3HasGL === "function" && !bb3HasGL()) {
+        ge.wrap.innerHTML = "";
+        ge.wrap.appendChild(el("p", { class: "ge-fail", text: "This globe needs WebGL, which this device doesn\u2019t support. Try another iPad or computer." }));
+        return;
+      }
+      ge.status = "loading";
+      ge.wrap.appendChild(el("p", { class: "ge-fail", text: "Spinning up the globe\u2026" }));
+      bb3Load().then(function (pack) {
+        return geBuild(pack);
+      }).then(function () {
+        ge.status = "ready";
+        ge.ready = true;
+      }).catch(function (err) {
+        ge.status = "fail";
+        console.error(err);
+        ge.wrap.innerHTML = "";
+        ge.wrap.appendChild(el("p", { class: "ge-fail", text: "The globe couldn\u2019t load. Check your connection and try again." }));
+      });
+    }
+
+    function geLoadImage(src) {
+      return new Promise(function (resolve, reject) {
+        const im = new Image();
+        im.onload = function () { resolve(im); };
+        im.onerror = function () { reject(new Error("img " + src)); };
+        im.src = src;
+      });
+    }
+
+    function geBuild(pack) {
+      const T = pack.T, Orbit = pack.Orbit;
+      ge.T = T;
+      const wrap = ge.wrap;
+      wrap.innerHTML = "";
+      const canvas = document.createElement("canvas");
+      wrap.appendChild(canvas);
+      const lite = ge.lite;
+      const renderer = new T.WebGLRenderer({
+        canvas: canvas,
+        antialias: !lite,
+        alpha: false,
+        powerPreference: lite ? "low-power" : "default"
+      });
+      if (T.SRGBColorSpace && renderer.outputColorSpace !== undefined) renderer.outputColorSpace = T.SRGBColorSpace;
+      else if (T.sRGBEncoding && renderer.outputEncoding !== undefined) renderer.outputEncoding = T.sRGBEncoding;
+      renderer.setClearColor(0x02010c, 1);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lite ? 1 : 2));
+      ge.renderer = renderer;
+      const scene = new T.Scene();
+      ge.scene = scene;
+      const camera = new T.PerspectiveCamera(42, 1, 0.008, 40);
+      ge.camera = camera;
+      const controls = new Orbit(camera, canvas);
+      controls.enablePan = false;
+      controls.enableDamping = !lite && !ge.reduce;
+      controls.dampingFactor = 0.08;
+      controls.rotateSpeed = 0.55;
+      controls.zoomSpeed = 0.9;
+      controls.minDistance = 1.35;
+      controls.maxDistance = 6;
+      controls.minPolarAngle = 0.05;
+      controls.maxPolarAngle = Math.PI - 0.05;
+      ge.controls = controls;
+
+      scene.add(new T.AmbientLight(0x6a7a90, lite ? 1.15 : 0.62));
+      const sun = new T.DirectionalLight(0xfff4e0, lite ? 0.85 : 1.15);
+      sun.position.set(-2.2, 1.1, 1.8);
+      scene.add(sun);
+      ge.sun = sun;
+      if (!lite) {
+        const fill = new T.DirectionalLight(0x88aacc, 0.22);
+        fill.position.set(2, -0.4, -1.5);
+        scene.add(fill);
+      }
+
+      geMakeStars(T, scene, lite);
+
+      return Promise.all([geLoadImage(geEarthSrc()), geLoadImage("assets/globe/id-map.png")]).then(function (ims) {
+        const earthIm = ims[0], idIm = ims[1];
+        const map = new T.Texture(earthIm);
+        map.needsUpdate = true;
+        if (T.SRGBColorSpace) map.colorSpace = T.SRGBColorSpace;
+        else if (T.sRGBEncoding) map.encoding = T.sRGBEncoding;
+        map.anisotropy = lite ? 1 : Math.min(8, renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 4);
+        map.minFilter = T.LinearFilter;
+        map.magFilter = T.LinearFilter;
+        map.generateMipmaps = !lite;
+
+        const segs = lite ? 48 : 80;
+        const globeMat = lite
+          ? new T.MeshLambertMaterial({ map: map })
+          : new T.MeshPhongMaterial({ map: map, shininess: 8, specular: 0x223344 });
+        const ball = new T.Group();
+        scene.add(ball);
+        ge.ball = ball;
+        const earth = new T.Mesh(new T.SphereGeometry(1, segs, Math.round(segs / 2)), globeMat);
+        ball.add(earth);
+        ge.earth = earth;
+
+        // ID lookup (CPU) + glow overlay
+        const idC = document.createElement("canvas");
+        idC.width = idIm.naturalWidth || idIm.width;
+        idC.height = idIm.naturalHeight || idIm.height;
+        const idX = idC.getContext("2d");
+        idX.drawImage(idIm, 0, 0);
+        ge.idW = idC.width; ge.idH = idC.height;
+        ge.idData = idX.getImageData(0, 0, ge.idW, ge.idH).data;
+
+        const glowC = document.createElement("canvas");
+        glowC.width = ge.idW; glowC.height = ge.idH;
+        ge.glowCanvas = glowC;
+        const glowTex = new T.Texture(glowC);
+        glowTex.needsUpdate = true;
+        glowTex.minFilter = T.LinearFilter;
+        glowTex.magFilter = T.LinearFilter;
+        glowTex.generateMipmaps = false;
+        if (T.NoColorSpace) glowTex.colorSpace = T.NoColorSpace;
+        ge.glowTex = glowTex;
+        const glowMat = new T.MeshBasicMaterial({
+          map: glowTex, transparent: true, opacity: 0.72, depthWrite: false,
+          blending: T.AdditiveBlending, side: T.FrontSide
+        });
+        const glowMesh = new T.Mesh(new T.SphereGeometry(1.004, segs, Math.round(segs / 2)), glowMat);
+        glowMesh.visible = false;
+        ball.add(glowMesh);
+        ge.glowMesh = glowMesh;
+        gePaintGlow();
+
+        if (!lite) geMakeAtmosphere(T, scene);
+
+        ge.pin = geMakePin(T);
+        ge.pin.visible = false;
+        ball.add(ge.pin);
+
+        ge.ray = new T.Raycaster();
+        geBindPointer(canvas);
+        geLookAt(20, -157, 3.15, true);
+        ge.needResize = true;
+        window.addEventListener("resize", geOnResize);
+        document.addEventListener("visibilitychange", geOnVis);
+        if (!ge.raf) ge.raf = requestAnimationFrame(geLoop);
+      });
+    }
+
+    function geMakeStars(T, scene, lite) {
+      const n = lite ? 180 : 700;
+      const pos = new Float32Array(n * 3);
+      for (let i = 0; i < n; i++) {
+        const u = Math.random(), v = Math.random();
+        const th = u * Math.PI * 2, ph = Math.acos(2 * v - 1), r = 16 + Math.random() * 8;
+        pos[i * 3] = r * Math.sin(ph) * Math.cos(th);
+        pos[i * 3 + 1] = r * Math.cos(ph);
+        pos[i * 3 + 2] = r * Math.sin(ph) * Math.sin(th);
+      }
+      const g = new T.BufferGeometry();
+      g.setAttribute("position", new T.BufferAttribute(pos, 3));
+      const m = new T.PointsMaterial({ color: 0xe8f0ff, size: lite ? 0.06 : 0.045, sizeAttenuation: true, transparent: true, opacity: 0.9 });
+      const pts = new T.Points(g, m);
+      scene.add(pts);
+      ge.stars = pts;
+    }
+    function geMakeAtmosphere(T, scene) {
+      const mat = new T.ShaderMaterial({
+        vertexShader: "varying vec3 vN; varying vec3 vW; void main(){ vN = normalize(normalMatrix * normal); vec4 p = modelViewMatrix * vec4(position,1.0); vW = normalize(-p.xyz); gl_Position = projectionMatrix * p; }",
+        fragmentShader: "varying vec3 vN; varying vec3 vW; void main(){ float f = pow(1.0 - abs(dot(normalize(vN), normalize(vW))), 2.15); gl_FragColor = vec4(0.35, 0.7, 1.0, f * 0.78); }",
+        blending: T.AdditiveBlending, transparent: true, depthWrite: false, side: T.BackSide
+      });
+      const mesh = new T.Mesh(new T.SphereGeometry(1.06, 64, 40), mat);
+      if (ge.ball) ge.ball.add(mesh); else scene.add(mesh);
+      ge.atmo = mesh;
+    }
+    function geMakePin(T) {
+      const g = new T.Group();
+      const stick = new T.Mesh(new T.ConeGeometry(0.004, 0.02, 10), new T.MeshBasicMaterial({ color: 0xffe9a8 }));
+      stick.position.y = 0.01;
+      const head = new T.Mesh(new T.SphereGeometry(0.006, 12, 10), new T.MeshBasicMaterial({ color: 0xff5a4a }));
+      head.position.y = 0.022;
+      g.add(stick); g.add(head);
+      return g;
+    }
+
+    function geLatLonToVec(lat, lon, r) {
+      const T = ge.T, R = r == null ? 1 : r;
+      const phi = (90 - lat) * Math.PI / 180;
+      const theta = (lon + 180) * Math.PI / 180;
+      return new T.Vector3(-R * Math.cos(theta) * Math.sin(phi), R * Math.cos(phi), R * Math.sin(theta) * Math.sin(phi));
+    }
+    function geLatLonToWorld(lat, lon, r) {
+      const v = geLatLonToVec(lat, lon, r);
+      if (ge.ball) { ge.ball.updateMatrixWorld(); v.applyMatrix4(ge.ball.matrixWorld); }
+      return v;
+    }
+    function geUvToLatLon(u, v) { return { lat: 90 - v * 180, lon: u * 360 - 180 }; }
+    function geIdAtUv(u, v) {
+      if (!ge.idData) return 0;
+      let x = Math.round(u * ge.idW);
+      const y = Math.max(0, Math.min(ge.idH - 1, Math.round(v * ge.idH)));
+      x = ((x % ge.idW) + ge.idW) % ge.idW;
+      let id = ge.idData[(y * ge.idW + x) * 4];
+      if (id) return id;
+      const rad = 3;
+      for (let d = 1; d <= rad; d++) {
+        for (let dy = -d; dy <= d; dy++) {
+          for (let dx = -d; dx <= d; dx++) {
+            const yy = y + dy, xx = ((x + dx) % ge.idW + ge.idW) % ge.idW;
+            if (yy < 0 || yy >= ge.idH) continue;
+            id = ge.idData[(yy * ge.idW + xx) * 4];
+            if (id) return id;
+          }
+        }
+      }
+      return 0;
+    }
+    function geLookAt(lat, lon, dist, instant) {
+      if (!ge.camera || !ge.controls) return;
+      const pos = geLatLonToWorld(lat, lon, dist);
+      ge.controls.target.set(0, 0, 0);
+      if (instant) {
+        ge.camera.position.copy(pos);
+        ge.controls.update();
+        return;
+      }
+      geFlyTo({ lat: lat, lon: lon, dist: dist, targetR: 0 }, 900);
+    }
+
+    function gePaintGlow() {
+      if (!ge.glowCanvas || !ge.idData) return;
+      const ctx = ge.glowCanvas.getContext("2d");
+      const w = ge.idW, h = ge.idH;
+      const img = ctx.createImageData(w, h);
+      const src = ge.idData, dst = img.data;
+      let any = false;
+      for (let i = 0; i < src.length; i += 4) {
+        const rec = GE_BY_ID[src[i]];
+        if (!rec || !ge.found[rec.key]) continue;
+        any = true;
+        dst[i] = rec.rgb[0]; dst[i + 1] = rec.rgb[1]; dst[i + 2] = rec.rgb[2];
+        dst[i + 3] = rec.kind === "ocean" ? 200 : 210;
+      }
+      ctx.putImageData(img, 0, 0);
+      if (ge.glowTex) ge.glowTex.needsUpdate = true;
+      if (ge.glowMesh) ge.glowMesh.visible = any;
+    }
+
+    function geBindPointer(canvas) {
+      ge.pointer = { x: 0, y: 0, t: 0, down: false, moved: false };
+      function down(x, y) {
+        ge.pointer.x = x; ge.pointer.y = y; ge.pointer.t = Date.now(); ge.pointer.down = true; ge.pointer.moved = false;
+        canvas.className = "dragging";
+        ge.spinning = false;
+      }
+      function move(x, y) {
+        if (!ge.pointer.down) return;
+        if (Math.abs(x - ge.pointer.x) > 8 || Math.abs(y - ge.pointer.y) > 8) ge.pointer.moved = true;
+      }
+      function up(x, y, ev) {
+        canvas.className = "";
+        if (!ge.pointer.down) return;
+        ge.pointer.down = false;
+        const dt = Date.now() - ge.pointer.t;
+        const tap = !ge.pointer.moved && dt < 450 && Math.abs(x - ge.pointer.x) <= 8 && Math.abs(y - ge.pointer.y) <= 8;
+        if (!ge.reduce) ge.spinning = ge.view !== "hawaii";
+        if (tap) gePick(x, y);
+      }
+      canvas.addEventListener("pointerdown", function (e) { down(e.clientX, e.clientY); }, { passive: true });
+      canvas.addEventListener("pointermove", function (e) { move(e.clientX, e.clientY); }, { passive: true });
+      canvas.addEventListener("pointerup", function (e) { up(e.clientX, e.clientY, e); });
+      canvas.addEventListener("pointercancel", function () { ge.pointer.down = false; canvas.className = ""; });
+      canvas.addEventListener("touchstart", function (e) {
+        if (window.PointerEvent) return;
+        if (e.changedTouches && e.changedTouches[0]) down(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+      }, { passive: true });
+      canvas.addEventListener("touchend", function (e) {
+        if (window.PointerEvent) return;
+        const t = e.changedTouches && e.changedTouches[0];
+        if (t) up(t.clientX, t.clientY, e);
+      });
+      canvas.addEventListener("mousedown", function (e) { if (window.PointerEvent) return; down(e.clientX, e.clientY); });
+      window.addEventListener("mouseup", function (e) { if (window.PointerEvent) return; up(e.clientX, e.clientY, e); });
+    }
+
+    function gePick(clientX, clientY) {
+      if (!ge.ready || !ge.camera || !ge.earth || ge.flying) return;
+      const rect = ge.renderer.domElement.getBoundingClientRect();
+      const x = ((clientX - rect.left) / rect.width) * 2 - 1;
+      const y = -((clientY - rect.top) / rect.height) * 2 + 1;
+      ge.ray.setFromCamera({ x: x, y: y }, ge.camera);
+      const hits = ge.ray.intersectObject(ge.earth);
+      if (!hits.length) return;
+      const uv = hits[0].uv;
+      if (!uv) return;
+      const id = geIdAtUv(uv.x, uv.y);
+      geOnTapId(id);
+    }
+    function geTapLatLon(lat, lon) {
+      const u = (lon + 180) / 360, v = (90 - lat) / 180;
+      geOnTapId(geIdAtUv(u, v));
+    }
+
+    function geResize() {
+      if (!ge.renderer || !ge.camera || !ge.wrap) return;
+      const w = Math.max(1, ge.wrap.clientWidth), h = Math.max(1, ge.wrap.clientHeight);
+      ge.camera.aspect = w / h;
+      ge.camera.updateProjectionMatrix();
+      ge.renderer.setSize(w, h, false);
+      ge.needResize = false;
+    }
+    function geLoop() {
+      ge.raf = requestAnimationFrame(geLoop);
+      if (ge.needResize) geResize();
+      if (ge.spinning && ge.ball && !ge.pointer.down && !ge.flying && !ge.reduce) {
+        ge.ball.rotation.y += 0.0009;
+      }
+      if (ge.glowMesh && ge.glowMesh.visible && ge.view === "oceans" && !ge.reduce) {
+        ge.glowMesh.material.opacity = 0.5 + 0.28 * Math.sin(Date.now() / 400);
+      } else if (ge.glowMesh) {
+        ge.glowMesh.material.opacity = 0.72;
+      }
+      if (ge.controls && !ge.flying) ge.controls.update();
+      if (ge.atmo && ge.camera) ge.atmo.visible = ge.camera.position.length() > 1.35;
+      if (ge.renderer && ge.scene && ge.camera) ge.renderer.render(ge.scene, ge.camera);
+      geUpdatePinLabel();
+    }
+    function geUpdatePinLabel() {
+      const lab = document.getElementById("ge-pin-lab");
+      if (!lab || !ge.pin || !ge.pin.visible || !ge.camera) { if (lab) lab.hidden = true; return; }
+      const T = ge.T;
+      const v = new T.Vector3();
+      ge.pin.getWorldPosition(v);
+      v.project(ge.camera);
+      if (v.z > 1) { lab.hidden = true; return; }
+      const wrap = ge.wrap.getBoundingClientRect();
+      const stage = document.getElementById("ge-stage").getBoundingClientRect();
+      lab.style.left = ((v.x * 0.5 + 0.5) * wrap.width + (wrap.left - stage.left)) + "px";
+      lab.style.top = ((-v.y * 0.5 + 0.5) * wrap.height + (wrap.top - stage.top)) + "px";
+      lab.hidden = false;
+    }
+
+    function geSetCap(text, show) {
+      const cap = document.getElementById("ge-cap");
+      if (!cap) return;
+      cap.textContent = text || "";
+      cap.hidden = !show;
+    }
+    function gePlacePin(lat, lon) {
+      if (!ge.pin) return;
+      const p = geLatLonToVec(lat, lon, 1.01);
+      ge.pin.position.copy(p);
+      ge.pin.lookAt(0, 0, 0);
+      ge.pin.rotateX(Math.PI);
+      ge.pin.visible = true;
+    }
+    function geFlyTo(goal, ms, done) {
+      if (!ge.camera || !ge.controls) { if (done) done(); return; }
+      const startPos = ge.camera.position.clone();
+      const startT = ge.controls.target.clone();
+      const endPos = geLatLonToWorld(goal.lat, goal.lon, goal.dist);
+      const endT = goal.targetR ? geLatLonToWorld(goal.lat, goal.lon, goal.targetR) : new ge.T.Vector3(0, 0, 0);
+      if (ge.reduce || !ms) {
+        ge.camera.position.copy(endPos);
+        ge.controls.target.copy(endT);
+        ge.controls.update();
+        if (done) done();
+        return;
+      }
+      ge.flying = true;
+      if (ge.controls) ge.controls.enabled = false;
+      const t0 = Date.now();
+      function step() {
+        const u = Math.min(1, (Date.now() - t0) / ms);
+        const e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+        ge.camera.position.lerpVectors(startPos, endPos, e);
+        ge.controls.target.lerpVectors(startT, endT, e);
+        ge.controls.update();
+        if (u < 1) requestAnimationFrame(step);
+        else { if (done) done(); }
+      }
+      requestAnimationFrame(step);
+    }
+    function geFlySequence() {
+      if (!ge.ready) {
+        setTimeout(function () { if (currentPage() === "globe" && ge.view === "hawaii") geFlySequence(); }, 200);
+        return;
+      }
+      const steps = [
+        { cap: "Leaving Earth orbit\u2026", lat: 15, lon: -157, dist: 3.0, targetR: 0, ms: 800 },
+        { cap: "Hawaii", lat: 20.8, lon: -157.2, dist: 1.55, targetR: 0.7, ms: 1700 },
+        { cap: "Oahu", lat: 21.48, lon: -157.98, dist: 1.32, targetR: 0.92, ms: 1300 },
+        { cap: "Waialua \u2014 You are here!", lat: GE_WAIALUA.lat, lon: GE_WAIALUA.lon, dist: 1.24, targetR: 0.98, ms: 1100, pin: true }
+      ];
+      ge.hawStep = 0;
+      if (ge.pin) ge.pin.visible = false;
+      if (ge.controls) { ge.controls.minDistance = 0.02; ge.controls.maxDistance = 6; }
+      function run(i) {
+        if (currentPage() !== "globe" || ge.view !== "hawaii") return;
+        ge.hawStep = i + 1;
+        const s = steps[i];
+        geSetCap(s.cap, true);
+        ge.msg = s.cap; ge.msgKind = "ok"; gePaintHud();
+        geFlyTo(s, s.ms, function () {
+          if (s.pin) {
+            gePlacePin(s.lat, s.lon);
+            if (ge.controls) { ge.controls.enabled = true; }
+            ge.flying = false;
+            say("You are here. Waialua, on the island of Oahu, in Hawaii.");
+            gePaintHud();
+            return;
+          }
+          setTimeout(function () { run(i + 1); }, ge.reduce ? 80 : 450);
+        });
+      }
+      run(0);
+    }
     function bb3Url(f) { try { return new URL("assets/vendor/three/" + f, document.baseURI).href; } catch (e) { return "assets/vendor/three/" + f; } }
     function bb3HasGL() {
       try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); } catch (e) { return false; }
