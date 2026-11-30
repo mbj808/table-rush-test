@@ -18983,32 +18983,37 @@
       return false;
     }
     function streakBanner() {
-      const step = BEAT_UNLOCK_STEP;
-      const into = state.streak % step;
-      const remain = into === 0 ? step : step - into;
-      const moreUnlocks = beatsRemainLocked();
+      const bonusStep = AV_PRIZE_EVERY;
+      const beatStep = BEAT_UNLOCK_STEP;
+      const bonusInto = state.streak % bonusStep;
+      const bonusRemain = bonusInto === 0 ? bonusStep : bonusStep - bonusInto;
+      const beatInto = state.streak % beatStep;
+      const beatRemain = beatInto === 0 ? beatStep : beatStep - beatInto;
+      const moreUnlocks = !isKq() && beatsRemainLocked();
+      // Count to the next +2 bonus (every 5). In the second half of a 10-streak,
+      // the next beat is just as close, so switch to that countdown instead.
+      const towardBeat = moreUnlocks && beatRemain <= bonusRemain;
+      const step = towardBeat ? beatStep : bonusStep;
+      const into = towardBeat ? beatInto : bonusInto;
+      const remain = towardBeat ? beatRemain : bonusRemain;
+      const next = towardBeat
+        ? (remain === 1 ? "1 more for a new beat" : remain + " more for a new beat")
+        : (remain === 1 ? "1 more for 2 bonus coins" : remain + " more for 2 bonus coins");
       const banner = el("div", { class: "streak-banner" });
       banner.setAttribute("aria-live", "polite");
       banner.setAttribute("aria-atomic", "true");
       banner.appendChild(el("p", { class: "streak-count" + (state.streakReset && !state.streak ? " reset" : ""), text: "Streak " + state.streak + (state.streakReset && !state.streak ? " \u00B7 start again!" : "") }));
-      if (isKq()) {
-        banner.appendChild(el("p", { class: "streak-next soft", text: "Practice game \u00B7 no beats here" }));
-      } else if (moreUnlocks) {
-        const next = remain === 1 ? "1 more for a coin" : remain + " more for a coin";
-        banner.appendChild(el("p", { class: "streak-next", text: next }));
-        const meter = el("div", { class: "streak-meter" });
-        meter.setAttribute("role", "progressbar");
-        meter.setAttribute("aria-valuemin", "0");
-        meter.setAttribute("aria-valuemax", String(step));
-        meter.setAttribute("aria-valuenow", String(into));
-        meter.setAttribute("aria-label", next);
-        const fill = el("span");
-        fill.style.width = ((into / step) * 100) + "%";
-        meter.appendChild(fill);
-        banner.appendChild(meter);
-      } else {
-        banner.appendChild(el("p", { class: "streak-next soft", text: "All beats unlocked" }));
-      }
+      banner.appendChild(el("p", { class: "streak-next", text: next }));
+      const meter = el("div", { class: "streak-meter" });
+      meter.setAttribute("role", "progressbar");
+      meter.setAttribute("aria-valuemin", "0");
+      meter.setAttribute("aria-valuemax", String(step));
+      meter.setAttribute("aria-valuenow", String(into));
+      meter.setAttribute("aria-label", next);
+      const fill = el("span");
+      fill.style.width = ((into / step) * 100) + "%";
+      meter.appendChild(fill);
+      banner.appendChild(meter);
       return banner;
     }
     function syncPlayPages() {
