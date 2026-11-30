@@ -11522,8 +11522,7 @@
     // My Pet. Kids hatch, grow, and name a pet. Pets grow only when a kid spends coins on the Grow button, then finishes a short memory light game. Food, toys, and pet games were removed. Old joy, room, and food fields in a save are kept but ignored.
     const PETS = [{ id: "pup", name: "Puppy" }, { id: "kit", name: "Kitten" }, { id: "dra", name: "Dragon" }, { id: "tur", name: "Turtle" }, { id: "bun", name: "Bunny" }, { id: "uni", name: "Unicorn" }, { id: "pan", name: "Panda" }, { id: "pen", name: "Penguin" }, { id: "fox", name: "Fox" }, { id: "owl", name: "Owl" }, { id: "din", name: "Dino" }, { id: "mon", name: "Monkey" }, { id: "koa", name: "Koala" }, { id: "lio", name: "Lion" }, { id: "axo", name: "Axolotl" }, { id: "sha", name: "Baby Shark" }];
     const PET_EGG_COST = 5;
-    // Coin cost to buy the next stage: Egg to Baby, Baby to Kid, Kid to Teen, Teen to Grown-up.
-    const PET_GROW_COST = [10, 20, 30, 40];
+    // Coin cost to buy the next stage: first grow is 10, then 5 more each time (10, 15, 20, 25, ...).
     const PET_STAGES = [{ at: 0, name: "Egg" }, { at: 5, name: "Baby" }, { at: 10, name: "Kid" }, { at: 15, name: "Teen" }, { at: 20, name: "Grown-up" }];
     const PET_ROOM = [["rug", "Rug", 2], ["bed", "Bed", 3], ["toys", "Toys", 5]];
     const PET_BAD_HARD = ["fuck", "shit", "bitch", "nigger", "nigga", "faggot", "retard", "porn", "whore", "slut", "cunt"];
@@ -13178,9 +13177,9 @@
       if (owned) { petSwitch(kind); return; }
       const cost = petEggCost();
       if (!cost) { petGive(kind); return; }
-      if (coinGet() < cost) { say("You need $" + cost + " for a new egg. You have $" + coinGet() + "."); return; }
-      avConfirm("Get the " + info.name + " egg for $" + cost + "?", "You have $" + coinGet() + ".", function () {
-        if (coinGet() < cost) { say("You need $" + cost + " for a new egg. You have $" + coinGet() + "."); return; }
+      if (coinGet() < cost) { const msg = shopNeedMsg(cost, coinGet(), "for a new egg"); say(msg); avAlert("Need more coins", msg); return; }
+      avConfirm("Get the " + info.name + " egg for " + shopCoinWords(cost) + "?", "You have " + coinGet() + " coins.", function () {
+        if (coinGet() < cost) { const msg = shopNeedMsg(cost, coinGet(), "for a new egg"); say(msg); avAlert("Need more coins", msg); return; }
         if (!coinSpend(cost)) return;
         petGive(kind);
       }, "Yes, get it!");
@@ -13278,7 +13277,7 @@
       }
       return msg;
     }
-    function petGrowCost(stage) { return PET_GROW_COST[stage] || 0; }
+    function petGrowCost(stage) { return (stage >= 0 && stage < PET_STAGES.length - 1) ? (10 + stage * 5) : 0; }
     function petGrowLen(stage) { return [3, 4, 5, 6][stage] || 3; }
     // Memory light game after a paid Grow. Original pad. A tiny pet.pg flag keeps a paid game pending if the pad is closed early.
     const glowPad = { open: false, lock: true, seq: [], step: 0, need: 0, stage: 0, kind: "", t: [], ov: null };
@@ -13416,7 +13415,7 @@
       if (need <= 0) return;
       if (!avatar.pet.pg) {
         const cost = petGrowCost(stage), have = coinGet();
-        if (have < cost) return;
+        if (have < cost) { const msg = shopNeedMsg(cost, have, "to grow"); say(msg); avAlert("Need more coins", msg); return; }
         coinSet(have - cost);
         try { coinPillUpdate(); } catch (e) {}
         avatar.pet.pg = 1;
