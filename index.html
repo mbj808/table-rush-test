@@ -6942,9 +6942,6 @@
       if (state.phase !== "play") return "";
       // Unlock the next locked beat each time the natural streak hits a multiple of BEAT_UNLOCK_STEP.
       if (state.streak < BEAT_UNLOCK_STEP || state.streak % BEAT_UNLOCK_STEP !== 0) return "";
-      // Coin prototype: beats are bought with coins on the Beats page now; the streak just celebrates.
-      playCelebration();
-      return "";
       let unlockedNow = "";
       for (let i = 0; i < PLAY_TRACKS.length; i++) {
         const track = PLAY_TRACKS[i];
@@ -12339,7 +12336,7 @@
     const COIN_KEY = "mf-coins";
     function coinGet() { try { return Math.max(0, parseInt(localStorage.getItem(COIN_KEY) || "0", 10) || 0); } catch (e) { return 0; } }
     function coinSet(n) { try { localStorage.setItem(COIN_KEY, String(Math.max(0, n))); } catch (e) {} }
-    function coinSpend(amount) { const n = Math.max(1, Math.floor(Number(amount) || 1)), c = coinGet(); if (c < n) { say(n === 1 ? "You need a coin. Get " + AV_PRIZE_EVERY + " in a row to earn one!" : "You need " + n + " coins. You have " + c + "."); return false; } coinSet(c - n); coinPillUpdate(); return true; }
+    function coinSpend(amount) { const n = Math.max(1, Math.floor(Number(amount) || 1)), c = coinGet(); if (c < n) { say(n === 1 ? "You need a coin. Each right answer in Fact Challenge earns one." : "You need " + n + " coins. You have " + c + "."); return false; } coinSet(c - n); coinPillUpdate(); return true; }
     function coinPillUpdate() { const c = coinGet(), t = c + (c === 1 ? " coin" : " coins"); document.querySelectorAll(".coin-bank").forEach(function (b) { b.setAttribute("aria-label", t); const s = b.lastChild; if (s) s.textContent = b.getAttribute("data-short") ? String(c) : t; b.classList.remove("coin-bump"); void b.offsetWidth; b.classList.add("coin-bump"); }); }
     // One refund per removed id per kid. Reads the raw save (before hdClean drops unknown ids) and never pays twice.
     function hdRefundSweep(rawHd, who) {
@@ -14393,7 +14390,7 @@
       card.appendChild(beatsTitle());
       card.appendChild(coinPill());
       if (SIM_ON) card.appendChild(simBar());
-      card.appendChild(el("p", { class: "beat-unlock-note", text: "Each beat costs 1 coin. Get " + AV_PRIZE_EVERY + " in a row to earn a coin." }));
+      card.appendChild(el("p", { class: "beat-unlock-note", text: "Each right answer in Fact Challenge earns 1 coin. Get 5 in a row for 2 bonus coins. A new beat every 10 in a row." }));
       if (includeReset) {
         const list = el("div", { class: "beat-pills" });
         PLAY_TRACKS.forEach(function (track, i) {
@@ -20043,8 +20040,21 @@
         state.lbOp = problem.operation || state.operation;
         lbPoint(true, problem.operation || state.operation);
         const kqNoPrize = isKq(problem.operation);
-        // Every game: +1 coin each '5 in a row' (quiz topics too).
-        if (state.streak % AV_PRIZE_EVERY === 0) { setTimeout(coinDrop, 350); tdStreak(problem.operation || state.operation); }
+        // Each right answer: +1 coin and a small coin pop. Every 5 in a row: +2 bonus coins.
+        coinSet(coinGet() + 1);
+        try { coinPillUpdate(); } catch (e) {}
+        setTimeout(function () { coinDrop(true); }, 200);
+        if (state.streak % AV_PRIZE_EVERY === 0) {
+          setTimeout(function () {
+            coinSet(coinGet() + 2);
+            try { coinPillUpdate(); } catch (e) {}
+            say("You got 2 bonus coins!");
+            coinDrop(true);
+            const t = document.querySelector("#coin-drop .coin-plus");
+            if (t) t.textContent = "+2";
+          }, 650);
+          tdStreak(problem.operation || state.operation);
+        }
         state.bestStreak = Math.max(state.bestStreak, state.streak);
         if (state.streak % BG_ROTATE_STEP === 0) rotateBackground();
         state.gain = 10 + Math.min(state.streak, 8) * 2;
