@@ -3683,11 +3683,17 @@
     @media (max-height: 700px) and (max-width: 719px) { .shp-hero .av svg { width: 190px; height: auto; } }
     .shp-buy { display: inline-flex; align-items: center; white-space: nowrap; min-height: 46px; padding: .25rem .9rem .25rem .3rem; border-radius: 999px; border: 3px solid #8a5200; background: linear-gradient(#fff3a0, #ffc21a); color: #3a2400; font: 900 1.1rem/1 var(--ui-font); box-shadow: 0 3px 0 #6b3d00; cursor: pointer; }
     .shp-buy .coin-ico { width: 1.8rem; height: 1.8rem; font-size: 1.15rem; border-width: 2px; margin-right: .35rem; }
-    .shp-tabs { display: block; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; white-space: nowrap; padding: 0 2px 10px; margin: 0 -2px 4px; scrollbar-width: none; }
-    .shp-tabs::-webkit-scrollbar { display: none; }
-    .shp-tab { display: inline-block; vertical-align: top; width: 4.6rem; margin: 0 5px 0 0; min-height: 4.5rem; padding: 6px 4px 8px; border-radius: 16px; border: 0; background: rgba(255,255,255,.09); color: #e2d8ff; font: 800 1rem/1.15 var(--ui-font); text-align: center; cursor: pointer; white-space: normal; }
-    .shp-tab span { display: block; max-width: 100%; overflow-wrap: break-word; }
-    .shp-tab i { display: block; font-style: normal; font-size: 1.7rem; line-height: 1; margin: 0 0 4px; }
+    .shp-tabs { display: block; overflow: hidden; padding: 4px 3px 2px; margin: 0 0 6px; font-size: 0; text-align: left; }
+    .shp-tab { display: inline-block; vertical-align: top; box-sizing: border-box; width: 19%; margin: 0 0.5% 5px; min-height: 3.3rem; padding: 4px 2px 5px; border-radius: 12px; border: 0; background: rgba(255,255,255,.09); color: #e2d8ff; font: 800 0.85rem/1.05 var(--ui-font); text-align: center; cursor: pointer; white-space: nowrap; }
+    .shp-tab span { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+    .shp-tab i { display: block; font-style: normal; font-size: 1.45rem; line-height: 1; margin: 0 0 2px; }
+    @media (min-width: 720px) {
+      .shp-tab { width: 13.7%; margin: 0 0.25% 6px; min-height: 3.5rem; font-size: 0.8rem; }
+      .shp-tab i { font-size: 1.55rem; }
+    }
+    @media (min-width: 1000px) {
+      .shp-tab { font-size: 0.9rem; }
+    }
     .shp-tab.on { background: #ffd34e; color: #3a2400; box-shadow: 0 3px 0 #a87412; }
     .shp-tab.pk { background: linear-gradient(#ff7ab8, #b47cff); color: #fff; }
     .shp-tab.pk.on { box-shadow: 0 0 0 3px #fff; }
@@ -12423,8 +12429,8 @@
     // ---- Avatar page: one screen, category tabs, owned/wearing tiles, confirm before buy. ----
     let shopTab = "style", shopPack = "";
     const SHOP_TABS = [["style", "\uD83E\uDDE5", "Style"], ["color", "\uD83C\uDF08", "Color"], ["face", "\uD83D\uDE0A", "Face"], ["hair", "\uD83D\uDC87", "Hair"],
-      ["hat", "\uD83C\uDFA9", "Hat"], ["shirt", "\uD83D\uDC55", "Shirt"], ["glasses", "\uD83D\uDD76\uFE0F", "Glasses"], ["shoes", "\uD83D\uDC5F", "Shoes"],
-      ["pet", "\uD83D\uDC36", "Pet"], ["hand", "\u270B", "Hand"], ["pack", "\u2B50", "Packs"], ["names", "\u2728", "Name"], ["sounds", "\uD83D\uDD0A", "Sounds"]];
+      ["hat", "\uD83C\uDFA9", "Hat"], ["shirt", "\uD83D\uDC55", "Shirt"], ["glasses", "\uD83D\uDD76\uFE0F", "Glass"], ["shoes", "\uD83D\uDC5F", "Shoes"],
+      ["pet", "\uD83D\uDC36", "Pet"], ["hand", "\u270B", "Hand"], ["pack", "\u2B50", "Packs"], ["names", "\u2728", "Name"], ["sounds", "\uD83D\uDD0A", "Sound"]];
     const SHOP_PACK_BG = { hw: "#ff8a1f,#5b2a8a", bh: "#1fb5a8,#ff8a3d", sp: "#22308a,#6f8cff", sw: "#3550c8,#e8414f", tg: "#a0522d,#f2a65a",
       wz: "#5a1020,#c9a24a", bb: "#e8414f,#ffb703", ft: "#ff7ab8,#6f8cff", jg: "#2f7d3a,#9ccc3a" };
     const AV_COLOR_NAMES = ["Orange", "Yellow", "Green", "Sky", "Blue", "Purple", "Pink", "Silver", "Red", "Peach", "Lime", "Teal", "Brown", "Cream"];
@@ -13012,17 +13018,10 @@
         SHOP_TABS.forEach(function (src) {
           let t = src;
           if (hd && (t[0] === "color" || t[0] === "face" || t[0] === "hair" || t[0] === "glasses" || t[0] === "hand")) return;
-          if (hd && t[0] === "shirt") t = ["shirt", "\uD83E\uDDE5", "Outfits"];
-          if (hd && t[0] === "style") t = ["style", "\uD83E\uDDD9", "Characters"];
+          if (hd && t[0] === "shirt") t = ["shirt", "\uD83E\uDDE5", "Outfit"];
+          if (hd && t[0] === "style") t = ["style", "\uD83E\uDDD9", "Heroes"];
           tabs.appendChild(el("button", { type: "button", role: "tab", class: "shp-tab" + (t[0] === "pack" ? " pk" : "") + (shopTab === t[0] ? " on" : ""), "aria-selected": String(shopTab === t[0]),
             onClick: function () { shopTab = t[0]; shopPack = ""; paintAll(); } }, [el("i", { "aria-hidden": "true", text: t[1] }), el("span", { text: t[2] })]));
-        });
-        requestAnimationFrame(function () {
-          const t = tabs.querySelector(".shp-tab.on");
-          if (!t) return;
-          const tr = t.getBoundingClientRect(), pr = tabs.getBoundingClientRect();
-          if (tr.left < pr.left + 8) tabs.scrollLeft -= (pr.left + 8 - tr.left);
-          else if (tr.right > pr.right - 8) tabs.scrollLeft += (tr.right - (pr.right - 8));
         });
       };
       const paintBody = function () {
