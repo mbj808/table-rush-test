@@ -4709,9 +4709,67 @@
       .tr-tile:nth-child(5n) { margin-right: 2%; }
       .tr-tile:nth-child(6n) { margin-right: 0; }
     }
+
+    .tr-scene-btn picture, .tr-scene-btn img { display: block; width: 100%; height: 100%; -o-object-fit: cover; object-fit: cover; }
+    .tr-bg picture, .tr-bg img { display: block; width: 100%; height: 100%; -o-object-fit: cover; object-fit: cover; object-position: center center; }
+    .tr-tree-pic { position: absolute; left: 50%; bottom: -1%; height: 97%; width: auto; max-width: 92%; -webkit-transform: translateX(-50%); transform: translateX(-50%); pointer-events: none; z-index: 1; }
+    .tr-tree-pic img { display: block; height: 100%; width: auto; max-width: 100%; -o-object-fit: contain; object-fit: contain; pointer-events: none; }
+    .tr-card.is-lit .tr-tree-pic { -webkit-filter: drop-shadow(0 0 22px rgba(255, 210, 80, 0.9)) drop-shadow(0 0 10px rgba(255, 140, 40, 0.55)); filter: drop-shadow(0 0 22px rgba(255, 210, 80, 0.9)) drop-shadow(0 0 10px rgba(255, 140, 40, 0.55)); }
+    .tr-card.tr-lite .tr-tree-pic, .tr-card.tr-lite.is-lit .tr-tree-pic { -webkit-filter: none; filter: none; }
+    .tr-shimmer { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 9; pointer-events: none; display: none;
+      background: -webkit-linear-gradient(left, rgba(255,255,255,0.05) 0%, rgba(255,248,220,0.32) 46%, rgba(255,255,255,0.05) 80%);
+      background: linear-gradient(110deg, rgba(255,255,255,0.05) 0%, rgba(255,248,220,0.32) 46%, rgba(255,255,255,0.05) 80%);
+      background-size: 220% 100%;
+      -webkit-animation: tr-shimmer 1.15s ease-in-out infinite; animation: tr-shimmer 1.15s ease-in-out infinite; }
+    .tr-stage.tr-loading .tr-shimmer { display: block; }
+    @-webkit-keyframes tr-shimmer { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+    @keyframes tr-shimmer { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+    .tr-fire { position: absolute; left: 8%; top: 48%; width: 20%; height: 28%; z-index: 2; pointer-events: none; display: none; }
+    .tr-card.scene-room .tr-fire { display: block; }
+    .tr-fire-glow { position: absolute; left: 8%; top: 18%; width: 84%; height: 84%; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,170,50,0.9) 0%, rgba(255,90,10,0.4) 42%, rgba(255,40,0,0) 72%);
+      mix-blend-mode: screen;
+      -webkit-animation: tr-flicker 0.7s ease-in-out infinite alternate; animation: tr-flicker 0.7s ease-in-out infinite alternate; }
+    .tr-flame-a, .tr-flame-b { position: absolute; bottom: 18%; left: 38%; width: 24%; height: 48%; margin-left: 0;
+      background: radial-gradient(circle at 50% 80%, #fff4c8 0%, #ffb14a 28%, #ff5a10 62%, rgba(255,60,0,0) 78%);
+      border-radius: 50% 50% 40% 40%;
+      mix-blend-mode: screen;
+      -webkit-transform-origin: 50% 100%; transform-origin: 50% 100%;
+      -webkit-animation: tr-flicker 0.55s ease-in-out infinite alternate; animation: tr-flicker 0.55s ease-in-out infinite alternate; }
+    .tr-flame-b { left: 48%; width: 18%; height: 38%; -webkit-animation-duration: 0.4s; animation-duration: 0.4s; }
+    .tr-ocean { position: absolute; left: 0; right: 0; top: 45%; height: 18%; z-index: 2; pointer-events: none; display: none;
+      background: -webkit-linear-gradient(left, rgba(180,220,255,0) 0%, rgba(230,245,255,0.3) 42%, rgba(255,255,255,0.2) 52%, rgba(180,220,255,0.22) 62%, rgba(180,220,255,0) 100%);
+      background: linear-gradient(90deg, rgba(180,220,255,0) 0%, rgba(230,245,255,0.3) 42%, rgba(255,255,255,0.2) 52%, rgba(180,220,255,0.22) 62%, rgba(180,220,255,0) 100%);
+      background-size: 200% 100%;
+      mix-blend-mode: screen;
+      -webkit-animation: tr-ocean 5s ease-in-out infinite; animation: tr-ocean 5s ease-in-out infinite; }
+    .tr-card.scene-lanai .tr-ocean { display: block; }
+    @-webkit-keyframes tr-ocean { 0%, 100% { background-position: 0 0; opacity: 0.35; } 50% { background-position: 80% 0; opacity: 0.8; } }
+    @keyframes tr-ocean { 0%, 100% { background-position: 0 0; opacity: 0.35; } 50% { background-position: 80% 0; opacity: 0.8; } }
+    .tr-light-glow { position: absolute; left: 8%; top: 6%; width: 84%; height: 78%; pointer-events: none; z-index: 2; opacity: 0;
+      background: radial-gradient(circle at 50% 40%, rgba(255,210,90,0.5) 0%, rgba(255,90,130,0.16) 38%, rgba(90,180,255,0.12) 58%, rgba(0,0,0,0) 72%);
+      mix-blend-mode: screen; }
+    .tr-card.is-lit .tr-light-glow { opacity: 1; }
+    .tr-flakes.tr-flakes-far { z-index: 5; }
+    .tr-flakes.tr-flakes-near { z-index: 7; }
+    .tr-flake.tr-flake-near { box-shadow: 0 0 8px #fff; }
+    .tr-swag { position: absolute; left: 50%; pointer-events: auto; cursor: pointer; z-index: 1; }
+    .tr-swag picture, .tr-swag img { display: block; width: 100%; height: auto; pointer-events: none; }
+    .tr-card.is-lit .tr-swag-lights img {
+      -webkit-filter: drop-shadow(0 0 8px rgba(255, 220, 120, 0.95)) drop-shadow(0 0 16px rgba(255, 160, 60, 0.55));
+      filter: drop-shadow(0 0 8px rgba(255, 220, 120, 0.95)) drop-shadow(0 0 16px rgba(255, 160, 60, 0.55));
+      -webkit-animation: tr-twinkle 1.2s ease-in-out infinite; animation: tr-twinkle 1.2s ease-in-out infinite; }
+    .tr-card.tr-lite.is-lit .tr-swag-lights img { -webkit-filter: drop-shadow(0 0 4px rgba(255, 220, 120, 0.7)); filter: drop-shadow(0 0 4px rgba(255, 220, 120, 0.7)); -webkit-animation: none; animation: none; }
+    .tr-bit picture, .tr-bit img, .tr-gift picture, .tr-gift img { display: block; width: 100%; height: auto; overflow: visible; pointer-events: none; }
+    .tr-card.is-lit .tr-bit img { -webkit-filter: drop-shadow(0 0 6px rgba(255, 230, 140, 0.55)); filter: drop-shadow(0 0 6px rgba(255, 230, 140, 0.55)); }
+    .tr-card.tr-lite.is-lit .tr-bit img { -webkit-filter: none; filter: none; }
+    .tr-tile .tr-ico picture, .tr-tile .tr-ico img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; -o-object-fit: contain; object-fit: contain; pointer-events: none; }
+    .tr-ghost picture, .tr-ghost img { width: 100%; height: 100%; -o-object-fit: contain; object-fit: contain; pointer-events: none; -webkit-filter: drop-shadow(0 2px 4px rgba(0,0,0,0.45)); filter: drop-shadow(0 2px 4px rgba(0,0,0,0.45)); }
+    .tr-card.tr-lite .tr-fire-glow, .tr-card.tr-lite .tr-flame-a, .tr-card.tr-lite .tr-flame-b, .tr-card.tr-lite .tr-ocean { -webkit-animation: none; animation: none; }
     @media (prefers-reduced-motion: reduce) {
-      .home-fc-row > .home-tr .tr-spark, .tr-flake, .tr-bulb, .tr-flame, .tr-wave-shine, .tr-star-tw { -webkit-animation: none; animation: none; }
+      .home-fc-row > .home-tr .tr-spark, .tr-flake, .tr-bulb, .tr-flame, .tr-flame-a, .tr-flame-b, .tr-fire-glow, .tr-wave-shine, .tr-star-tw, .tr-ocean, .tr-shimmer, .tr-swag-lights img { -webkit-animation: none; animation: none; }
       .tr-flake { display: none; }
+      .tr-shimmer { display: none; }
       .tr-back:active, .tr-lit-btn:active, .tr-tile:active { -webkit-transform: none; transform: none; }
     }
 
@@ -20333,6 +20391,70 @@
       if (hc && hc <= 2) return true;
       return false;
     }
+
+    function trQual() {
+      if (!tr._qual) tr._qual = trIsLite() ? "sm" : "hd";
+      return tr._qual;
+    }
+    function trSceneSrc(scene, ext) { return "assets/tree/" + trQual() + "/" + scene + "." + ext; }
+    function trTreeSrc(ext) { return "assets/tree/" + trQual() + "/tree." + ext; }
+    function trItemSrc(id, ext) { return "assets/tree/item/" + id + "." + ext; }
+    function trThumbSrc(scene, ext) { return "assets/tree/thumbs/" + scene + "." + ext; }
+    function trPicture(webpSrc, fbSrc, className) {
+      const cls = className ? (' class="' + className + '"') : "";
+      return "<picture" + cls + '><source type="image/webp" srcset="' + webpSrc + '"/><img src="' + fbSrc + '" alt="" draggable="false"/></picture>';
+    }
+    function trItemPic(id, className) {
+      return trPicture(trItemSrc(id, "webp"), trItemSrc(id, "png"), className || "");
+    }
+    function trScenePic(scene) {
+      return trPicture(trSceneSrc(scene, "webp"), trSceneSrc(scene, "jpg"), "");
+    }
+    function trTreePic() {
+      return trPicture(trTreeSrc("webp"), trTreeSrc("png"), "tr-tree-pic");
+    }
+    function trThumbPic(scene) {
+      return trPicture(trThumbSrc(scene, "webp"), trThumbSrc(scene, "jpg"), "");
+    }
+    function trWatchLoad(stage) {
+      if (!stage) return;
+      const cls = stage.className.replace(/\s*tr-loading\b/g, "");
+      stage.className = cls + " tr-loading";
+      const imgs = stage.querySelectorAll(".tr-bg img, .tr-tree-pic img");
+      let left = 0, done = false;
+      function finish() {
+        if (done) return;
+        done = true;
+        stage.className = stage.className.replace(/\s*tr-loading\b/g, "");
+      }
+      function one() { left -= 1; if (left <= 0) finish(); }
+      Array.prototype.forEach.call(imgs, function (img) {
+        left += 1;
+        if (img.complete && img.naturalWidth) one();
+        else {
+          img.addEventListener("load", one);
+          img.addEventListener("error", one);
+        }
+      });
+      if (left === 0) finish();
+      setTimeout(finish, 8000);
+    }
+    function trAddFlakes(holder, count, near) {
+      for (let i = 0; i < count; i++) {
+        const f = document.createElement("div");
+        f.className = "tr-flake" + (near ? " tr-flake-near" : "");
+        f.style.left = (3 + (i * 94 / Math.max(1, count)) + (i % 5) * 1.4) + "%";
+        const sz = near ? (5 + (i % 5)) : (3 + (i % 4));
+        f.style.width = f.style.height = sz + "px";
+        f.style.opacity = String((near ? 0.7 : 0.4) + (i % 5) * 0.06);
+        const dur = (near ? 6 : 10) + (i % 6);
+        f.style.animationDuration = f.style.webkitAnimationDuration = dur + "s";
+        f.style.animationDelay = f.style.webkitAnimationDelay = (-i * 0.65) + "s";
+        holder.appendChild(f);
+      }
+    }
+
+
     function trReduce() { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
     function trItem(id) { return TR_ITEMS.filter(function (it) { return it.id === id; })[0] || null; }
     function trBlank() { return { v: 1, scene: "snow", lit: false, items: [] }; }
@@ -20696,7 +20818,7 @@ function trSceneSvg(scene, thumb) {
       const scenes = el("div", { class: "tr-scenes", role: "group", "aria-label": "Choose a scene" });
       TR_SCENES.forEach(function (sc) {
         const b = el("button", { type: "button", class: "tr-scene-btn" + (tr.data.scene === sc[0] ? " on" : ""), "data-scene": sc[0], "aria-label": sc[1], "aria-pressed": tr.data.scene === sc[0] ? "true" : "false", onClick: function () { trSetScene(sc[0]); } });
-        b.innerHTML = trSceneSvg(sc[0], true);
+        b.innerHTML = trThumbPic(sc[0]);
         scenes.appendChild(b);
       });
       actions.appendChild(scenes);
@@ -20718,34 +20840,35 @@ function trSceneSvg(scene, thumb) {
       if (!stage) return;
       stage.innerHTML = "";
       const bg = el("div", { class: "tr-bg", "aria-hidden": "true" });
-      bg.innerHTML = trSceneSvg(tr.data.scene, false);
+      bg.innerHTML = trScenePic(tr.data.scene);
       stage.appendChild(bg);
       stage.appendChild(el("div", { class: "tr-veil", "aria-hidden": "true" }));
-      const flakes = el("div", { class: "tr-flakes", "aria-hidden": "true" });
-      if (tr.data.scene !== "lanai" && !trReduce()) {
-        const n = trIsLite() ? 5 : 16;
-        for (let i = 0; i < n; i++) {
-          const f = el("div", { class: "tr-flake" });
-          f.style.left = (4 + (i * 97 / n) + (i % 3) * 2) + "%";
-          f.style.width = f.style.height = (3 + (i % 4)) + "px";
-          f.style.opacity = String(0.55 + (i % 5) * 0.08);
-          f.style.animationDuration = f.style.webkitAnimationDuration = (7 + (i % 6)) + "s";
-          f.style.animationDelay = f.style.webkitAnimationDelay = (-i * 0.7) + "s";
-          flakes.appendChild(f);
-        }
+      const fire = el("div", { class: "tr-fire", "aria-hidden": "true" });
+      fire.innerHTML = '<span class="tr-fire-glow"></span><span class="tr-flame-a tr-flame"></span><span class="tr-flame-b tr-flame"></span>';
+      stage.appendChild(fire);
+      stage.appendChild(el("div", { class: "tr-ocean", "aria-hidden": "true" }));
+      const flakesFar = el("div", { class: "tr-flakes tr-flakes-far", "aria-hidden": "true" });
+      const flakesNear = el("div", { class: "tr-flakes tr-flakes-near", "aria-hidden": "true" });
+      if (tr.data.scene === "snow" && !trReduce()) {
+        const lite = trIsLite();
+        trAddFlakes(flakesFar, lite ? 4 : 12, false);
+        trAddFlakes(flakesNear, lite ? 3 : 10, true);
       }
-      stage.appendChild(flakes);
+      stage.appendChild(flakesFar);
+      stage.appendChild(flakesNear);
       const forest = el("div", { class: "tr-forest" });
       const canopy = el("div", { class: "tr-canopy", id: "tr-canopy" });
-      canopy.innerHTML = trTreeSvg();
+      canopy.innerHTML = trTreePic() + '<div class="tr-light-glow" aria-hidden="true"></div>';
       forest.appendChild(canopy);
       forest.appendChild(el("div", { class: "tr-gifts", id: "tr-gifts" }));
       stage.appendChild(forest);
+      stage.appendChild(el("div", { class: "tr-shimmer", "aria-hidden": "true" }));
       if (tr.hold) {
         const it = trItem(tr.hold);
         stage.appendChild(el("p", { class: "tr-hold-hint", text: it && trType(it) === "gift" ? "Tap under the tree to set it down" : "Tap the tree to hang it" }));
       }
       trPaintPlaced(stage);
+      trWatchLoad(stage);
     }
 
     function trPaintPlaced(root) {
@@ -20764,7 +20887,7 @@ function trSceneSvg(scene, thumb) {
         const typ = trType(it);
         if (typ === "lights" || typ === "garland") {
           const drape = el("div", { class: "tr-drape", "data-id": p.id, "data-kind": it.id, "aria-label": "Remove " + it.name });
-          drape.innerHTML = trDrapeSvg(it, idx);
+          drape.innerHTML = trDrapeHtml(it, idx);
           drape.addEventListener("click", function (e) { e.stopPropagation(); trAskRemove(p.id); });
           layers[typ].appendChild(drape);
           return;
@@ -20774,7 +20897,7 @@ function trSceneSvg(scene, thumb) {
           node.style.left = p.x + "%";
           node.style.top = p.y + "%";
           node.style.webkitTransform = node.style.transform = "translate(-50%, -70%)";
-          node.innerHTML = trItemSvg(it, 80);
+          node.innerHTML = trItemPic(it.id);
           node.addEventListener("click", function (e) { e.stopPropagation(); trAskRemove(p.id); });
           gifts.appendChild(node);
           return;
@@ -20785,36 +20908,26 @@ function trSceneSvg(scene, thumb) {
           node.style.top = p.y + "%";
           node.style.webkitTransform = node.style.transform = "translate(-50%, -50%) rotate(" + ((idx % 7) - 3) * 6 + "deg)";
         }
-        node.innerHTML = trItemSvg(it, 72);
+        node.innerHTML = trItemPic(it.id);
         node.addEventListener("click", function (e) { e.stopPropagation(); trAskRemove(p.id); });
         canopy.appendChild(node);
       });
     }
 
-    function trDrapeSvg(it, idx) {
-      const pts = TR_LIGHT_PTS[idx % TR_LIGHT_PTS.length];
-      const d = pts.map(function (p, i) { return (i ? "L" : "M") + p[0] + " " + p[1]; }).join(" ");
-      const pal = it.pal || ["#ffd24a"];
-      let inner = "";
-      if (it.kind === "garland") {
-        inner += '<path d="' + d + '" fill="none" stroke="' + pal[0] + '" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" class="tr-hit"/>';
-        pts.forEach(function (p, i) {
-          const col = pal[i % pal.length];
-          if (it.id === "g-ribbon") inner += '<path d="M' + p[0] + " " + p[1] + " c-2 3 2 4 0 0 c2 3 -2 4 0 0" + '" fill="' + col + '" class="tr-hit"/>';
-          else if (it.id === "g-pop") inner += '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="2.4" ry="1.8" fill="' + col + '" stroke="#e6d2a0" stroke-width="0.3" class="tr-hit"/>';
-          else if (it.id === "g-berry" && i % 2) inner += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2.1" fill="#e31b2d" class="tr-hit"/>';
-          else inner += '<circle cx="' + p[0] + '" cy="' + (p[1] - 0.4) + '" r="2" fill="' + col + '" class="tr-hit"/>';
-        });
-      } else {
-        inner += '<path d="' + d + '" fill="none" stroke="#2a2010" stroke-width="0.7"/>';
-        pts.forEach(function (p, i) {
-          const col = pal[i % pal.length];
-          const delay = (i * 0.17) + (idx * 0.2);
-          if (it.id === "l-ice") inner += '<path class="tr-bulb tr-hit" d="M' + p[0] + " " + p[1] + " l0 4" + '" stroke="' + col + '" stroke-width="1.1" style="animation-delay:-' + delay + 's"/><circle class="tr-bulb tr-hit" cx="' + p[0] + '" cy="' + p[1] + '" r="1.7" fill="' + col + '" style="animation-delay:-' + delay + 's"/>';
-          else inner += '<circle class="tr-bulb tr-hit" cx="' + p[0] + '" cy="' + p[1] + '" r="2.15" fill="' + col + '" stroke="rgba(255,255,255,0.5)" stroke-width="0.35" style="animation-delay:-' + delay + 's"/>';
-        });
+    function trDrapeHtml(it, idx) {
+      const lights = it.tab === "lights";
+      const swags = [
+        { top: 16 + (idx % 2) * 2, width: 58, rot: -2 },
+        { top: 36 + (idx % 3), width: 74, rot: 1.4 },
+        { top: 56 + (idx % 2), width: 86, rot: -1 }
+      ];
+      let html = "";
+      let i;
+      for (i = 0; i < swags.length; i++) {
+        const s = swags[i];
+        html += '<div class="tr-swag' + (lights ? " tr-swag-lights" : "") + '" style="top:' + s.top + "%;width:" + s.width + "%;-webkit-transform:translate(-50%,0) rotate(" + s.rot + "deg);transform:translate(-50%,0) rotate(" + s.rot + 'deg)">' + trItemPic(it.id) + "</div>";
       }
-      return '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">' + inner + "</svg>";
+      return html;
     }
 
     function trPaintShop(shop) {
@@ -20833,7 +20946,7 @@ function trSceneSvg(scene, thumb) {
         const poor = coinGet() < it.cost;
         const tile = el("button", { type: "button", class: "tr-tile" + (on ? " on-tree" : ""), "data-kind": it.id, "aria-label": it.name + ", " + it.cost + " coins" });
         const ico = el("span", { class: "tr-ico" });
-        ico.innerHTML = trItemSvg(it, 72);
+        ico.innerHTML = trItemPic(it.id);
         tile.appendChild(ico);
         tile.appendChild(el("span", { class: "tr-nm", text: it.name }));
         const st = on && (trType(it) === "lights" || trType(it) === "garland" || trType(it) === "topper")
@@ -20865,8 +20978,6 @@ function trSceneSvg(scene, thumb) {
       tr.data.scene = scene;
       trSaveSoon();
       trRefreshChrome();
-      const bg = document.querySelector("#tr-stage .tr-bg");
-      if (bg) bg.innerHTML = trSceneSvg(scene, false);
       trPaintStage();
       trBindStage(document.getElementById("tr-stage"));
       say(scene === "lanai" ? "Hawaii lanai at night." : scene === "room" ? "A cozy living room." : "A snowy night.");
@@ -20986,7 +21097,7 @@ function trSceneSvg(scene, thumb) {
     function trGhostShow(it, x, y) {
       let g = document.getElementById("tr-ghost");
       if (!g) { g = el("div", { id: "tr-ghost", class: "tr-ghost" }); document.body.appendChild(g); }
-      g.innerHTML = trItemSvg(it, 64);
+      g.innerHTML = trItemPic(it.id);
       g.className = "tr-ghost show";
       g.style.left = x + "px";
       g.style.top = y + "px";
