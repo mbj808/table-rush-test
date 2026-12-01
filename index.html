@@ -4640,10 +4640,13 @@
     .tr-tree-stack { position: absolute; left: 50%; bottom: 1%; height: 80%; z-index: 4; -webkit-transform: translateX(-50%); transform: translateX(-50%); pointer-events: none; }
     .tr-tree-stack .tr-tree-pic { display: block; height: 100%; }
     .tr-tree-stack .tr-tree-pic img { display: block; height: 100%; width: auto; max-width: none; -o-object-fit: contain; object-fit: contain; pointer-events: none; }
-    .tr-tree-stack .tr-layer { position: absolute; left: 0; bottom: 0; height: 100%; opacity: 0; }
+    .tr-tree-stack .tr-layer { position: absolute; left: 0; bottom: 0; height: 100%; opacity: 0; -webkit-transition: opacity 0.5s ease; transition: opacity 0.5s ease; }
     .tr-tree-stack .tr-layer img { display: block; height: 100%; width: auto; pointer-events: none; }
     .tr-tree-stack .tr-layer.on { opacity: 1; }
-    .tr-tree-stack .tr-layer.reveal { -webkit-animation: tr-reveal 0.9s ease-out; animation: tr-reveal 0.9s ease-out; }
+    .tr-tree-stack .tr-layer.reveal { -webkit-animation: tr-reveal 0.9s ease-out; animation: tr-reveal 0.9s ease-out; -webkit-transition: none; transition: none; }
+    .tr-tree-stack .tr-layer.spark img { -webkit-animation: tr-twinkle 0.7s ease-out; animation: tr-twinkle 0.7s ease-out; }
+    @-webkit-keyframes tr-twinkle { 0% { -webkit-filter: brightness(1.7) drop-shadow(0 0 12px rgba(255, 236, 170, 0.95)); } 100% { -webkit-filter: none; } }
+    @keyframes tr-twinkle { 0% { filter: brightness(1.7) drop-shadow(0 0 12px rgba(255, 236, 170, 0.95)); } 100% { filter: none; } }
     @-webkit-keyframes tr-reveal { 0% { opacity: 0; -webkit-filter: brightness(2.2) saturate(1.4); } 40% { opacity: 1; -webkit-filter: brightness(1.6); } 100% { opacity: 1; -webkit-filter: none; } }
     @keyframes tr-reveal { 0% { opacity: 0; filter: brightness(2.2) saturate(1.4); } 40% { opacity: 1; filter: brightness(1.6); } 100% { opacity: 1; filter: none; } }
     .tr-card.is-lit .tr-tree-pic { -webkit-filter: drop-shadow(0 0 18px rgba(255, 210, 80, 0.55)); filter: drop-shadow(0 0 18px rgba(255, 210, 80, 0.55)); }
@@ -4695,10 +4698,13 @@
     .tr-tile:nth-child(5n) { margin-right: 0; }
     .tr-tile .tr-ico { display: block; width: 100%; height: 0; padding-bottom: 88%; position: relative; margin: 0 0 0.1rem; }
     .tr-tile .tr-ico picture, .tr-tile .tr-ico img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; -o-object-fit: contain; object-fit: contain; pointer-events: none; }
-    .tr-tile .tr-nm { display: block; font-size: 0.62rem; line-height: 1.15; max-height: 2.3em; overflow: hidden; }
+    .tr-tile .tr-nm { display: block; font-size: 0.56rem; line-height: 1.2; max-height: 2.5em; overflow: hidden; word-wrap: break-word; overflow-wrap: break-word; }
     .tr-tile .tr-st { display: block; margin-top: 0.06rem; font-size: 0.66rem; color: #ffe9a8; }
     .tr-tile .tr-st.poor { color: #ffb0b0; }
-    .tr-tile.on-tree { border-color: #7dffb0; box-shadow: 0 0 0 1px #7dffb0; }
+    .tr-tile.on-tree { border-color: #7dffb0; box-shadow: 0 0 0 1px #7dffb0; background: #173628; }
+    .tr-tile.is-off { border-color: rgba(255,255,255,0.18); box-shadow: none; opacity: 0.5; background: #12101c; color: #c8c0d8; }
+    .tr-tile.is-off .tr-st { color: #d8d0e0; }
+    .tr-tile.is-off .tr-ico { opacity: 0.55; }
     .tr-tile.pending { border-color: #ffd36a; box-shadow: 0 0 0 1px #ffd36a; }
     .tr-tile:active { -webkit-transform: scale(0.97); transform: scale(0.97); }
     .tr-simon { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 20; display: none; background: rgba(8, 4, 20, 0.86); text-align: center; padding: 0.7rem 0.5rem 0.6rem; overflow-x: hidden; overflow-y: auto; box-sizing: border-box; }
@@ -4726,7 +4732,7 @@
       .tr-tile { width: 30.6%; margin: 0 3% 0.45rem 0; font-size: 0.72rem; }
       .tr-tile:nth-child(5n) { margin-right: 3%; }
       .tr-tile:nth-child(3n) { margin-right: 0; }
-      .tr-tile .tr-nm { font-size: 0.74rem; }
+      .tr-tile .tr-nm { font-size: 0.62rem; line-height: 1.2; white-space: nowrap; max-height: none; text-overflow: ellipsis; }
       .tr-simon-btn { height: 6.4rem; font-size: 1.3rem; line-height: 6.4rem; }
       .tr-simon-msg { font-size: 1.3rem; }
     }
@@ -4734,7 +4740,8 @@
       .tr-stage { height: 80vh; max-height: 54rem; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .home-fc-row > .home-tr .tr-spark, .tr-flake, .tr-flame, .tr-flame-a, .tr-flame-b, .tr-fire-glow, .tr-ocean, .tr-shimmer, .tr-layer.reveal, .tr-party i, .tr-card.is-lit .tr-layer img { -webkit-animation: none; animation: none; }
+      .home-fc-row > .home-tr .tr-spark, .tr-flake, .tr-flame, .tr-flame-a, .tr-flame-b, .tr-fire-glow, .tr-ocean, .tr-shimmer, .tr-layer.reveal, .tr-layer.spark img, .tr-party i, .tr-card.is-lit .tr-layer img { -webkit-animation: none; animation: none; }
+      .tr-tree-stack .tr-layer { -webkit-transition: none; transition: none; }
       .tr-flake, .tr-shimmer, .tr-party { display: none; }
       .tr-back:active, .tr-lit-btn:active, .tr-tile:active, .tr-simon-btn.on, .tr-simon-btn:active { -webkit-transform: none; transform: none; }
     }
@@ -20348,7 +20355,7 @@
       return tr._qual;
     }
     function trItem(id) { return TR_ITEMS.filter(function (it) { return it.id === id; })[0] || null; }
-    function trBlank() { return { v: 2, scene: "snow", lit: false, owned: [], pending: [] }; }
+    function trBlank() { return { v: 2, scene: "snow", lit: false, owned: [], pending: [], off: [] }; }
     function trGrantList(arr, into) {
       if (!Array.isArray(arr)) return;
       arr.forEach(function (id) { if (trItem(id)) into[id] = true; });
@@ -20372,6 +20379,11 @@
       }
       o.owned = TR_ITEMS.filter(function (it) { return owned[it.id]; }).map(function (it) { return it.id; });
       o.pending = TR_ITEMS.filter(function (it) { return pending[it.id]; }).map(function (it) { return it.id; });
+      const off = {};
+      if (Array.isArray(d.off)) {
+        d.off.forEach(function (id) { if (owned[id]) off[id] = true; });
+      }
+      o.off = TR_ITEMS.filter(function (it) { return off[it.id]; }).map(function (it) { return it.id; });
       return o;
     }
     function trReadAll() {
@@ -20386,8 +20398,12 @@
     function trEnsure() { if (!tr.data) trLoad(); }
     function trIsOwned(id) { return (tr.data.owned || []).indexOf(id) !== -1; }
     function trIsPending(id) { return (tr.data.pending || []).indexOf(id) !== -1; }
-    function trIsFull() { return (tr.data.owned || []).length >= TR_ITEMS.length; }
-    function trHasLights() { return trIsOwned("d-warm") || trIsOwned("d-rainbow"); }
+    function trIsOff(id) { return (tr.data.off || []).indexOf(id) !== -1; }
+    function trIsOn(id) { return trIsOwned(id) && !trIsOff(id); }
+    function trIsFull() {
+      return (tr.data.owned || []).length >= TR_ITEMS.length && !(tr.data.off || []).length;
+    }
+    function trHasLights() { return trIsOn("d-warm") || trIsOn("d-rainbow"); }
 
     function trSvgIcon() {
       return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false"><defs><linearGradient id="trHbG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3ecf6a"/><stop offset="0.55" stop-color="#1a7a32"/><stop offset="1" stop-color="#0d4a20"/></linearGradient><linearGradient id="trHbS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3a0"/><stop offset="1" stop-color="#f0b01a"/></linearGradient></defs><rect x="17.2" y="28" width="5.6" height="7.2" rx="0.8" fill="#7a4a18"/><path fill="url(#trHbG)" d="M20 5 L31 16 H27 L33 23 H28 L35 31 H5 L12 23 H7 L13 16 H9 Z"/><path fill="#7dff9a" opacity="0.35" d="M20 7 L26 14 H23.5 L27.5 20 H25 L20 14 Z"/><path fill="url(#trHbS)" d="M20 3.2 L21.5 7.2 L25.8 7.4 L22.4 10 L23.5 14 L20 11.8 L16.5 14 L17.6 10 L14.2 7.4 L18.5 7.2 Z"/><circle cx="16" cy="20" r="1.3" fill="#ff4d4d"/><circle cx="24" cy="18" r="1.3" fill="#ffd24a"/><circle cx="19" cy="25" r="1.3" fill="#4da3ff"/></svg>';
@@ -20405,10 +20421,10 @@
       const q = trQual();
       return trPicture(trAsset(q, "tree", "webp"), trAsset(q, "tree", "png"), "tr-tree-pic");
     }
-    function trLayerPic(id, on) {
+    function trLayerPic(id, owned, shown) {
       const q = trQual();
-      const cls = "tr-layer" + (on ? " on" : "");
-      if (!on) return '<div class="' + cls + '" data-id="' + id + '"></div>';
+      const cls = "tr-layer" + (shown ? " on" : "");
+      if (!owned) return '<div class="' + cls + '" data-id="' + id + '"></div>';
       return '<div class="' + cls + '" data-id="' + id + '">' + trPicture(trAsset(q, id, "webp"), trAsset(q, id, "png"), "") + "</div>";
     }
     function trThumbPic(name) {
@@ -20556,7 +20572,7 @@
       stage.appendChild(flakesNear);
       const stack = el("div", { class: "tr-tree-stack", "aria-hidden": "true" });
       let html = trTreePic();
-      TR_LAYER_ORDER.forEach(function (id) { html += trLayerPic(id, trIsOwned(id)); });
+      TR_LAYER_ORDER.forEach(function (id) { html += trLayerPic(id, trIsOwned(id), trIsOn(id)); });
       stack.innerHTML = html;
       stage.appendChild(stack);
       stage.appendChild(el("div", { class: "tr-shimmer", "aria-hidden": "true" }));
@@ -20567,20 +20583,25 @@
       if (!shop) shop = document.getElementById("tr-shop");
       if (!shop) return;
       shop.innerHTML = "";
-      shop.appendChild(el("p", { class: "tr-hint", text: "Tap a decoration to buy it, then copy the glowing pattern!" }));
+      shop.appendChild(el("p", { class: "tr-hint", text: "Tap to buy, then copy the pattern. Tap one you own to take it off or put it back." }));
       const grid = el("div", { class: "tr-grid" });
       TR_ITEMS.forEach(function (it) {
-        const owned = trIsOwned(it.id), pending = trIsPending(it.id), poor = !owned && !pending && coinGet() < it.cost;
-        const tile = el("button", { type: "button", class: "tr-tile" + (owned ? " on-tree" : "") + (pending ? " pending" : ""), "data-kind": it.id, "aria-label": it.name + ", " + (owned ? "owned" : it.cost + " coins") });
+        const owned = trIsOwned(it.id), pending = trIsPending(it.id), shown = trIsOn(it.id);
+        const poor = !owned && !pending && coinGet() < it.cost;
+        const cls = "tr-tile" + (shown ? " on-tree" : "") + (owned && !shown ? " is-off" : "") + (pending ? " pending" : "");
+        const label = shown ? "on the tree" : (owned ? "off the tree" : (pending ? "play now" : it.cost + " coins"));
+        const tile = el("button", { type: "button", class: cls, "data-kind": it.id, "aria-label": it.name + ", " + label });
         const ico = el("span", { class: "tr-ico" });
         ico.innerHTML = trThumbPic(it.id);
         tile.appendChild(ico);
         tile.appendChild(el("span", { class: "tr-nm", text: it.name }));
-        const st = owned
-          ? el("span", { class: "tr-st", text: "\u2713 Owned" })
-          : pending
-            ? el("span", { class: "tr-st", text: "Play now" })
-            : el("span", { class: "tr-st" + (poor ? " poor" : ""), text: "$" + it.cost });
+        const st = shown
+          ? el("span", { class: "tr-st", text: "✓ On" })
+          : owned
+            ? el("span", { class: "tr-st", text: "Off" })
+            : pending
+              ? el("span", { class: "tr-st", text: "Play now" })
+              : el("span", { class: "tr-st" + (poor ? " poor" : ""), text: "$" + it.cost });
         tile.appendChild(st);
         tile.addEventListener("click", function () { trAskBuy(it); });
         grid.appendChild(tile);
@@ -20623,9 +20644,40 @@
       } else say("Lights off.");
     }
 
+
+    function trToggleItem(it) {
+      if (!tr.data.off) tr.data.off = [];
+      const off = tr.data.off;
+      const i = off.indexOf(it.id);
+      const turningOff = i === -1;
+      if (turningOff) off.push(it.id);
+      else off.splice(i, 1);
+      trSave();
+      trSetLayerVisible(it.id, !turningOff);
+      trPaintShop();
+      trRefreshChrome();
+      say(turningOff ? it.name + " is off the tree." : it.name + " is on the tree.");
+      if (!turningOff && trIsFull()) trCelebrate(true);
+    }
+    function trSetLayerVisible(id, on) {
+      const layer = document.querySelector('#tr-stage .tr-layer[data-id="' + id + '"]');
+      if (!layer) return;
+      if (on && !layer.querySelector("img")) {
+        const q = trQual();
+        layer.innerHTML = trPicture(trAsset(q, id, "webp"), trAsset(q, id, "png"), "");
+      }
+      const spark = trReduce() ? "" : " spark";
+      layer.className = "tr-layer" + (on ? " on" : "") + spark;
+      if (spark) {
+        setTimeout(function () {
+          if (!layer.parentNode) return;
+          layer.className = layer.className.replace(/\s*spark\b/g, "");
+        }, 800);
+      }
+    }
     function trAskBuy(it) {
       if (!it) return;
-      if (trIsOwned(it.id)) { say(it.name + " is already on the tree."); return; }
+      if (trIsOwned(it.id)) { trToggleItem(it); return; }
       if (trIsPending(it.id)) { trSimonStart(it); return; }
       const cost = it.cost, have = coinGet();
       if (have < cost) { const msg = shopNeedMsg(cost, have, "for the " + it.name); say(msg); avAlert("Need more coins", msg); return; }
@@ -20803,6 +20855,7 @@
       say("The " + it.name + " is on the tree!");
       tr.data.pending = (tr.data.pending || []).filter(function (id) { return id !== it.id; });
       if (!trIsOwned(it.id)) tr.data.owned.push(it.id);
+      tr.data.off = (tr.data.off || []).filter(function (id) { return id !== it.id; });
       trSave();
       trReveal(it.id);
       trPaintShop();
