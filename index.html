@@ -4595,7 +4595,7 @@
     body[data-page="tree"] header h1, body[data-page="tree"] .page-head { display: none; }
     body[data-page="tree"] header { margin-bottom: 0; }
     body[data-page="tree"] { overflow-x: hidden; }
-    body[data-page="tree"] main { max-width: 72rem; width: 100%; box-sizing: border-box; padding-left: 0.4rem; padding-right: 0.4rem; overflow-x: hidden; }
+    body[data-page="tree"] main { max-width: 72rem; width: 100%; box-sizing: border-box; padding-left: 0.35rem; padding-right: 0.35rem; overflow-x: hidden; }
     .home-fc-row > .home-tr { background: linear-gradient(135deg, #ffe7a0 0%, #e8a020 16%, #1f7a3a 48%, #0d4a28 70%, #8a1830 100%); color: #fff8e8; box-shadow: 0 4px 0 #2a3d18, 0 0 18px rgba(255, 200, 80, 0.55), inset 0 1px 0 rgba(255, 244, 214, 0.55); }
     .home-fc-row > .home-tr .hb-label { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45); }
     .home-fc-row > .home-tr .menu-lb-ico { position: relative; overflow: visible; }
@@ -4607,117 +4607,54 @@
     @keyframes tr-sparkle { 0%, 100% { opacity: 0.25; transform: scale(0.7) rotate(0deg); } 45% { opacity: 1; transform: scale(1.15) rotate(25deg); } 70% { opacity: 0.4; transform: scale(0.8) rotate(40deg); } }
     body[data-page="tree"] .wave-bg > * { visibility: hidden; }
     body[data-page="tree"] .wave-bg { background: #12081c; }
-    .tr-card { max-width: 72rem; margin: 0 auto; width: 100%; box-sizing: border-box; overflow: hidden; overflow-x: hidden; color: #fff8e8; font-family: var(--ui-font); padding: 0.35rem 0.4rem 0.5rem; background: #160c24; border-radius: 1.15rem; }
-    .tr-top { display: -webkit-box; display: flex; -webkit-box-orient: horizontal; -webkit-box-direction: normal; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-box-align: center; align-items: center; margin: 0 0 0.35rem; overflow-x: hidden; }
-    .tr-back { margin: 0 0.45rem 0.3rem 0; min-height: 2.6rem; min-width: 4.6rem; padding: 0 0.75rem; border-radius: 0.85rem; border: 2px solid rgba(255,255,255,0.45); background: rgba(8, 20, 36, 0.55); color: #fff8e8; font: 800 1rem/1 var(--ui-font); cursor: pointer; box-shadow: 0 2px 0 rgba(0,0,0,0.35); }
+    .tr-card { max-width: 72rem; margin: 0 auto; width: 100%; box-sizing: border-box; overflow: hidden; overflow-x: hidden; color: #fff8e8; font-family: var(--ui-font); padding: 0.25rem 0.3rem 0.35rem; background: #160c24; border-radius: 1.15rem; }
+    .tr-top { display: -webkit-box; display: flex; -webkit-box-orient: horizontal; -webkit-box-direction: normal; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-box-align: center; align-items: center; margin: 0 0 0.2rem; overflow-x: hidden; }
+    .tr-back { margin: 0 0.4rem 0.2rem 0; min-height: 2.4rem; min-width: 4.4rem; padding: 0 0.7rem; border-radius: 0.85rem; border: 2px solid rgba(255,255,255,0.45); background: rgba(8, 20, 36, 0.55); color: #fff8e8; font: 800 1rem/1 var(--ui-font); cursor: pointer; box-shadow: 0 2px 0 rgba(0,0,0,0.35); }
     .tr-back:active { -webkit-transform: translateY(2px); transform: translateY(2px); box-shadow: 0 0 0 rgba(0,0,0,0.35); }
-    .tr-title { margin: 0 0.4rem 0.3rem 0; -webkit-box-flex: 1; flex: 1 1 8rem; min-width: 0; font: 800 1.2rem/1.15 var(--ui-font); color: #ffe9a8; text-shadow: 0 1px 3px rgba(0,0,0,0.65); overflow-wrap: break-word; }
-    .tr-top .coin-bank { margin: 0 0 0.3rem auto; padding: 0.25rem 0.65rem; border-radius: 999px; background: rgba(8, 20, 36, 0.55); border: 2px solid rgba(255, 233, 168, 0.45); color: #ffe9a8; font: 800 0.95rem/1.2 var(--ui-font); }
-    .tr-actions { display: -webkit-box; display: flex; -webkit-box-orient: horizontal; -webkit-box-direction: normal; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-box-align: center; align-items: center; width: 100%; margin: 0 0 0.3rem; overflow-x: hidden; }
-    .tr-lit-btn { -webkit-box-flex: 0; flex: 0 1 12rem; max-width: 14rem; margin: 0 0.4rem 0.25rem 0; min-height: 2.7rem; padding: 0.35rem 0.7rem; border-radius: 0.9rem; border: 2px solid #ffe9a8; background: linear-gradient(135deg, #7a4a12 0%, #c47a18 45%, #ffe28a 100%); color: #2a1600; font: 800 1.02rem/1.15 var(--ui-font); cursor: pointer; box-shadow: 0 3px 0 #5a3008, 0 0 10px rgba(255, 200, 80, 0.35); text-align: center; }
+    .tr-title { margin: 0 0.35rem 0.2rem 0; -webkit-box-flex: 1; flex: 1 1 7rem; min-width: 0; font: 800 1.12rem/1.15 var(--ui-font); color: #ffe9a8; text-shadow: 0 1px 3px rgba(0,0,0,0.65); overflow-wrap: break-word; }
+    .tr-top .coin-bank { margin: 0 0 0.2rem auto; padding: 0.22rem 0.6rem; border-radius: 999px; background: rgba(8, 20, 36, 0.55); border: 2px solid rgba(255, 233, 168, 0.45); color: #ffe9a8; font: 800 0.95rem/1.2 var(--ui-font); }
+    .tr-actions { display: -webkit-box; display: flex; -webkit-box-orient: horizontal; -webkit-box-direction: normal; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-box-align: center; align-items: center; width: 100%; margin: 0 0 0.2rem; overflow-x: hidden; }
+    .tr-lit-btn { -webkit-box-flex: 0; flex: 0 1 11rem; max-width: 13rem; margin: 0 0.35rem 0.2rem 0; min-height: 2.4rem; padding: 0.3rem 0.6rem; border-radius: 0.85rem; border: 2px solid #ffe9a8; background: linear-gradient(135deg, #7a4a12 0%, #c47a18 45%, #ffe28a 100%); color: #2a1600; font: 800 0.98rem/1.15 var(--ui-font); cursor: pointer; box-shadow: 0 3px 0 #5a3008, 0 0 10px rgba(255, 200, 80, 0.35); text-align: center; }
     .tr-lit-btn[aria-pressed="true"] { background: linear-gradient(135deg, #1a1030 0%, #4a2080 55%, #ffb14a 100%); color: #fff8e8; border-color: #ffd36a; box-shadow: 0 3px 0 #2a1048, 0 0 16px rgba(255, 180, 60, 0.7); }
     .tr-lit-btn:active { -webkit-transform: translateY(2px); transform: translateY(2px); }
-    .tr-scenes { display: -webkit-box; display: flex; -webkit-box-orient: horizontal; -webkit-box-direction: normal; -webkit-flex-wrap: wrap; flex-wrap: wrap; margin: 0 0 0.25rem; }
-    .tr-scene-btn { display: inline-block; vertical-align: top; width: 3.4rem; height: 2.5rem; margin: 0 0.25rem 0 0; padding: 0; border-radius: 0.55rem; border: 2px solid rgba(255,255,255,0.4); background: #081424; overflow: hidden; cursor: pointer; box-sizing: border-box; }
-    .tr-scene-btn svg { display: block; width: 100%; height: 100%; }
+    .tr-scenes { display: -webkit-box; display: flex; -webkit-box-orient: horizontal; -webkit-box-direction: normal; -webkit-flex-wrap: wrap; flex-wrap: wrap; margin: 0 0 0.15rem; }
+    .tr-scene-btn { display: inline-block; vertical-align: top; width: 3.2rem; height: 2.3rem; margin: 0 0.22rem 0 0; padding: 0; border-radius: 0.5rem; border: 2px solid rgba(255,255,255,0.4); background: #081424; overflow: hidden; cursor: pointer; box-sizing: border-box; }
+    .tr-scene-btn picture, .tr-scene-btn img { display: block; width: 100%; height: 100%; -o-object-fit: cover; object-fit: cover; }
     .tr-scene-btn.on { border-color: #ffe27a; box-shadow: 0 0 0 2px #ffe27a, 0 0 10px rgba(255, 210, 80, 0.7); }
-    .tr-body { width: 100%; overflow-x: hidden; }
-    .tr-stage { position: relative; width: 100%; height: 38vh; min-height: 14.2rem; max-height: 22rem; margin: 0 0 0.4rem; border-radius: 1.1rem; overflow: hidden; overflow-x: hidden; border: 2px solid rgba(255, 233, 168, 0.32); box-shadow: 0 4px 0 rgba(0,0,0,0.35); box-sizing: border-box; -webkit-tap-highlight-color: transparent; background: #152456; }
+    .tr-body { position: relative; width: 100%; overflow-x: hidden; }
+    .tr-stage { position: relative; width: 100%; height: 58vh; min-height: 18rem; max-height: 36rem; margin: 0 0 0.3rem; border-radius: 1.05rem; overflow: hidden; overflow-x: hidden; border: 2px solid rgba(255, 233, 168, 0.32); box-shadow: 0 4px 0 rgba(0,0,0,0.35); box-sizing: border-box; -webkit-tap-highlight-color: transparent; background: #152456; }
     .tr-card.scene-lanai .tr-stage { background: #140a28; }
     .tr-card.scene-room .tr-stage { background: #4a201c; }
     .tr-bg, .tr-veil, .tr-flakes { position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
     .tr-bg { z-index: 0; }
-    .tr-bg svg { display: block; width: 100%; height: 100%; }
-    .tr-flakes { z-index: 6; overflow: hidden; }
-    .tr-flake { position: absolute; top: -8%; width: 5px; height: 5px; margin-left: -3px; background: #fff; border-radius: 50%; opacity: 0.9; box-shadow: 0 0 6px #fff; -webkit-animation: tr-fall 10s linear infinite; animation: tr-fall 10s linear infinite; }
-    @-webkit-keyframes tr-fall { from { -webkit-transform: translateY(0); } to { -webkit-transform: translateY(32rem); } }
-    @keyframes tr-fall { from { transform: translateY(0); } to { transform: translateY(32rem); } }
-    .tr-veil { z-index: 1; background: rgba(2, 4, 16, 0); }
-    .tr-card.is-lit .tr-veil { background: #020410; background: radial-gradient(circle at 50% 46%, rgba(2,4,16,0) 22%, rgba(2,4,16,0.28) 48%, rgba(2,4,16,0.62) 78%); }
-    .tr-forest { position: absolute; left: 0; right: 0; top: 0; bottom: -4%; z-index: 3; }
-    .tr-canopy { position: absolute; left: 0; right: 0; top: 0; height: 84%; }
-    .tr-tree { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-    .tr-card.is-lit .tr-tree { -webkit-filter: drop-shadow(0 0 22px rgba(255, 210, 80, 0.9)) drop-shadow(0 0 10px rgba(255, 140, 40, 0.55)); filter: drop-shadow(0 0 22px rgba(255, 210, 80, 0.9)) drop-shadow(0 0 10px rgba(255, 140, 40, 0.55)); }
-    .tr-card.is-lit .tr-inner-glow { opacity: 1; }
-    .tr-card.tr-lite .tr-tree, .tr-card.tr-lite.is-lit .tr-tree { -webkit-filter: none; filter: none; }
-    .tr-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
-    .tr-bit { position: absolute; width: 13%; margin-left: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; z-index: 2; }
-    .tr-bit svg { display: block; width: 100%; height: auto; overflow: visible; pointer-events: none; }
-    .tr-bit.kind-fancy { width: 16%; }
-    .tr-bit.kind-topper { width: 22%; z-index: 5; left: 50%; top: 2%; -webkit-transform: translate(-50%, -40%); transform: translate(-50%, -40%); }
-    .tr-drape { position: absolute; top: 8%; left: 6%; width: 88%; height: 86%; pointer-events: none; overflow: visible; }
-    .tr-drape .tr-hit { pointer-events: auto; cursor: pointer; }
-    .tr-drape svg { width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-    .tr-gifts { position: absolute; left: 10%; right: 10%; top: 78%; bottom: 0; z-index: 4; }
-    .tr-gift { position: absolute; width: 22%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-    .tr-gift svg { display: block; width: 100%; height: auto; overflow: visible; pointer-events: none; }
-    .tr-gift.kind-stack { width: 30%; }
-    .tr-hold-hint { position: absolute; left: 6%; right: 6%; bottom: 2%; z-index: 8; margin: 0; padding: 0.3rem 0.5rem; border-radius: 0.7rem; background: rgba(8, 16, 32, 0.78); border: 1px solid rgba(255,233,168,0.45); font: 800 0.88rem/1.25 var(--ui-font); color: #ffe9a8; text-align: center; pointer-events: none; }
-    .tr-shop { width: 100%; overflow-x: hidden; box-sizing: border-box; }
-    .tr-shop { background: #16102c; border-radius: 0.9rem; padding: 0.35rem 0.3rem 0.25rem; box-sizing: border-box; }
-    .tr-hint { margin: 0 0 0.25rem; font: 700 0.78rem/1.25 var(--ui-font); color: #ffe9a8; text-shadow: 0 1px 3px rgba(0,0,0,0.6); }
-    .tr-tabs { display: block; overflow: hidden; font-size: 0; text-align: left; margin: 0 0 0.3rem; }
-    .tr-tab { display: inline-block; box-sizing: border-box; width: 32.3%; margin: 0 1% 0.28rem 0; vertical-align: top; min-height: 2.35rem; padding: 0.22rem 0.15rem; border-radius: 0.75rem; border: 2px solid rgba(255,255,255,0.28); background: #221a40; color: #fff8e8; font: 800 0.82rem/1.1 var(--ui-font); text-align: center; cursor: pointer; }
-    .tr-tab:nth-child(3n) { margin-right: 0; }
-    .tr-tab.on { background: #ffe27a; color: #3a2400; border-color: #fff4c8; box-shadow: 0 3px 0 #a87412; }
-    .tr-grid { display: block; overflow-x: hidden; overflow-y: auto; max-height: 11.2rem; font-size: 0; text-align: left; -webkit-overflow-scrolling: touch; }
-    .tr-tile { display: inline-block; box-sizing: border-box; width: 23.5%; margin: 0 2% 0.4rem 0; vertical-align: top; padding: 0.28rem 0.2rem 0.22rem; border-radius: 0.75rem; border: 2px solid rgba(255,255,255,0.28); background: #1c1638; color: #fff8e8; font: 800 0.72rem/1.15 var(--ui-font); text-align: center; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
-    .tr-tile:nth-child(4n) { margin-right: 0; }
-    .tr-tile .tr-ico { display: block; width: 100%; height: 0; padding-bottom: 92%; position: relative; margin: 0 0 0.15rem; }
-    .tr-tile .tr-ico svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: visible; }
-    .tr-tile .tr-nm { display: block; font-size: 0.7rem; line-height: 1.15; max-height: 2.3em; overflow: hidden; }
-    .tr-tile .tr-st { display: block; margin-top: 0.1rem; font-size: 0.72rem; color: #ffe9a8; }
-    .tr-tile .tr-st.poor { color: #ffb0b0; }
-    .tr-tile.on-tree { border-color: #7dffb0; box-shadow: 0 0 0 1px #7dffb0; }
-    .tr-tile:active { -webkit-transform: scale(0.97); transform: scale(0.97); }
-    .tr-ghost { position: absolute; width: 3.2rem; height: 3.2rem; margin: -1.6rem 0 0 -1.6rem; pointer-events: none; z-index: 80; display: none; }
-    .tr-ghost.show { display: block; }
-    .tr-ghost svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.45)); }
-    .tr-bulb { -webkit-animation: tr-twinkle 1.6s ease-in-out infinite; animation: tr-twinkle 1.6s ease-in-out infinite; }
-    .tr-card.is-lit .tr-bulb { -webkit-animation-duration: 0.9s; animation-duration: 0.9s; }
-    @-webkit-keyframes tr-twinkle { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
-    @keyframes tr-twinkle { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
-    .tr-card.is-lit .tr-bulb { filter: drop-shadow(0 0 4px rgba(255, 230, 120, 0.95)); }
-    .tr-card.tr-lite .tr-bulb, .tr-card.tr-lite.is-lit .tr-bulb { filter: none; }
-    .tr-flame { -webkit-transform-origin: 50% 100%; transform-origin: 50% 100%; -webkit-animation: tr-flicker 0.7s ease-in-out infinite alternate; animation: tr-flicker 0.7s ease-in-out infinite alternate; }
-    @-webkit-keyframes tr-flicker { from { -webkit-transform: scaleY(0.92) scaleX(1.04); opacity: 0.85; } to { -webkit-transform: scaleY(1.08) scaleX(0.96); opacity: 1; } }
-    @keyframes tr-flicker { from { transform: scaleY(0.92) scaleX(1.04); opacity: 0.85; } to { transform: scaleY(1.08) scaleX(0.96); opacity: 1; } }
-    .tr-wave-shine { -webkit-animation: tr-wave 4.5s ease-in-out infinite; animation: tr-wave 4.5s ease-in-out infinite; }
-    @-webkit-keyframes tr-wave { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.7; } }
-    @keyframes tr-wave { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.7; } }
-    .tr-star-tw { -webkit-animation: tr-star 2.8s ease-in-out infinite; animation: tr-star 2.8s ease-in-out infinite; }
-    @-webkit-keyframes tr-star { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
-    @keyframes tr-star { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
-    .tr-card.scene-lanai .tr-snowcaps { display: none; }
-    .tr-card.scene-lanai .tr-flakes { display: none; }
-    @media (min-width: 760px) {
-      .tr-title { font-size: 1.45rem; }
-      .tr-body { display: -webkit-box; display: flex; -webkit-box-orient: horizontal; -webkit-box-direction: normal; flex-direction: row; -webkit-box-align: stretch; align-items: stretch; }
-      .tr-stage { -webkit-box-flex: 1; flex: 1 1 56%; margin: 0 0.7rem 0 0; height: 68vh; min-height: 26rem; max-height: 42rem; }
-      .tr-shop { -webkit-box-flex: 1; flex: 1 1 42%; min-width: 0; }
-      .tr-grid { max-height: 28rem; }
-      .tr-tab { width: 15.6%; margin: 0 0.5% 0.3rem; font-size: 0.88rem; }
-      .tr-tab:nth-child(3n) { margin-right: 0.5%; }
-      .tr-tile { width: 18.4%; margin: 0 2% 0.45rem 0; }
-      .tr-tile:nth-child(4n) { margin-right: 2%; }
-      .tr-tile:nth-child(5n) { margin-right: 0; }
-      .tr-tile .tr-nm { font-size: 0.78rem; }
-    }
-    @media (min-width: 1000px) {
-      .tr-stage { height: 72vh; }
-      .tr-tile { width: 15%; margin: 0 2% 0.5rem 0; }
-      .tr-tile:nth-child(5n) { margin-right: 2%; }
-      .tr-tile:nth-child(6n) { margin-right: 0; }
-    }
-
-    .tr-scene-btn picture, .tr-scene-btn img { display: block; width: 100%; height: 100%; -o-object-fit: cover; object-fit: cover; }
     .tr-bg picture, .tr-bg img { display: block; width: 100%; height: 100%; -o-object-fit: cover; object-fit: cover; object-position: center center; }
-    .tr-tree-pic { position: absolute; left: 50%; bottom: -1%; height: 97%; width: auto; max-width: 92%; -webkit-transform: translateX(-50%); transform: translateX(-50%); pointer-events: none; z-index: 1; }
-    .tr-tree-pic img { display: block; height: 100%; width: auto; max-width: 100%; -o-object-fit: contain; object-fit: contain; pointer-events: none; }
-    .tr-card.is-lit .tr-tree-pic { -webkit-filter: drop-shadow(0 0 22px rgba(255, 210, 80, 0.9)) drop-shadow(0 0 10px rgba(255, 140, 40, 0.55)); filter: drop-shadow(0 0 22px rgba(255, 210, 80, 0.9)) drop-shadow(0 0 10px rgba(255, 140, 40, 0.55)); }
-    .tr-card.tr-lite .tr-tree-pic, .tr-card.tr-lite.is-lit .tr-tree-pic { -webkit-filter: none; filter: none; }
+    .tr-flakes { z-index: 6; overflow: hidden; }
+    .tr-flakes.tr-flakes-far { z-index: 5; }
+    .tr-flakes.tr-flakes-near { z-index: 7; }
+    .tr-flake { position: absolute; top: -8%; width: 5px; height: 5px; margin-left: -3px; background: #fff; border-radius: 50%; opacity: 0.9; box-shadow: 0 0 6px #fff; -webkit-animation: tr-fall 10s linear infinite; animation: tr-fall 10s linear infinite; }
+    .tr-flake.tr-flake-near { box-shadow: 0 0 8px #fff; }
+    @-webkit-keyframes tr-fall { from { -webkit-transform: translateY(0); } to { -webkit-transform: translateY(40rem); } }
+    @keyframes tr-fall { from { transform: translateY(0); } to { transform: translateY(40rem); } }
+    .tr-veil { z-index: 1; background: rgba(2, 4, 16, 0); }
+    .tr-card.is-lit .tr-veil { background: #020410; background: radial-gradient(circle at 50% 52%, rgba(2,4,16,0) 24%, rgba(2,4,16,0.22) 52%, rgba(2,4,16,0.55) 82%); }
+    .tr-tree-stack { position: absolute; left: 50%; bottom: 1%; height: 80%; z-index: 4; -webkit-transform: translateX(-50%); transform: translateX(-50%); pointer-events: none; }
+    .tr-tree-stack .tr-tree-pic { display: block; height: 100%; }
+    .tr-tree-stack .tr-tree-pic img { display: block; height: 100%; width: auto; max-width: none; -o-object-fit: contain; object-fit: contain; pointer-events: none; }
+    .tr-tree-stack .tr-layer { position: absolute; left: 0; bottom: 0; height: 100%; opacity: 0; }
+    .tr-tree-stack .tr-layer img { display: block; height: 100%; width: auto; pointer-events: none; }
+    .tr-tree-stack .tr-layer.on { opacity: 1; }
+    .tr-tree-stack .tr-layer.reveal { -webkit-animation: tr-reveal 0.9s ease-out; animation: tr-reveal 0.9s ease-out; }
+    @-webkit-keyframes tr-reveal { 0% { opacity: 0; -webkit-filter: brightness(2.2) saturate(1.4); } 40% { opacity: 1; -webkit-filter: brightness(1.6); } 100% { opacity: 1; -webkit-filter: none; } }
+    @keyframes tr-reveal { 0% { opacity: 0; filter: brightness(2.2) saturate(1.4); } 40% { opacity: 1; filter: brightness(1.6); } 100% { opacity: 1; filter: none; } }
+    .tr-card.is-lit .tr-tree-pic { -webkit-filter: drop-shadow(0 0 18px rgba(255, 210, 80, 0.55)); filter: drop-shadow(0 0 18px rgba(255, 210, 80, 0.55)); }
+    .tr-card.is-lit .tr-layer[data-id="d-warm"] img, .tr-card.is-lit .tr-layer[data-id="d-rainbow"] img {
+      -webkit-filter: drop-shadow(0 0 8px rgba(255, 220, 120, 0.95)) drop-shadow(0 0 16px rgba(255, 160, 60, 0.5));
+      filter: drop-shadow(0 0 8px rgba(255, 220, 120, 0.95)) drop-shadow(0 0 16px rgba(255, 160, 60, 0.5));
+      -webkit-animation: tr-twinkle 1.3s ease-in-out infinite; animation: tr-twinkle 1.3s ease-in-out infinite; }
+    .tr-card.tr-lite.is-lit .tr-tree-pic, .tr-card.tr-lite.is-lit .tr-layer img { -webkit-filter: none; filter: none; -webkit-animation: none; animation: none; }
+    @-webkit-keyframes tr-twinkle { 0%, 100% { opacity: 0.82; } 50% { opacity: 1; } }
+    @keyframes tr-twinkle { 0%, 100% { opacity: 0.82; } 50% { opacity: 1; } }
     .tr-shimmer { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 9; pointer-events: none; display: none;
-      background: -webkit-linear-gradient(left, rgba(255,255,255,0.05) 0%, rgba(255,248,220,0.32) 46%, rgba(255,255,255,0.05) 80%);
       background: linear-gradient(110deg, rgba(255,255,255,0.05) 0%, rgba(255,248,220,0.32) 46%, rgba(255,255,255,0.05) 80%);
       background-size: 220% 100%;
       -webkit-animation: tr-shimmer 1.15s ease-in-out infinite; animation: tr-shimmer 1.15s ease-in-out infinite; }
@@ -4730,47 +4667,76 @@
       background: radial-gradient(circle, rgba(255,170,50,0.9) 0%, rgba(255,90,10,0.4) 42%, rgba(255,40,0,0) 72%);
       mix-blend-mode: screen;
       -webkit-animation: tr-flicker 0.7s ease-in-out infinite alternate; animation: tr-flicker 0.7s ease-in-out infinite alternate; }
-    .tr-flame-a, .tr-flame-b { position: absolute; bottom: 18%; left: 38%; width: 24%; height: 48%; margin-left: 0;
+    .tr-flame { -webkit-transform-origin: 50% 100%; transform-origin: 50% 100%; -webkit-animation: tr-flicker 0.7s ease-in-out infinite alternate; animation: tr-flicker 0.7s ease-in-out infinite alternate; }
+    .tr-flame-a, .tr-flame-b { position: absolute; bottom: 18%; left: 38%; width: 24%; height: 48%;
       background: radial-gradient(circle at 50% 80%, #fff4c8 0%, #ffb14a 28%, #ff5a10 62%, rgba(255,60,0,0) 78%);
-      border-radius: 50% 50% 40% 40%;
-      mix-blend-mode: screen;
+      border-radius: 50% 50% 40% 40%; mix-blend-mode: screen;
       -webkit-transform-origin: 50% 100%; transform-origin: 50% 100%;
       -webkit-animation: tr-flicker 0.55s ease-in-out infinite alternate; animation: tr-flicker 0.55s ease-in-out infinite alternate; }
     .tr-flame-b { left: 48%; width: 18%; height: 38%; -webkit-animation-duration: 0.4s; animation-duration: 0.4s; }
+    @-webkit-keyframes tr-flicker { from { -webkit-transform: scaleY(0.92) scaleX(1.04); opacity: 0.85; } to { -webkit-transform: scaleY(1.08) scaleX(0.96); opacity: 1; } }
+    @keyframes tr-flicker { from { transform: scaleY(0.92) scaleX(1.04); opacity: 0.85; } to { transform: scaleY(1.08) scaleX(0.96); opacity: 1; } }
     .tr-ocean { position: absolute; left: 0; right: 0; top: 45%; height: 18%; z-index: 2; pointer-events: none; display: none;
-      background: -webkit-linear-gradient(left, rgba(180,220,255,0) 0%, rgba(230,245,255,0.3) 42%, rgba(255,255,255,0.2) 52%, rgba(180,220,255,0.22) 62%, rgba(180,220,255,0) 100%);
       background: linear-gradient(90deg, rgba(180,220,255,0) 0%, rgba(230,245,255,0.3) 42%, rgba(255,255,255,0.2) 52%, rgba(180,220,255,0.22) 62%, rgba(180,220,255,0) 100%);
-      background-size: 200% 100%;
-      mix-blend-mode: screen;
+      background-size: 200% 100%; mix-blend-mode: screen;
       -webkit-animation: tr-ocean 5s ease-in-out infinite; animation: tr-ocean 5s ease-in-out infinite; }
     .tr-card.scene-lanai .tr-ocean { display: block; }
     @-webkit-keyframes tr-ocean { 0%, 100% { background-position: 0 0; opacity: 0.35; } 50% { background-position: 80% 0; opacity: 0.8; } }
     @keyframes tr-ocean { 0%, 100% { background-position: 0 0; opacity: 0.35; } 50% { background-position: 80% 0; opacity: 0.8; } }
-    .tr-light-glow { position: absolute; left: 8%; top: 6%; width: 84%; height: 78%; pointer-events: none; z-index: 2; opacity: 0;
-      background: radial-gradient(circle at 50% 40%, rgba(255,210,90,0.5) 0%, rgba(255,90,130,0.16) 38%, rgba(90,180,255,0.12) 58%, rgba(0,0,0,0) 72%);
-      mix-blend-mode: screen; }
-    .tr-card.is-lit .tr-light-glow { opacity: 1; }
-    .tr-flakes.tr-flakes-far { z-index: 5; }
-    .tr-flakes.tr-flakes-near { z-index: 7; }
-    .tr-flake.tr-flake-near { box-shadow: 0 0 8px #fff; }
-    .tr-swag { position: absolute; left: 50%; pointer-events: auto; cursor: pointer; z-index: 1; }
-    .tr-swag picture, .tr-swag img { display: block; width: 100%; height: auto; pointer-events: none; }
-    .tr-card.is-lit .tr-swag-lights img {
-      -webkit-filter: drop-shadow(0 0 8px rgba(255, 220, 120, 0.95)) drop-shadow(0 0 16px rgba(255, 160, 60, 0.55));
-      filter: drop-shadow(0 0 8px rgba(255, 220, 120, 0.95)) drop-shadow(0 0 16px rgba(255, 160, 60, 0.55));
-      -webkit-animation: tr-twinkle 1.2s ease-in-out infinite; animation: tr-twinkle 1.2s ease-in-out infinite; }
-    .tr-card.tr-lite.is-lit .tr-swag-lights img { -webkit-filter: drop-shadow(0 0 4px rgba(255, 220, 120, 0.7)); filter: drop-shadow(0 0 4px rgba(255, 220, 120, 0.7)); -webkit-animation: none; animation: none; }
-    .tr-bit picture, .tr-bit img, .tr-gift picture, .tr-gift img { display: block; width: 100%; height: auto; overflow: visible; pointer-events: none; }
-    .tr-card.is-lit .tr-bit img { -webkit-filter: drop-shadow(0 0 6px rgba(255, 230, 140, 0.55)); filter: drop-shadow(0 0 6px rgba(255, 230, 140, 0.55)); }
-    .tr-card.tr-lite.is-lit .tr-bit img { -webkit-filter: none; filter: none; }
+    .tr-party { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 8; pointer-events: none; overflow: hidden; }
+    .tr-party i { position: absolute; top: -6%; width: 8px; height: 8px; border-radius: 2px;
+      -webkit-animation: tr-confetti 1.5s ease-in forwards; animation: tr-confetti 1.5s ease-in forwards; }
+    @-webkit-keyframes tr-confetti { 0% { -webkit-transform: translateY(0) rotate(0deg); opacity: 1; } 100% { -webkit-transform: translateY(28rem) rotate(220deg); opacity: 0; } }
+    @keyframes tr-confetti { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(28rem) rotate(220deg); opacity: 0; } }
+    .tr-shop { width: 100%; overflow-x: hidden; box-sizing: border-box; background: #16102c; border-radius: 0.85rem; padding: 0.28rem 0.28rem 0.2rem; }
+    .tr-hint { margin: 0 0 0.2rem; font: 700 0.74rem/1.25 var(--ui-font); color: #ffe9a8; text-shadow: 0 1px 3px rgba(0,0,0,0.6); }
+    .tr-grid { display: block; overflow-x: hidden; overflow-y: auto; max-height: 9.4rem; font-size: 0; text-align: left; -webkit-overflow-scrolling: touch; }
+    .tr-tile { display: inline-block; box-sizing: border-box; width: 18.4%; margin: 0 2% 0.32rem 0; vertical-align: top; padding: 0.2rem 0.12rem 0.18rem; border-radius: 0.65rem; border: 2px solid rgba(255,255,255,0.28); background: #1c1638; color: #fff8e8; font: 800 0.62rem/1.15 var(--ui-font); text-align: center; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+    .tr-tile:nth-child(5n) { margin-right: 0; }
+    .tr-tile .tr-ico { display: block; width: 100%; height: 0; padding-bottom: 88%; position: relative; margin: 0 0 0.1rem; }
     .tr-tile .tr-ico picture, .tr-tile .tr-ico img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; -o-object-fit: contain; object-fit: contain; pointer-events: none; }
-    .tr-ghost picture, .tr-ghost img { width: 100%; height: 100%; -o-object-fit: contain; object-fit: contain; pointer-events: none; -webkit-filter: drop-shadow(0 2px 4px rgba(0,0,0,0.45)); filter: drop-shadow(0 2px 4px rgba(0,0,0,0.45)); }
+    .tr-tile .tr-nm { display: block; font-size: 0.62rem; line-height: 1.15; max-height: 2.3em; overflow: hidden; }
+    .tr-tile .tr-st { display: block; margin-top: 0.06rem; font-size: 0.66rem; color: #ffe9a8; }
+    .tr-tile .tr-st.poor { color: #ffb0b0; }
+    .tr-tile.on-tree { border-color: #7dffb0; box-shadow: 0 0 0 1px #7dffb0; }
+    .tr-tile.pending { border-color: #ffd36a; box-shadow: 0 0 0 1px #ffd36a; }
+    .tr-tile:active { -webkit-transform: scale(0.97); transform: scale(0.97); }
+    .tr-simon { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 20; display: none; background: rgba(8, 4, 20, 0.86); text-align: center; padding: 0.7rem 0.5rem 0.6rem; overflow-x: hidden; overflow-y: auto; box-sizing: border-box; }
+    .tr-card.tr-simon-on .tr-simon { display: block; }
+    .tr-simon-msg { margin: 0 0 0.45rem; font: 800 1.05rem/1.3 var(--ui-font); color: #ffe9a8; text-shadow: 0 1px 3px #000; }
+    .tr-simon-sub { margin: 0 0 0.5rem; font: 700 0.82rem/1.3 var(--ui-font); color: #fff8e8; }
+    .tr-simon-pad { max-width: 22rem; margin: 0 auto; overflow: hidden; }
+    .tr-simon-btn { display: inline-block; vertical-align: top; width: 44%; height: 5rem; margin: 0 2.5% 0.55rem; padding: 0; border-radius: 1.15rem; border: 3px solid rgba(255,255,255,0.55); font: 800 1.15rem/5rem var(--ui-font); color: #fff; cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,0.35); -webkit-tap-highlight-color: transparent; }
+    .tr-simon-btn.tr-s-red { background: #c01428; }
+    .tr-simon-btn.tr-s-green { background: #128a38; }
+    .tr-simon-btn.tr-s-gold { background: #d4a010; color: #2a1600; }
+    .tr-simon-btn.tr-s-blue { background: #1850d0; }
+    .tr-simon-btn.on, .tr-simon-btn:active { -webkit-transform: scale(1.04); transform: scale(1.04); box-shadow: 0 0 0 3px #fff, 0 0 22px rgba(255, 240, 180, 0.95); }
+    .tr-simon-btn.tr-s-red.on { background: #ff3a4e; }
+    .tr-simon-btn.tr-s-green.on { background: #22d05a; }
+    .tr-simon-btn.tr-s-gold.on { background: #ffe056; }
+    .tr-simon-btn.tr-s-blue.on { background: #3a8aff; }
     .tr-card.tr-lite .tr-fire-glow, .tr-card.tr-lite .tr-flame-a, .tr-card.tr-lite .tr-flame-b, .tr-card.tr-lite .tr-ocean { -webkit-animation: none; animation: none; }
+    @media (min-width: 760px) {
+      .tr-title { font-size: 1.35rem; }
+      .tr-body { display: -webkit-box; display: flex; -webkit-box-orient: horizontal; -webkit-box-direction: normal; flex-direction: row; -webkit-box-align: stretch; align-items: stretch; }
+      .tr-stage { -webkit-box-flex: 1; flex: 1 1 64%; margin: 0 0.65rem 0 0; height: 74vh; min-height: 28rem; max-height: 48rem; }
+      .tr-shop { -webkit-box-flex: 1; flex: 1 1 34%; min-width: 0; max-width: 24rem; }
+      .tr-grid { max-height: 34rem; }
+      .tr-tile { width: 30.6%; margin: 0 3% 0.45rem 0; font-size: 0.72rem; }
+      .tr-tile:nth-child(5n) { margin-right: 3%; }
+      .tr-tile:nth-child(3n) { margin-right: 0; }
+      .tr-tile .tr-nm { font-size: 0.74rem; }
+      .tr-simon-btn { height: 6.4rem; font-size: 1.3rem; line-height: 6.4rem; }
+      .tr-simon-msg { font-size: 1.3rem; }
+    }
+    @media (min-width: 1000px) {
+      .tr-stage { height: 80vh; max-height: 54rem; }
+    }
     @media (prefers-reduced-motion: reduce) {
-      .home-fc-row > .home-tr .tr-spark, .tr-flake, .tr-bulb, .tr-flame, .tr-flame-a, .tr-flame-b, .tr-fire-glow, .tr-wave-shine, .tr-star-tw, .tr-ocean, .tr-shimmer, .tr-swag-lights img { -webkit-animation: none; animation: none; }
-      .tr-flake { display: none; }
-      .tr-shimmer { display: none; }
-      .tr-back:active, .tr-lit-btn:active, .tr-tile:active { -webkit-transform: none; transform: none; }
+      .home-fc-row > .home-tr .tr-spark, .tr-flake, .tr-flame, .tr-flame-a, .tr-flame-b, .tr-fire-glow, .tr-ocean, .tr-shimmer, .tr-layer.reveal, .tr-party i, .tr-card.is-lit .tr-layer img { -webkit-animation: none; animation: none; }
+      .tr-flake, .tr-shimmer, .tr-party { display: none; }
+      .tr-back:active, .tr-lit-btn:active, .tr-tile:active, .tr-simon-btn.on, .tr-simon-btn:active { -webkit-transform: none; transform: none; }
     }
 
   </style>
@@ -20324,62 +20290,47 @@
     });
     // ---- Decorate the Tree: per-kid local tree, coin shop, three scenes. Not stored in avatar JSON. ----
     const TREE_KEY = "mf-tree";
-    const TR_TABS = [["baubles", "Baubles"], ["fancy", "Fancy"], ["lights", "Lights"], ["garland", "Garland"], ["gifts", "Gifts"], ["stars", "Stars"]];
     const TR_SCENES = [["snow", "Snowy night"], ["lanai", "Hawaii lanai"], ["room", "Living room"]];
     const TR_ITEMS = [
-      { id: "b-red", tab: "baubles", name: "Red bauble", cost: 2, kind: "bauble", fill: "#e31b2d", hi: "#ff8a90" },
-      { id: "b-gold", tab: "baubles", name: "Gold bauble", cost: 3, kind: "bauble", fill: "#e6b325", hi: "#fff0a8" },
-      { id: "b-blue", tab: "baubles", name: "Blue bauble", cost: 3, kind: "bauble", fill: "#2a6dff", hi: "#a8c8ff" },
-      { id: "b-green", tab: "baubles", name: "Green bauble", cost: 2, kind: "bauble", fill: "#17a34a", hi: "#9af0b0" },
-      { id: "b-purple", tab: "baubles", name: "Purple bauble", cost: 3, kind: "bauble", fill: "#8b3dff", hi: "#d4b0ff" },
-      { id: "b-silver", tab: "baubles", name: "Silver bauble", cost: 4, kind: "bauble", fill: "#c9d2e0", hi: "#ffffff" },
-      { id: "b-pink", tab: "baubles", name: "Pink bauble", cost: 3, kind: "bauble", fill: "#ff5fa8", hi: "#ffd0e8" },
-      { id: "b-teal", tab: "baubles", name: "Teal bauble", cost: 3, kind: "bauble", fill: "#14b8a6", hi: "#b6fff3" },
-      { id: "b-stripe", tab: "baubles", name: "Candy stripe", cost: 5, kind: "stripe" },
-      { id: "b-glitter", tab: "baubles", name: "Glitter glass", cost: 5, kind: "glitter", fill: "#7ad7ff", hi: "#fff" },
-      { id: "b-ice", tab: "baubles", name: "Icy bauble", cost: 5, kind: "ice" },
-      { id: "f-pine", tab: "fancy", name: "Pinecone", cost: 6, kind: "pine" },
-      { id: "f-bow", tab: "fancy", name: "Velvet bow", cost: 7, kind: "bow" },
-      { id: "f-cane", tab: "fancy", name: "Candy cane", cost: 8, kind: "cane" },
-      { id: "f-flake", tab: "fancy", name: "Snowflake", cost: 8, kind: "flake" },
-      { id: "f-heart", tab: "fancy", name: "Heart", cost: 8, kind: "heart" },
-      { id: "f-cookie", tab: "fancy", name: "Ginger cookie", cost: 10, kind: "cookie" },
-      { id: "f-bell", tab: "fancy", name: "Golden bell", cost: 12, kind: "bell" },
-      { id: "f-crystal", tab: "fancy", name: "Ice crystal", cost: 12, kind: "crystal" },
-      { id: "f-dove", tab: "fancy", name: "Peace dove", cost: 15, kind: "dove" },
-      { id: "f-angel", tab: "fancy", name: "Angel", cost: 18, kind: "angel" },
-      { id: "l-warm", tab: "lights", name: "Warm lights", cost: 10, kind: "lights", pal: ["#ffd36a", "#ffecb0", "#ffb14a"] },
-      { id: "l-multi", tab: "lights", name: "Rainbow lights", cost: 12, kind: "lights", pal: ["#ff4d4d", "#ffd12a", "#3ee07a", "#4da3ff", "#d27aff"] },
-      { id: "l-ice", tab: "lights", name: "Icicle lights", cost: 15, kind: "lights", pal: ["#d9f6ff", "#9ad8ff", "#ffffff"] },
-      { id: "l-candy", tab: "lights", name: "Candy lights", cost: 14, kind: "lights", pal: ["#ff4d6a", "#ffffff", "#3ecf6a", "#ff4d6a"] },
-      { id: "g-green", tab: "garland", name: "Green garland", cost: 8, kind: "garland", pal: ["#1f8a3a", "#2fb64e", "#0d5a20"] },
-      { id: "g-gold", tab: "garland", name: "Gold tinsel", cost: 10, kind: "garland", pal: ["#f0c44a", "#fff0a8", "#c49218"] },
-      { id: "g-pop", tab: "garland", name: "Popcorn", cost: 8, kind: "garland", pal: ["#fff6d8", "#f0d9a0", "#ffe9c4"] },
-      { id: "g-berry", tab: "garland", name: "Berry garland", cost: 12, kind: "garland", pal: ["#1f8a3a", "#e31b2d", "#7a1020"] },
-      { id: "g-ribbon", tab: "garland", name: "Red ribbon", cost: 14, kind: "garland", pal: ["#d0142c", "#ff6a7a", "#8a1020"] },
-      { id: "p-red", tab: "gifts", name: "Red present", cost: 6, kind: "gift", box: "#d0142c", rib: "#ffd24a" },
-      { id: "p-gold", tab: "gifts", name: "Gold present", cost: 8, kind: "gift", box: "#e6b325", rib: "#fff6d0" },
-      { id: "p-blue", tab: "gifts", name: "Blue present", cost: 6, kind: "gift", box: "#2a62d8", rib: "#ffd24a" },
-      { id: "p-stripe", tab: "gifts", name: "Stripe present", cost: 10, kind: "gift-stripe" },
-      { id: "p-bow", tab: "gifts", name: "Big bow gift", cost: 12, kind: "gift-bow" },
-      { id: "p-stack", tab: "gifts", name: "Gift stack", cost: 20, kind: "gift-stack" },
-      { id: "t-gold", tab: "stars", name: "Gold star", cost: 15, kind: "star", fill: "#ffd24a", hi: "#fff6c8" },
-      { id: "t-silver", tab: "stars", name: "Silver star", cost: 15, kind: "star", fill: "#e0e6f0", hi: "#ffffff" },
-      { id: "t-glow", tab: "stars", name: "Glowing star", cost: 22, kind: "star-glow" },
-      { id: "t-snow", tab: "stars", name: "Snowflake topper", cost: 20, kind: "top-flake" },
-      { id: "t-angel", tab: "stars", name: "Angel topper", cost: 25, kind: "top-angel" },
-      { id: "t-crown", tab: "stars", name: "Sparkle crown", cost: 30, kind: "crown" }
+      { id: "d-red", name: "Red baubles", cost: 5, kind: "bauble" },
+      { id: "d-skirt", name: "Tree skirt", cost: 6, kind: "base" },
+      { id: "d-gold", name: "Gold baubles", cost: 8, kind: "bauble" },
+      { id: "d-silver", name: "Blue & silver", cost: 8, kind: "bauble" },
+      { id: "d-cane", name: "Candy canes", cost: 8, kind: "fancy" },
+      { id: "d-warm", name: "Warm lights", cost: 10, kind: "lights" },
+      { id: "d-tinsel", name: "Gold tinsel", cost: 10, kind: "garland" },
+      { id: "d-snow", name: "Snowflakes", cost: 10, kind: "fancy" },
+      { id: "d-ribbon", name: "Red ribbon", cost: 12, kind: "garland" },
+      { id: "d-berry", name: "Berry garland", cost: 12, kind: "garland" },
+      { id: "d-rainbow", name: "Rainbow lights", cost: 14, kind: "lights" },
+      { id: "d-star", name: "Star topper", cost: 16, kind: "topper" },
+      { id: "d-angel", name: "Peace doves", cost: 20, kind: "fancy" },
+      { id: "d-gifts", name: "Presents", cost: 22, kind: "base" },
+      { id: "d-stack", name: "Gift stack", cost: 30, kind: "base" }
     ];
-    const TR_SPOTS = [[50,18],[38,28],[62,28],[28,40],[50,38],[72,40],[22,52],[40,50],[60,50],[78,52],[20,64],[36,62],[50,60],[64,62],[80,64],[26,74],[44,72],[62,74],[50,82]];
-    const TR_GIFT_SPOTS = [[28,58],[50,70],[72,58],[40,88],[62,88],[18,80],[82,80]];
-    const TR_LIGHT_PTS = [
-      [[50,10],[32,18],[22,28],[36,34],[58,30],[78,36],[70,46],[48,48],[28,52],[22,62],[40,66],[62,64],[80,70],[68,80],[46,82]],
-      [[50,12],[68,20],[80,30],[62,36],[40,32],[22,40],[30,50],[52,52],[74,56],[78,68],[58,72],[36,70],[20,78],[34,86],[56,88]],
-      [[50,8],[42,16],[28,22],[20,34],[34,40],[56,36],[76,42],[82,54],[64,58],[42,56],[24,64],[32,74],[54,76],[74,82],[58,90]],
-      [[48,11],[60,19],[74,26],[82,38],[66,44],[44,40],[26,48],[20,58],[38,62],[60,60],[78,66],[72,76],[50,80],[30,84]]
+    const TR_LAYER_ORDER = ["d-skirt", "d-gifts", "d-stack", "d-tinsel", "d-ribbon", "d-berry", "d-warm", "d-rainbow", "d-red", "d-gold", "d-silver", "d-cane", "d-snow", "d-angel", "d-star"];
+    const TR_OLD_MAP = {
+      "b-red": "d-red", "b-stripe": "d-red", "b-pink": "d-red", "f-heart": "d-red",
+      "b-gold": "d-gold", "f-bell": "d-gold",
+      "b-blue": "d-silver", "b-silver": "d-silver", "b-ice": "d-silver", "b-teal": "d-silver", "b-green": "d-silver", "b-purple": "d-silver", "b-glitter": "d-silver",
+      "l-warm": "d-warm", "l-candy": "d-warm", "l-ice": "d-warm", "l-multi": "d-rainbow",
+      "g-ribbon": "d-ribbon", "f-bow": "d-ribbon", "g-gold": "d-tinsel",
+      "g-berry": "d-berry", "g-pop": "d-berry", "g-green": "d-berry", "f-pine": "d-berry",
+      "f-cane": "d-cane", "f-cookie": "d-cane",
+      "f-flake": "d-snow", "t-snow": "d-snow", "f-crystal": "d-snow",
+      "f-angel": "d-angel", "t-angel": "d-angel", "f-dove": "d-angel",
+      "t-gold": "d-star", "t-silver": "d-star", "t-glow": "d-star", "t-crown": "d-star",
+      "p-red": "d-gifts", "p-gold": "d-gifts", "p-blue": "d-gifts", "p-stripe": "d-gifts",
+      "p-bow": "d-stack", "p-stack": "d-stack"
+    };
+    const TR_SIMON_COLS = [
+      { id: "red", name: "Red", freq: 392, cls: "tr-s-red" },
+      { id: "green", name: "Green", freq: 523.25, cls: "tr-s-green" },
+      { id: "gold", name: "Gold", freq: 659.25, cls: "tr-s-gold" },
+      { id: "blue", name: "Blue", freq: 783.99, cls: "tr-s-blue" }
     ];
-    let trSeq = 0, trSoon = 0, trTouched = 0;
-    const tr = { tab: "baubles", hold: null, drag: null, data: null };
+    let trSoon = 0, trTouched = 0, trSimonTimer = 0;
+    const tr = { data: null, simon: null };
 
     function trKid() { return avOwner() || "_"; }
     function trIsLite() {
@@ -20391,30 +20342,77 @@
       if (hc && hc <= 2) return true;
       return false;
     }
-
+    function trReduce() { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
     function trQual() {
       if (!tr._qual) tr._qual = trIsLite() ? "sm" : "hd";
       return tr._qual;
     }
-    function trSceneSrc(scene, ext) { return "assets/tree/" + trQual() + "/" + scene + "." + ext; }
-    function trTreeSrc(ext) { return "assets/tree/" + trQual() + "/tree." + ext; }
-    function trItemSrc(id, ext) { return "assets/tree/item/" + id + "." + ext; }
-    function trThumbSrc(scene, ext) { return "assets/tree/thumbs/" + scene + "." + ext; }
+    function trItem(id) { return TR_ITEMS.filter(function (it) { return it.id === id; })[0] || null; }
+    function trBlank() { return { v: 2, scene: "snow", lit: false, owned: [], pending: [] }; }
+    function trGrantList(arr, into) {
+      if (!Array.isArray(arr)) return;
+      arr.forEach(function (id) { if (trItem(id)) into[id] = true; });
+    }
+    function trClean(d) {
+      const o = trBlank();
+      if (!d || typeof d !== "object") return o;
+      const sc = d.scene;
+      o.scene = (sc === "lanai" || sc === "room") ? sc : "snow";
+      o.lit = !!d.lit;
+      const owned = {}, pending = {};
+      trGrantList(d.owned, owned);
+      if (Array.isArray(d.items)) {
+        d.items.forEach(function (it) {
+          const m = it && TR_OLD_MAP[it.k];
+          if (m) owned[m] = true;
+        });
+      }
+      if (Array.isArray(d.pending)) {
+        d.pending.forEach(function (id) { if (trItem(id) && !owned[id]) pending[id] = true; });
+      }
+      o.owned = TR_ITEMS.filter(function (it) { return owned[it.id]; }).map(function (it) { return it.id; });
+      o.pending = TR_ITEMS.filter(function (it) { return pending[it.id]; }).map(function (it) { return it.id; });
+      return o;
+    }
+    function trReadAll() {
+      try { const v = JSON.parse(localStorage.getItem(TREE_KEY) || "{}"); return v && typeof v === "object" ? v : {}; } catch (e) { return {}; }
+    }
+    function trLoad() { const all = trReadAll(), d = trClean(all[trKid()]); tr.data = d; return d; }
+    function trSave() {
+      if (!tr.data) return;
+      try { const all = trReadAll(); all[trKid()] = tr.data; localStorage.setItem(TREE_KEY, JSON.stringify(all)); } catch (e) {}
+    }
+    function trSaveSoon() { clearTimeout(trSoon); trSoon = setTimeout(function () { trSave(); }, 400); }
+    function trEnsure() { if (!tr.data) trLoad(); }
+    function trIsOwned(id) { return (tr.data.owned || []).indexOf(id) !== -1; }
+    function trIsPending(id) { return (tr.data.pending || []).indexOf(id) !== -1; }
+    function trIsFull() { return (tr.data.owned || []).length >= TR_ITEMS.length; }
+    function trHasLights() { return trIsOwned("d-warm") || trIsOwned("d-rainbow"); }
+
+    function trSvgIcon() {
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false"><defs><linearGradient id="trHbG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3ecf6a"/><stop offset="0.55" stop-color="#1a7a32"/><stop offset="1" stop-color="#0d4a20"/></linearGradient><linearGradient id="trHbS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3a0"/><stop offset="1" stop-color="#f0b01a"/></linearGradient></defs><rect x="17.2" y="28" width="5.6" height="7.2" rx="0.8" fill="#7a4a18"/><path fill="url(#trHbG)" d="M20 5 L31 16 H27 L33 23 H28 L35 31 H5 L12 23 H7 L13 16 H9 Z"/><path fill="#7dff9a" opacity="0.35" d="M20 7 L26 14 H23.5 L27.5 20 H25 L20 14 Z"/><path fill="url(#trHbS)" d="M20 3.2 L21.5 7.2 L25.8 7.4 L22.4 10 L23.5 14 L20 11.8 L16.5 14 L17.6 10 L14.2 7.4 L18.5 7.2 Z"/><circle cx="16" cy="20" r="1.3" fill="#ff4d4d"/><circle cx="24" cy="18" r="1.3" fill="#ffd24a"/><circle cx="19" cy="25" r="1.3" fill="#4da3ff"/></svg>';
+    }
+    function trAsset(folder, name, ext) { return "assets/tree/" + folder + "/" + name + "." + ext; }
     function trPicture(webpSrc, fbSrc, className) {
       const cls = className ? (' class="' + className + '"') : "";
       return "<picture" + cls + '><source type="image/webp" srcset="' + webpSrc + '"/><img src="' + fbSrc + '" alt="" draggable="false"/></picture>';
     }
-    function trItemPic(id, className) {
-      return trPicture(trItemSrc(id, "webp"), trItemSrc(id, "png"), className || "");
-    }
     function trScenePic(scene) {
-      return trPicture(trSceneSrc(scene, "webp"), trSceneSrc(scene, "jpg"), "");
+      const q = trQual();
+      return trPicture(trAsset(q, scene, "webp"), trAsset(q, scene, "jpg"), "");
     }
     function trTreePic() {
-      return trPicture(trTreeSrc("webp"), trTreeSrc("png"), "tr-tree-pic");
+      const q = trQual();
+      return trPicture(trAsset(q, "tree", "webp"), trAsset(q, "tree", "png"), "tr-tree-pic");
     }
-    function trThumbPic(scene) {
-      return trPicture(trThumbSrc(scene, "webp"), trThumbSrc(scene, "jpg"), "");
+    function trLayerPic(id, on) {
+      const q = trQual();
+      const cls = "tr-layer" + (on ? " on" : "");
+      if (!on) return '<div class="' + cls + '" data-id="' + id + '"></div>';
+      return '<div class="' + cls + '" data-id="' + id + '">' + trPicture(trAsset(q, id, "webp"), trAsset(q, id, "png"), "") + "</div>";
+    }
+    function trThumbPic(name) {
+      return trPicture(trAsset("thumbs", name, "webp"), trAsset("thumbs", name, name === "snow" || name === "lanai" || name === "room" ? "jpg" : "png"), "");
     }
     function trWatchLoad(stage) {
       if (!stage) return;
@@ -20453,291 +20451,7 @@
         holder.appendChild(f);
       }
     }
-
-
-    function trReduce() { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
-    function trItem(id) { return TR_ITEMS.filter(function (it) { return it.id === id; })[0] || null; }
-    function trBlank() { return { v: 1, scene: "snow", lit: false, items: [] }; }
-    function trClean(d) {
-      const o = trBlank();
-      if (!d || typeof d !== "object") return o;
-      const sc = d.scene;
-      o.scene = (sc === "lanai" || sc === "room") ? sc : "snow";
-      o.lit = !!d.lit;
-      const items = Array.isArray(d.items) ? d.items : [];
-      o.items = items.filter(function (it) { return it && trItem(it.k); }).map(function (it) {
-        return { id: String(it.id || trUid()), k: it.k, x: trNum(it.x, 50), y: trNum(it.y, 50) };
-      }).slice(0, 80);
-      return o;
-    }
-    function trNum(n, fb) { n = Number(n); return isFinite(n) ? Math.max(0, Math.min(100, n)) : fb; }
-    function trUid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
-    function trReadAll() {
-      try { const v = JSON.parse(localStorage.getItem(TREE_KEY) || "{}"); return v && typeof v === "object" ? v : {}; } catch (e) { return {}; }
-    }
-    function trLoad() { const all = trReadAll(), d = trClean(all[trKid()]); tr.data = d; return d; }
-    function trSave() {
-      if (!tr.data) return;
-      try { const all = trReadAll(); all[trKid()] = tr.data; localStorage.setItem(TREE_KEY, JSON.stringify(all)); } catch (e) {}
-    }
-    function trSaveSoon() { clearTimeout(trSoon); trSoon = setTimeout(function () { trSave(); }, 400); }
-    function trEnsure() { if (!tr.data) trLoad(); }
-
-    function trSvgIcon() {
-      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false"><defs><linearGradient id="trHbG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3ecf6a"/><stop offset="0.55" stop-color="#1a7a32"/><stop offset="1" stop-color="#0d4a20"/></linearGradient><linearGradient id="trHbS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3a0"/><stop offset="1" stop-color="#f0b01a"/></linearGradient></defs><rect x="17.2" y="28" width="5.6" height="7.2" rx="0.8" fill="#7a4a18"/><path fill="url(#trHbG)" d="M20 5 L31 16 H27 L33 23 H28 L35 31 H5 L12 23 H7 L13 16 H9 Z"/><path fill="#7dff9a" opacity="0.35" d="M20 7 L26 14 H23.5 L27.5 20 H25 L20 14 Z"/><path fill="url(#trHbS)" d="M20 3.2 L21.5 7.2 L25.8 7.4 L22.4 10 L23.5 14 L20 11.8 L16.5 14 L17.6 10 L14.2 7.4 L18.5 7.2 Z"/><circle cx="16" cy="20" r="1.3" fill="#ff4d4d"/><circle cx="24" cy="18" r="1.3" fill="#ffd24a"/><circle cx="19" cy="25" r="1.3" fill="#4da3ff"/></svg>';
-    }
-
-    function trUidFill() { return "trf" + (++trSeq); }
-
-    function trItemSvg(it, size) {
-      const id = trUidFill();
-      const s = size || 64;
-      const body = trItemInner(it, id);
-      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="' + s + '" height="' + s + '" aria-hidden="true" focusable="false">' + body + "</svg>";
-    }
-    function trHook() {
-      return '<path d="M32 6 v8" stroke="#c9a24a" stroke-width="2.2" fill="none"/><circle cx="32" cy="5" r="2.2" fill="none" stroke="#c9a24a" stroke-width="2"/><rect x="28" y="13" width="8" height="5" rx="1.2" fill="#e6c25a" stroke="#8a6a18" stroke-width="0.8"/>';
-    }
-    function trItemInner(it, id) {
-      const k = it.kind;
-      if (k === "bauble" || k === "glitter" || k === "ice" || k === "stripe") {
-        const g = id + "b";
-        let extra = "";
-        if (k === "stripe") {
-          extra = '<defs><pattern id="' + g + 's" width="8" height="8" patternTransform="rotate(28)" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#f4f4f8"/><rect width="4" height="8" fill="#e31b2d"/></pattern></defs>' + trHook() +
-            '<circle cx="32" cy="38" r="18" fill="url(#' + g + 's)" stroke="rgba(0,0,0,0.2)" stroke-width="1"/><ellipse cx="25" cy="30" rx="6" ry="4.5" fill="#fff" opacity="0.45"/>';
-          return extra;
-        }
-        const fill = it.fill || "#2a6dff", hi = it.hi || "#fff";
-        let core = '<defs><radialGradient id="' + g + '" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="' + hi + '"/><stop offset="0.35" stop-color="' + fill + '"/><stop offset="1" stop-color="#1a1020"/></radialGradient></defs>' + trHook() +
-          '<circle cx="32" cy="38" r="18" fill="url(#' + g + ')" stroke="rgba(255,255,255,0.25)" stroke-width="1.2"/>';
-        if (k === "glitter") core += '<g fill="#fff" opacity="0.9"><circle cx="24" cy="32" r="1.2"/><circle cx="38" cy="30" r="1"/><circle cx="34" cy="44" r="1.1"/><circle cx="26" cy="46" r="0.8"/><path d="M40 40 l2 0 l-1.5 1.4 .6 2 -1.7-1.1 -1.7 1.1 .6-2 z" fill="#fff6c8"/></g>';
-        if (k === "ice") core += '<path d="M32 24 l2.2 6.2 6.5.2-5.2 4 1.8 6.2L32 37.2 26.7 40.6 28.5 34.4 23.3 30.4l6.5-.2 Z" fill="#fff" opacity="0.55"/>';
-        return core;
-      }
-      if (k === "cane") return '<path d="M24 56 c0-18 0-24 0-30 0-10 8-16 16-16 8 0 16 6 16 16" fill="none" stroke="#f4f4f8" stroke-width="9" stroke-linecap="round"/><path d="M24 56 c0-18 0-24 0-30 0-10 8-16 16-16 8 0 16 6 16 16" fill="none" stroke="#e31b2d" stroke-width="9" stroke-linecap="round" stroke-dasharray="7 7"/>';
-      if (k === "flake") return '<g stroke="#e8f8ff" stroke-width="2.2" stroke-linecap="round" fill="none" transform="translate(32 32)"><line x1="0" y1="-22" x2="0" y2="22"/><line x1="-19" y1="-11" x2="19" y2="11"/><line x1="-19" y1="11" x2="19" y2="-11"/><line x1="-6" y1="-16" x2="6" y2="-16"/><line x1="-6" y1="16" x2="6" y2="16"/><line x1="-16" y1="-4" x2="-10" y2="-14"/><line x1="16" y1="4" x2="10" y2="14"/><line x1="-16" y1="4" x2="-10" y2="14"/><line x1="16" y1="-4" x2="10" y2="-14"/><circle r="3.2" fill="#fff" stroke="#b9e8ff"/></g>';
-      if (k === "heart") return '<path d="M32 54 L16 36 c-8-8-2-22 10-18 4 1.5 6 5 6 5 s2-3.5 6-5 c12-4 18 10 10 18 Z" fill="#ff3d6e" stroke="#9a1030" stroke-width="1"/><ellipse cx="24" cy="30" rx="5" ry="3.2" fill="#fff" opacity="0.4"/>';
-      if (k === "pine") return '<ellipse cx="32" cy="56" rx="7" ry="3" fill="#5a3a18"/><g fill="#8a5a28" stroke="#4a2c10" stroke-width="0.6">' +
-        [0,1,2,3,4,5].map(function (i) { const y = 14 + i * 6.6, w = 8 + i * 2.2; return '<ellipse cx="32" cy="' + y + '" rx="' + w + '" ry="6"/>'; }).join("") + "</g>";
-      if (k === "bow") return '<path d="M32 34 C18 18 6 28 16 38 C22 42 28 38 32 34 C46 18 58 28 48 38 C42 42 36 38 32 34 Z" fill="#c0142c"/><path d="M32 30 l-6 20 h12 Z" fill="#8a1020"/><circle cx="32" cy="34" r="5" fill="#ffd24a"/>';
-      if (k === "bell") return '<path d="M20 28 c0-14 24-14 24 0 v14 H20 Z" fill="#ffd24a" stroke="#b8860a" stroke-width="1"/><rect x="18" y="40" width="28" height="6" rx="2" fill="#e6b325"/><circle cx="32" cy="50" r="4" fill="#c49218"/><ellipse cx="26" cy="30" rx="5" ry="4" fill="#fff6c8" opacity="0.5"/>';
-      if (k === "dove") return '<ellipse cx="34" cy="36" rx="16" ry="10" fill="#f4f7ff"/><path d="M20 34 Q8 20 22 28 Q18 16 28 28" fill="#e8eeff"/><path d="M48 36 L60 28 L52 38 L60 44 Z" fill="#dfe6f8"/><circle cx="22" cy="34" r="1.4" fill="#334"/><path d="M18 36 l-6 2 6 1" fill="#f0b01a"/>';
-      if (k === "angel") return '<circle cx="32" cy="16" r="7" fill="#ffdfc0"/><ellipse cx="32" cy="10" rx="10" ry="3.2" fill="none" stroke="#ffd24a" stroke-width="2"/><path d="M16 32 Q32 22 48 32 L44 54 H20 Z" fill="#fff6e0" stroke="#e6d2a8" stroke-width="0.8"/><path d="M16 34 Q4 24 14 44 Z M48 34 Q60 24 50 44 Z" fill="#e8f0ff"/><circle cx="29" cy="15" r="0.8" fill="#4a3020"/><circle cx="35" cy="15" r="0.8" fill="#4a3020"/>';
-      if (k === "crystal") return '<path d="M32 8 L48 28 32 56 16 28 Z" fill="#9ad8ff" stroke="#e8f8ff" stroke-width="1.4"/><path d="M32 8 L32 56 M16 28 H48 M24 28 L32 8 L40 28" stroke="#fff" stroke-width="1" opacity="0.7" fill="none"/>';
-      if (k === "cookie") return '<circle cx="32" cy="34" r="20" fill="#d29a3a"/><circle cx="32" cy="34" r="16" fill="#f0c878"/><g fill="#8a4a18"><circle cx="26" cy="28" r="2"/><circle cx="38" cy="30" r="2"/><circle cx="30" cy="40" r="2"/><circle cx="40" cy="42" r="1.6"/><circle cx="24" cy="38" r="1.5"/></g>';
-      if (k === "lights") {
-        const pal = it.pal || ["#ffd36a"];
-        let d = '<path d="M8 28 Q24 16 32 28 T56 28" fill="none" stroke="#2a2010" stroke-width="1.6"/>';
-        [[12,24],[22,20],[32,28],[42,20],[52,24]].forEach(function (p, i) {
-          d += '<circle class="tr-bulb tr-hit" cx="' + p[0] + '" cy="' + p[1] + '" r="4.2" fill="' + pal[i % pal.length] + '" style="animation-delay:-' + (i * 0.2) + 's"/>';
-        });
-        return d;
-      }
-      if (k === "garland") {
-        const pal = it.pal || ["#1f8a3a"];
-        let d = '<path d="M6 32 Q20 16 32 32 T58 32" fill="none" stroke="' + pal[0] + '" stroke-width="6" stroke-linecap="round"/>';
-        [[14,24],[24,22],[32,32],[40,22],[50,24]].forEach(function (p, i) {
-          d += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3.4" fill="' + pal[i % pal.length] + '"/>';
-        });
-        return d;
-      }
-      if (k === "gift" || k === "gift-stripe" || k === "gift-bow" || k === "gift-stack") {
-        if (k === "gift-stack") {
-          return '<rect x="10" y="34" width="28" height="20" rx="2" fill="#2a62d8"/><rect x="22" y="34" width="5" height="20" fill="#ffd24a"/><rect x="10" y="41" width="28" height="5" fill="#ffd24a"/><rect x="26" y="18" width="28" height="20" rx="2" fill="#d0142c"/><rect x="38" y="18" width="5" height="20" fill="#ffd24a"/><rect x="26" y="25" width="28" height="5" fill="#ffd24a"/><rect x="20" y="8" width="22" height="14" rx="2" fill="#e6b325"/><rect x="29" y="8" width="4" height="14" fill="#fff6d0"/>';
-        }
-        if (k === "gift-stripe") {
-          return '<defs><pattern id="' + id + 'p" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#f4f4f8"/><rect width="8" height="4" fill="#2a62d8"/></pattern></defs><rect x="12" y="22" width="40" height="30" rx="2" fill="url(#' + id + 'p)" stroke="#1a3a80" stroke-width="1"/><rect x="29" y="22" width="6" height="30" fill="#e31b2d"/><rect x="12" y="34" width="40" height="6" fill="#e31b2d"/><path d="M32 22 c-8-10 8-10 0 0 c-8-10 8-10 0 0" fill="#e31b2d" class="tr-hit"/>';
-        }
-        if (k === "gift-bow") {
-          return '<rect x="14" y="26" width="36" height="26" rx="2" fill="#6a1ac8"/><rect x="30" y="26" width="5" height="26" fill="#ffd24a"/><path d="M32 26 C16 8 8 28 24 30 C28 30 30 28 32 26 C48 8 56 28 40 30 C36 30 34 28 32 26 Z" fill="#ff4d8a"/><circle cx="32" cy="28" r="4" fill="#ffd24a"/>';
-        }
-        const box = it.box || "#d0142c", rib = it.rib || "#ffd24a";
-        return '<rect x="12" y="22" width="40" height="30" rx="2" fill="' + box + '" stroke="rgba(0,0,0,0.2)" stroke-width="1"/><rect x="29" y="22" width="6" height="30" fill="' + rib + '"/><rect x="12" y="34" width="40" height="6" fill="' + rib + '"/><path d="M32 22 c-7-9 7-9 0 0 c-7-9 7-9 0 0" fill="' + rib + '"/>';
-      }
-      if (k === "star" || k === "star-glow") {
-        const fill = it.fill || "#ffd24a";
-        const glow = k === "star-glow" ? '<circle cx="32" cy="32" r="26" fill="#ffe27a" opacity="0.45"/>' : "";
-        return glow + '<path d="M32 6 L38 24 L58 24 L42 36 L48 54 L32 42 L16 54 L22 36 L6 24 L26 24 Z" fill="' + fill + '" stroke="#fff6c8" stroke-width="1.2"/>';
-      }
-      if (k === "top-flake") return '<g stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="#c8f0ff" transform="translate(32 32)"><line x1="0" y1="-24" x2="0" y2="24"/><line x1="-21" y1="-12" x2="21" y2="12"/><line x1="-21" y1="12" x2="21" y2="-12"/><circle r="4"/></g>';
-      if (k === "top-angel") return '<circle cx="32" cy="18" r="8" fill="#ffdfc0"/><ellipse cx="32" cy="10" rx="12" ry="3.4" fill="none" stroke="#ffd24a" stroke-width="2.2"/><path d="M14 34 Q32 22 50 34 L46 58 H18 Z" fill="#fff6e0"/><path d="M14 36 Q2 24 14 50 Z M50 36 Q62 24 50 50 Z" fill="#e8f0ff"/>';
-      if (k === "crown") return '<path d="M8 44 L12 18 L22 34 L32 12 L42 34 L52 18 L56 44 Z" fill="#ffd24a" stroke="#fff0a8" stroke-width="1.2"/><circle cx="12" cy="18" r="3.2" fill="#ff4d6a"/><circle cx="32" cy="12" r="3.6" fill="#4da3ff"/><circle cx="52" cy="18" r="3.2" fill="#3ee07a"/><rect x="8" y="44" width="48" height="8" rx="2" fill="#e6b325"/>';
-      return '<circle cx="32" cy="32" r="16" fill="#ccc"/>';
-    }
-
-function trTreeSvg() {
-      const id = trUidFill();
-      const lite = trIsLite();
-      const layers = [
-        [28, 30, 36, "#083016", "#1a7a34"],
-        [44, 42, 38, "#0c3e1a", "#1f8c3c"],
-        [62, 54, 40, "#104c20", "#249846"],
-        [82, 66, 42, "#145826", "#2aac4e"],
-        [104, 78, 44, "#16642a", "#32c058"],
-        [128, 90, 46, "#145626", "#28a848"],
-        [154, 102, 48, "#114c22", "#1f8c3c"],
-        [182, 112, 50, "#0e401c", "#1a7a34"]
-      ];
-      function bough(y, w, h) {
-        const L = 100 - w, R = 100 + w, mid = y + h * 0.5, bot = y + h;
-        let d = "M" + L + "," + mid + " Q" + (L + w * 0.16) + "," + (y + h * 0.08) + " 100," + y;
-        d += " Q" + (R - w * 0.16) + "," + (y + h * 0.08) + " " + R + "," + mid;
-        const n = 5;
-        for (let i = 0; i < n; i++) {
-          const t0 = i / n, t1 = (i + 1) / n;
-          const x0 = R - t0 * (R - L), x1 = R - t1 * (R - L);
-          const dip = bot + ((i % 2) ? -h * 0.1 : h * 0.06);
-          const xm = (x0 + x1) / 2;
-          d += " Q" + xm.toFixed(1) + "," + dip.toFixed(1) + " " + x1.toFixed(1) + "," + (mid + h * 0.12 + (i === n - 1 ? 0 : h * 0.08)).toFixed(1);
-        }
-        d += " Z";
-        return d;
-      }
-      function snow(y, w, h) {
-        const L = 100 - w * 0.78, R = 100 + w * 0.78, ridge = y + h * 0.16;
-        return "M" + L + "," + (ridge + 2) + " Q" + (100 - w * 0.4) + "," + (y + 2) + " 100," + (y + 1) +
-          " Q" + (100 + w * 0.4) + "," + (y + 2) + " " + R + "," + (ridge + 2) +
-          " Q100," + (ridge - 1) + " " + L + "," + (ridge + 2) + " Z";
-      }
-      let defs = '<defs><linearGradient id="' + id + 't" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a280c"/><stop offset="0.45" stop-color="#b07838"/><stop offset="1" stop-color="#3a1c08"/></linearGradient><radialGradient id="' + id + 'g" cx="0.5" cy="0.42" r="0.55"><stop offset="0" stop-color="#ffe9a0" stop-opacity="0.85"/><stop offset="0.55" stop-color="#ffb14a" stop-opacity="0.28"/><stop offset="1" stop-color="#ffb14a" stop-opacity="0"/></radialGradient><linearGradient id="' + id + 'p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d02030"/><stop offset="1" stop-color="#6a1018"/></linearGradient>';
-      layers.forEach(function (L, i) {
-        defs += '<linearGradient id="' + id + "l" + i + '" x1="0.2" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="' + L[4] + '"/><stop offset="0.55" stop-color="' + L[3] + '"/><stop offset="1" stop-color="#062010"/></linearGradient>';
-      });
-      defs += "</defs>";
-      let body = defs;
-      body += '<ellipse class="tr-inner-glow" cx="100" cy="128" rx="56" ry="86" fill="url(#' + id + 'g)" opacity="0.55"/>';
-      body += '<rect x="90" y="206" width="20" height="46" rx="2.5" fill="url(#' + id + 't)"/>';
-      body += '<path d="M86 214 L90 206 H110 L114 214 Z" fill="#6a3a12"/>';
-      body += '<path d="M76 248 L124 248 L118 274 L82 274 Z" fill="url(#' + id + 'p)" stroke="#ffd24a" stroke-width="1.6"/>';
-      body += '<rect x="82" y="254" width="36" height="4" fill="#ffd24a" opacity="0.85"/>';
-      body += '<rect x="82" y="262" width="36" height="3" fill="#ffd24a" opacity="0.55"/>';
-      layers.forEach(function (L, i) {
-        body += '<path d="' + bough(L[0], L[1], L[2]) + '" fill="url(#' + id + "l" + i + ')" stroke="#062010" stroke-width="0.5"/>';
-        if (!lite) {
-          body += '<path d="' + bough(L[0] + 3, L[1] * 0.68, L[2] * 0.55) + '" fill="#d8ffd8" opacity="0.11"/>';
-          let needles = '<g stroke="#0a3014" stroke-width="0.55" opacity="0.4">';
-          for (let k = 0; k < 7; k++) {
-            const t = (k + 0.5) / 7, x = 100 - L[1] + t * L[1] * 2, y = L[0] + L[2] * (0.35 + (k % 3) * 0.12);
-            needles += '<line x1="' + x.toFixed(1) + '" y1="' + y.toFixed(1) + '" x2="' + (x + (t < 0.5 ? -3.5 : 3.5)).toFixed(1) + '" y2="' + (y + 4).toFixed(1) + '"/>';
-          }
-          needles += "</g>";
-          body += needles;
-        }
-      });
-      body += '<g class="tr-snowcaps" fill="#f7fbff" opacity="0.92">';
-      layers.forEach(function (L) { body += '<path d="' + snow(L[0], L[1], L[2]) + '"/>'; });
-      body += "</g>";
-      return '<svg class="tr-tree" viewBox="0 0 200 280" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">' + body + "</svg>";
-    }
-
-function trSceneSvg(scene, thumb) {
-      const id = trUidFill();
-      let inner = "";
-      if (scene === "lanai") inner = trSceneLanai(id);
-      else if (scene === "room") inner = trSceneRoom(id);
-      else inner = trSceneSnow(id);
-      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true" focusable="false">' + inner + "</svg>";
-    }
-    function trSceneSnow(id) {
-      let s = '<defs><linearGradient id="' + id + 'sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070616"/><stop offset="0.42" stop-color="#152456"/><stop offset="0.78" stop-color="#3a4c82"/><stop offset="1" stop-color="#8aa0c4"/></linearGradient><radialGradient id="' + id + 'moon" cx="0.35" cy="0.35" r="0.65"><stop offset="0" stop-color="#fffdf0"/><stop offset="0.5" stop-color="#ffe9a0"/><stop offset="1" stop-color="#e0b84a"/></radialGradient><linearGradient id="' + id + 'gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4ff"/><stop offset="1" stop-color="#9aadc8"/></linearGradient></defs>';
-      s += '<rect width="400" height="400" fill="url(#' + id + 'sky)"/>';
-      s += '<circle cx="318" cy="70" r="52" fill="#ffe9a0" opacity="0.2"/>';
-      s += '<circle cx="318" cy="70" r="28" fill="url(#' + id + 'moon)"/>';
-      const stars = [[28,24],[60,52],[96,18],[128,44],[158,22],[190,40],[224,16],[254,48],[286,28],[370,90],[44,82],[206,62],[372,32],[108,74],[272,86],[20,120],[80,112],[180,96],[360,128]];
-      stars.forEach(function (p, i) {
-        s += '<circle class="tr-star-tw" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (i % 3 === 0 ? 2.1 : 1.2) + '" fill="#fff" style="animation-delay:-' + (i * 0.3) + 's"/>';
-      });
-      s += '<path d="M0 200 Q80 178 160 198 T400 192 L400 270 H0 Z" fill="#121a36"/>';
-      s += '<path d="M0 224 Q70 206 150 222 T400 218 L400 290 H0 Z" fill="#1a2448"/>';
-      s += '<g fill="#0b1228"><path d="M30 228 L52 168 L74 228 Z"/><path d="M58 228 L86 148 L114 228 Z"/><path d="M300 224 L326 158 L352 224 Z"/><path d="M340 224 L372 136 L400 224 Z"/><path d="M96 228 L112 190 L128 228 Z"/></g>';
-      s += '<rect x="36" y="236" width="48" height="36" fill="#1c1018"/><polygon points="32,236 60,214 88,236" fill="#2a1818"/>';
-      s += '<rect x="44" y="248" width="10" height="12" fill="#ffcf6a"/><rect x="64" y="248" width="10" height="12" fill="#ffb14a"/>';
-      s += '<path d="M0 268 C90 248 210 284 400 262 L400 400 H0 Z" fill="url(#' + id + 'gd)"/>';
-      s += '<path d="M0 322 C120 306 240 338 400 316 L400 400 H0 Z" fill="#f7fbff" opacity="0.8"/>';
-      return s;
-    }
-    function trPalm(x, flip) {
-      const k = flip ? -1 : 1;
-      const t = function (px, py) { return (x + k * px) + "," + py; };
-      const trunk = '<path d="M' + t(0, 318) + ' C' + t(4, 240) + " " + t(-6, 180) + " " + t(2, 128) + " C" + t(8, 128) + " " + t(10, 140) + " " + t(6, 318) + ' Z" fill="#07040f"/>';
-      const fronds = [
-        [2, 128, -70, 110, -96, 170],
-        [2, 126, -40, 90, -20, 160],
-        [2, 124, 10, 80, 36, 150],
-        [2, 126, -90, 140, -70, 200],
-        [2, 124, 50, 100, 88, 168],
-        [2, 128, -20, 70, -50, 130],
-        [2, 128, 30, 70, 60, 128]
-      ];
-      let g = trunk;
-      fronds.forEach(function (f) {
-        g += '<path d="M' + t(f[0], f[1]) + " Q" + t(f[2], f[3]) + " " + t(f[4], f[5]) + " Q" + t(f[2] + (flip ? 6 : -6), f[3] + 18) + " " + t(f[0], f[1]) + ' Z" fill="#07040f"/>';
-      });
-      return g;
-    }
-    function trSceneLanai(id) {
-      let s = '<defs><linearGradient id="' + id + 'sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0724"/><stop offset="0.3" stop-color="#2a1468"/><stop offset="0.5" stop-color="#c44a6a"/><stop offset="0.62" stop-color="#ff8a4a"/><stop offset="0.72" stop-color="#1a4a80"/><stop offset="1" stop-color="#081830"/></linearGradient><radialGradient id="' + id + 'moon" cx="0.35" cy="0.35" r="0.65"><stop offset="0" stop-color="#fffdf0"/><stop offset="1" stop-color="#f0c878"/></radialGradient><linearGradient id="' + id + 'oc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a88c8"/><stop offset="0.45" stop-color="#14507a"/><stop offset="1" stop-color="#081830"/></linearGradient><linearGradient id="' + id + 'dk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5222"/><stop offset="1" stop-color="#2a1408"/></linearGradient></defs>';
-      s += '<rect width="400" height="400" fill="url(#' + id + 'sky)"/>';
-      s += '<circle cx="84" cy="78" r="48" fill="#fff6c8" opacity="0.18"/>';
-      s += '<circle cx="84" cy="78" r="24" fill="url(#' + id + 'moon)"/>';
-      [[24,22],[48,46],[100,18],[140,38],[176,20],[214,44],[252,24],[292,46],[330,20],[366,40],[200,66],[320,80],[118,84],[40,110],[360,110]].forEach(function (p, i) {
-        s += '<circle class="tr-star-tw" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (i % 4 === 0 ? 2.1 : 1.2) + '" fill="#fff6d6" style="animation-delay:-' + (i * 0.25) + 's"/>';
-      });
-      s += '<rect x="0" y="220" width="400" height="100" fill="url(#' + id + 'oc)"/>';
-      s += '<rect x="72" y="220" width="10" height="64" fill="#fff6c8" opacity="0.22"/>';
-      s += '<path class="tr-wave-shine" d="M0 240 Q50 228 100 240 T200 240 T300 240 T400 240" fill="none" stroke="#c8ecff" stroke-width="3" opacity="0.5"/>';
-      s += '<path class="tr-wave-shine" d="M0 260 Q60 248 120 260 T240 260 T400 260" fill="none" stroke="#e0f4ff" stroke-width="2" opacity="0.4" style="animation-delay:-1.4s"/>';
-      s += '<path class="tr-wave-shine" d="M0 282 Q70 272 140 282 T280 282 T400 282" fill="none" stroke="#b8e0ff" stroke-width="2" opacity="0.28" style="animation-delay:-0.7s"/>';
-      s += trPalm(52, false) + trPalm(348, true);
-      s += '<path d="M0 318 L400 318 L400 400 L0 400 Z" fill="url(#' + id + 'dk)"/>';
-      s += '<g stroke="#2a1408" stroke-width="3" fill="none">';
-      for (let y = 328; y < 400; y += 10) s += '<path d="M0 ' + y + ' H400"/>';
-      s += '</g>';
-      s += '<path d="M0 318 H400" stroke="#e0b15a" stroke-width="6"/>';
-      s += '<rect x="0" y="298" width="400" height="10" fill="#5a3010"/>';
-      s += '<rect x="0" y="282" width="8" height="36" fill="#5a3010"/><rect x="392" y="282" width="8" height="36" fill="#5a3010"/>';
-      s += '<g fill="#ffd24a">';
-      for (let x = 28; x < 400; x += 44) s += '<circle cx="' + x + '" cy="292" r="4" class="tr-bulb" style="animation-delay:-' + (x / 80) + 's"/>';
-      s += '</g>';
-      return s;
-    }
-    function trSceneRoom(id) {
-      let s = '<defs><linearGradient id="' + id + 'wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3430"/><stop offset="1" stop-color="#4a1c1c"/></linearGradient><linearGradient id="' + id + 'fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a06830"/><stop offset="1" stop-color="#5a3010"/></linearGradient><radialGradient id="' + id + 'fire" cx="0.5" cy="0.7" r="0.7"><stop offset="0" stop-color="#fff3a0"/><stop offset="0.4" stop-color="#ff8a1a"/><stop offset="1" stop-color="#a02010" stop-opacity="0.15"/></radialGradient><linearGradient id="' + id + 'win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1230"/><stop offset="1" stop-color="#243868"/></linearGradient></defs>';
-      s += '<rect width="400" height="400" fill="url(#' + id + 'wall)"/>';
-      s += '<g fill="#5a2222" opacity="0.22">';
-      for (let x = 0; x < 400; x += 28) s += '<rect x="' + x + '" y="0" width="12" height="250"/>';
-      s += '</g>';
-      s += '<rect x="0" y="248" width="400" height="152" fill="url(#' + id + 'fl)"/>';
-      s += '<g stroke="#3a2008" stroke-width="2" opacity="0.4">';
-      for (let y = 262; y < 400; y += 16) s += '<path d="M0 ' + y + ' H400"/>';
-      s += '</g>';
-      s += '<rect x="0" y="236" width="400" height="16" fill="#6a4018"/>';
-      s += '<rect x="236" y="48" width="140" height="140" rx="6" fill="#6a3c18" stroke="#e6c25a" stroke-width="6"/>';
-      s += '<rect x="248" y="60" width="116" height="116" fill="url(#' + id + 'win)"/>';
-      s += '<path d="M248 132 L364 106 L364 176 L248 176 Z" fill="#dce8f8" opacity="0.32"/>';
-      s += '<g fill="#fff" opacity="0.85"><circle cx="262" cy="78" r="1.6"/><circle cx="292" cy="72" r="1.4"/><circle cx="324" cy="86" r="1.5"/><circle cx="280" cy="106" r="1.2"/><circle cx="340" cy="78" r="1.3"/><circle cx="310" cy="118" r="1.4"/><circle cx="350" cy="128" r="1.2"/></g>';
-      s += '<path d="M306 60 V176 M248 118 H364" stroke="#6a3c18" stroke-width="5"/>';
-      s += '<path d="M236 48 Q186 118 236 188 Z" fill="#8a2828"/>';
-      s += '<path d="M376 48 Q430 118 376 188 Z" fill="#8a2828"/>';
-      s += '<rect x="228" y="184" width="156" height="12" fill="#7a4a1c"/>';
-      s += '<rect x="18" y="120" width="100" height="128" fill="#4e2218" stroke="#2a100c" stroke-width="3"/>';
-      s += '<rect x="30" y="154" width="76" height="82" fill="#1a0c08"/>';
-      s += '<ellipse class="tr-flame" cx="68" cy="210" rx="28" ry="36" fill="url(#' + id + 'fire)"/>';
-      s += '<path class="tr-flame" d="M68 234 C54 200 64 184 68 168 C76 184 86 200 68 234 Z" fill="#ffd24a" style="animation-delay:-0.3s"/>';
-      s += '<path class="tr-flame" d="M56 234 C48 210 60 192 54 178 C66 196 70 216 56 234 Z" fill="#ff7a1a" style="animation-delay:-0.6s"/>';
-      s += '<rect x="40" y="226" width="20" height="10" rx="2" fill="#3a1c0a"/><rect x="68" y="224" width="22" height="11" rx="2" fill="#4a280c"/>';
-      s += '<rect x="18" y="118" width="100" height="12" fill="#7a3c18"/>';
-      s += '<rect x="32" y="96" width="20" height="22" fill="#f0dcb0"/><rect x="62" y="98" width="18" height="20" fill="#f0dcb0"/>';
-      s += '<path d="M42 118 l8-14 8 14 Z" fill="#1f8a3a"/><circle cx="50" cy="102" r="3" fill="#e31b2d"/>';
-      s += '<path d="M40 118 L32 170 H44 L50 118 Z" fill="#c0142c"/><path d="M96 118 L88 170 H100 L104 118 Z" fill="#1f4aa8"/>';
-      s += '<ellipse cx="200" cy="352" rx="130" ry="36" fill="#7a1818"/><ellipse cx="200" cy="350" rx="100" ry="22" fill="#9a2424"/>';
-      s += '<circle cx="70" cy="54" r="22" fill="#ffe9a0" opacity="0.28"/>';
-      s += '<rect x="64" y="10" width="12" height="36" fill="#c49218"/><circle cx="70" cy="10" r="11" fill="#fff0c0"/>';
-      return s;
-    }
-
-        function trChime() {
+    function trChime() {
       if (state.muted) return;
       sndAfterUnlock(function () {
         const ac = audioCtx;
@@ -20757,54 +20471,37 @@ function trSceneSvg(scene, thumb) {
         });
       });
     }
-
-    function trType(it) {
-      if (it.tab === "lights") return "lights";
-      if (it.tab === "garland") return "garland";
-      if (it.tab === "stars") return "topper";
-      if (it.tab === "gifts") return "gift";
-      return "ornament";
+    function trTone(freq) {
+      if (state.muted) return;
+      sndAfterUnlock(function () {
+        const ac = audioCtx;
+        if (!ac) return;
+        const t = ac.currentTime;
+        const o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain();
+        o.type = "sine"; o.frequency.setValueAtTime(freq, t);
+        o2.type = "triangle"; o2.frequency.setValueAtTime(freq * 2.01, t);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.18, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
+        o.connect(g); o2.connect(g); g.connect(ac.destination);
+        o.start(t); o2.start(t); o.stop(t + 0.5); o2.stop(t + 0.5);
+      });
     }
-    function trHasKind(k) {
-      return (tr.data.items || []).some(function (it) { return it.k === k; });
-    }
-    function trTopper() {
-      return (tr.data.items || []).filter(function (it) { const x = trItem(it.k); return x && trType(x) === "topper"; })[0] || null;
-    }
-    function trFreeSpot(spots, used, minD) {
-      let i, j, ok, best = spots[0];
-      for (i = 0; i < spots.length; i++) {
-        ok = true;
-        for (j = 0; j < used.length; j++) {
-          const dx = spots[i][0] - used[j].x, dy = spots[i][1] - used[j].y;
-          if (dx * dx + dy * dy < minD * minD) { ok = false; break; }
-        }
-        if (ok) return { x: spots[i][0], y: spots[i][1] };
-      }
-      return { x: best[0] + (Math.random() * 8 - 4), y: best[1] + (Math.random() * 8 - 4) };
-    }
-    function trOnCanopy(x, y) {
-      const half = 10 + (y / 100) * 42;
-      return y >= 8 && y <= 90 && Math.abs(x - 50) <= half;
-    }
-    function trDefaultPos(it) {
-      const typ = trType(it);
-      if (typ === "topper") return { x: 50, y: 8 };
-      if (typ === "lights" || typ === "garland") return { x: 50, y: 50 };
-      const used = (tr.data.items || []).filter(function (p) { const q = trItem(p.k); return q && trType(q) === typ; });
-      return trFreeSpot(typ === "gift" ? TR_GIFT_SPOTS : TR_SPOTS, used, typ === "gift" ? 14 : 10);
+    function trSimonLen(cost) {
+      if (cost >= 28) return 6;
+      if (cost >= 18) return 5;
+      if (cost >= 10) return 4;
+      return 3;
     }
 
     function trLeave() {
-      tr.hold = null; tr.drag = null;
-      const g = document.getElementById("tr-ghost");
-      if (g && g.parentNode) g.parentNode.removeChild(g);
+      trSimonStop(false);
     }
 
     function trCard() {
       trEnsure();
       const lite = trIsLite();
-      const card = el("div", { id: "tr-card", class: "tr-card scene-" + tr.data.scene + (tr.data.lit ? " is-lit" : "") + (lite ? " tr-lite" : "") });
+      const card = el("div", { id: "tr-card", class: "tr-card scene-" + tr.data.scene + (tr.data.lit ? " is-lit" : "") + (lite ? " tr-lite" : "") + (trIsFull() ? " is-full" : "") });
       const top = el("div", { class: "tr-top" });
       top.appendChild(el("button", { type: "button", class: "tr-back", text: "\u2039 Back", "aria-label": "Back to menu", onClick: function () { trLeave(); goPage("menu"); } }));
       top.appendChild(el("h2", { class: "tr-title", text: "Decorate the Tree" }));
@@ -20828,10 +20525,11 @@ function trSceneSvg(scene, thumb) {
       body.appendChild(stage);
       const shop = el("div", { class: "tr-shop", id: "tr-shop" });
       body.appendChild(shop);
+      const simon = el("div", { class: "tr-simon", id: "tr-simon", "aria-live": "polite" });
+      body.appendChild(simon);
       card.appendChild(body);
       trPaintStage(stage);
       trPaintShop(shop);
-      trBindStage(stage);
       return card;
     }
 
@@ -20856,104 +20554,35 @@ function trSceneSvg(scene, thumb) {
       }
       stage.appendChild(flakesFar);
       stage.appendChild(flakesNear);
-      const forest = el("div", { class: "tr-forest" });
-      const canopy = el("div", { class: "tr-canopy", id: "tr-canopy" });
-      canopy.innerHTML = trTreePic() + '<div class="tr-light-glow" aria-hidden="true"></div>';
-      forest.appendChild(canopy);
-      forest.appendChild(el("div", { class: "tr-gifts", id: "tr-gifts" }));
-      stage.appendChild(forest);
+      const stack = el("div", { class: "tr-tree-stack", "aria-hidden": "true" });
+      let html = trTreePic();
+      TR_LAYER_ORDER.forEach(function (id) { html += trLayerPic(id, trIsOwned(id)); });
+      stack.innerHTML = html;
+      stage.appendChild(stack);
       stage.appendChild(el("div", { class: "tr-shimmer", "aria-hidden": "true" }));
-      if (tr.hold) {
-        const it = trItem(tr.hold);
-        stage.appendChild(el("p", { class: "tr-hold-hint", text: it && trType(it) === "gift" ? "Tap under the tree to set it down" : "Tap the tree to hang it" }));
-      }
-      trPaintPlaced(stage);
       trWatchLoad(stage);
-    }
-
-    function trPaintPlaced(root) {
-      const scope = root || document;
-      const canopy = scope.querySelector ? scope.querySelector("#tr-canopy") : document.getElementById("tr-canopy");
-      const gifts = scope.querySelector ? scope.querySelector("#tr-gifts") : document.getElementById("tr-gifts");
-      if (!canopy || !gifts) return;
-      Array.prototype.slice.call(canopy.querySelectorAll(".tr-layer, .tr-bit, .tr-drape")).forEach(function (n) { n.parentNode.removeChild(n); });
-      gifts.innerHTML = "";
-      const layers = { garland: el("div", { class: "tr-layer" }), lights: el("div", { class: "tr-layer" }) };
-      canopy.appendChild(layers.garland);
-      canopy.appendChild(layers.lights);
-      (tr.data.items || []).forEach(function (p, idx) {
-        const it = trItem(p.k);
-        if (!it) return;
-        const typ = trType(it);
-        if (typ === "lights" || typ === "garland") {
-          const drape = el("div", { class: "tr-drape", "data-id": p.id, "data-kind": it.id, "aria-label": "Remove " + it.name });
-          drape.innerHTML = trDrapeHtml(it, idx);
-          drape.addEventListener("click", function (e) { e.stopPropagation(); trAskRemove(p.id); });
-          layers[typ].appendChild(drape);
-          return;
-        }
-        if (typ === "gift") {
-          const node = el("div", { class: "tr-gift" + (it.kind === "gift-stack" ? " kind-stack" : ""), "data-id": p.id, "data-kind": it.id, "aria-label": "Remove " + it.name });
-          node.style.left = p.x + "%";
-          node.style.top = p.y + "%";
-          node.style.webkitTransform = node.style.transform = "translate(-50%, -70%)";
-          node.innerHTML = trItemPic(it.id);
-          node.addEventListener("click", function (e) { e.stopPropagation(); trAskRemove(p.id); });
-          gifts.appendChild(node);
-          return;
-        }
-        const node = el("div", { class: "tr-bit" + (typ === "topper" ? " kind-topper" : typ === "ornament" && it.tab === "fancy" ? " kind-fancy" : ""), "data-id": p.id, "data-kind": it.id, "aria-label": "Remove " + it.name });
-        if (typ !== "topper") {
-          node.style.left = p.x + "%";
-          node.style.top = p.y + "%";
-          node.style.webkitTransform = node.style.transform = "translate(-50%, -50%) rotate(" + ((idx % 7) - 3) * 6 + "deg)";
-        }
-        node.innerHTML = trItemPic(it.id);
-        node.addEventListener("click", function (e) { e.stopPropagation(); trAskRemove(p.id); });
-        canopy.appendChild(node);
-      });
-    }
-
-    function trDrapeHtml(it, idx) {
-      const lights = it.tab === "lights";
-      const swags = [
-        { top: 16 + (idx % 2) * 2, width: 58, rot: -2 },
-        { top: 36 + (idx % 3), width: 74, rot: 1.4 },
-        { top: 56 + (idx % 2), width: 86, rot: -1 }
-      ];
-      let html = "";
-      let i;
-      for (i = 0; i < swags.length; i++) {
-        const s = swags[i];
-        html += '<div class="tr-swag' + (lights ? " tr-swag-lights" : "") + '" style="top:' + s.top + "%;width:" + s.width + "%;-webkit-transform:translate(-50%,0) rotate(" + s.rot + "deg);transform:translate(-50%,0) rotate(" + s.rot + 'deg)">' + trItemPic(it.id) + "</div>";
-      }
-      return html;
     }
 
     function trPaintShop(shop) {
       if (!shop) shop = document.getElementById("tr-shop");
       if (!shop) return;
       shop.innerHTML = "";
-      shop.appendChild(el("p", { class: "tr-hint", text: tr.hold ? "Bought! Now tap the tree to place it." : "Tap to buy, then tap the tree to hang it. Tap a hung item to get your coins back." }));
-      const tabs = el("div", { class: "tr-tabs", role: "tablist" });
-      TR_TABS.forEach(function (t) {
-        tabs.appendChild(el("button", { type: "button", class: "tr-tab" + (tr.tab === t[0] ? " on" : ""), role: "tab", "aria-selected": tr.tab === t[0] ? "true" : "false", text: t[1], onClick: function () { tr.tab = t[0]; trPaintShop(); } }));
-      });
-      shop.appendChild(tabs);
+      shop.appendChild(el("p", { class: "tr-hint", text: "Tap a decoration to buy it, then copy the glowing pattern!" }));
       const grid = el("div", { class: "tr-grid" });
-      TR_ITEMS.filter(function (it) { return it.tab === tr.tab; }).forEach(function (it) {
-        const on = trHasKind(it.id);
-        const poor = coinGet() < it.cost;
-        const tile = el("button", { type: "button", class: "tr-tile" + (on ? " on-tree" : ""), "data-kind": it.id, "aria-label": it.name + ", " + it.cost + " coins" });
+      TR_ITEMS.forEach(function (it) {
+        const owned = trIsOwned(it.id), pending = trIsPending(it.id), poor = !owned && !pending && coinGet() < it.cost;
+        const tile = el("button", { type: "button", class: "tr-tile" + (owned ? " on-tree" : "") + (pending ? " pending" : ""), "data-kind": it.id, "aria-label": it.name + ", " + (owned ? "owned" : it.cost + " coins") });
         const ico = el("span", { class: "tr-ico" });
-        ico.innerHTML = trItemPic(it.id);
+        ico.innerHTML = trThumbPic(it.id);
         tile.appendChild(ico);
         tile.appendChild(el("span", { class: "tr-nm", text: it.name }));
-        const st = on && (trType(it) === "lights" || trType(it) === "garland" || trType(it) === "topper")
-          ? el("span", { class: "tr-st", text: "On the tree" })
-          : el("span", { class: "tr-st" + (poor ? " poor" : ""), text: "$" + it.cost });
+        const st = owned
+          ? el("span", { class: "tr-st", text: "\u2713 Owned" })
+          : pending
+            ? el("span", { class: "tr-st", text: "Play now" })
+            : el("span", { class: "tr-st" + (poor ? " poor" : ""), text: "$" + it.cost });
         tile.appendChild(st);
-        trBindTile(tile, it);
+        tile.addEventListener("click", function () { trAskBuy(it); });
         grid.appendChild(tile);
       });
       shop.appendChild(grid);
@@ -20962,7 +20591,7 @@ function trSceneSvg(scene, thumb) {
     function trRefreshChrome() {
       const card = document.getElementById("tr-card");
       if (!card) return;
-      card.className = "tr-card scene-" + tr.data.scene + (tr.data.lit ? " is-lit" : "") + (trIsLite() ? " tr-lite" : "");
+      card.className = "tr-card scene-" + tr.data.scene + (tr.data.lit ? " is-lit" : "") + (trIsLite() ? " tr-lite" : "") + (trIsFull() ? " is-full" : "") + (tr.simon ? " tr-simon-on" : "");
       const lit = card.querySelector(".tr-lit-btn");
       if (lit) { lit.setAttribute("aria-pressed", tr.data.lit ? "true" : "false"); lit.textContent = tr.data.lit ? "Lights off" : "Light it up"; }
       Array.prototype.slice.call(card.querySelectorAll(".tr-scene-btn")).forEach(function (b) {
@@ -20979,7 +20608,6 @@ function trSceneSvg(scene, thumb) {
       trSaveSoon();
       trRefreshChrome();
       trPaintStage();
-      trBindStage(document.getElementById("tr-stage"));
       say(scene === "lanai" ? "Hawaii lanai at night." : scene === "room" ? "A cozy living room." : "A snowy night.");
     }
 
@@ -20987,191 +20615,203 @@ function trSceneSvg(scene, thumb) {
       tr.data.lit = !tr.data.lit;
       trSaveSoon();
       trRefreshChrome();
-      if (tr.data.lit) { trChime(); say("The tree lights up!"); }
-      else say("Lights off.");
+      if (tr.data.lit) {
+        trChime();
+        if (trHasLights()) say("The tree lights glow!");
+        else say("Light it up! Buy lights to make them glow.");
+        if (trIsFull()) trCelebrate(false);
+      } else say("Lights off.");
     }
 
-    function trAskBuy(it, pos, after) {
+    function trAskBuy(it) {
       if (!it) return;
-      const typ = trType(it);
-      if ((typ === "lights" || typ === "garland") && trHasKind(it.id)) { say(it.name + " is already on the tree."); return; }
+      if (trIsOwned(it.id)) { say(it.name + " is already on the tree."); return; }
+      if (trIsPending(it.id)) { trSimonStart(it); return; }
       const cost = it.cost, have = coinGet();
       if (have < cost) { const msg = shopNeedMsg(cost, have, "for the " + it.name); say(msg); avAlert("Need more coins", msg); return; }
-      avConfirm("Buy " + it.name + " for " + shopCoinWords(cost) + "?", "You have " + have + " coins.", function () {
+      avConfirm("Buy " + it.name + " for " + shopCoinWords(cost) + "?", "You have " + have + " coins. Then copy the glowing pattern to hang it on the tree!", function () {
         if (coinGet() < cost) { const msg = shopNeedMsg(cost, coinGet(), "for the " + it.name); say(msg); avAlert("Need more coins", msg); return; }
         if (!coinSpend(cost)) return;
-        if (typ === "topper") {
-          const old = trTopper();
-          if (old) { const prev = trItem(old.k); if (prev) { coinSet(coinGet() + prev.cost); try { coinPillUpdate(); } catch (e2) {} } tr.data.items = tr.data.items.filter(function (p) { return p.id !== old.id; }); }
-          trAdd(it, { x: 50, y: 8 });
-          say("The " + it.name + " is on top!");
-        } else if (typ === "lights" || typ === "garland") {
-          trAdd(it, { x: 50, y: 50 });
-          say(it.name + " is on the tree!");
-        } else if (pos) {
-          trAdd(it, pos);
-          say("You hung the " + it.name + "!");
-        } else {
-          tr.hold = it.id;
-          say("Tap the tree to hang the " + it.name + ".");
-          trPaintStage(); trBindStage(document.getElementById("tr-stage")); trPaintShop();
-        }
+        if (!trIsPending(it.id)) tr.data.pending.push(it.id);
+        trSave();
         try { coinPillUpdate(); } catch (e3) {}
-        if (after) after();
+        trPaintShop();
+        trSimonStart(it);
       }, "Yes, buy it!");
     }
 
-    function trAdd(it, pos) {
-      tr.data.items.push({ id: trUid(), k: it.id, x: pos.x, y: pos.y });
-      tr.hold = null;
-      trSaveSoon();
-      trPaintPlaced();
+    function trReveal(id) {
+      const stack = document.querySelector("#tr-stage .tr-tree-stack");
+      if (!stack) return;
+      let layer = stack.querySelector('.tr-layer[data-id="' + id + '"]');
+      if (!layer) return;
+      const q = trQual();
+      layer.innerHTML = trPicture(trAsset(q, id, "webp"), trAsset(q, id, "png"), "");
+      layer.className = "tr-layer on reveal";
+      const img = layer.querySelector("img");
+      if (img && !img.complete) {
+        img.addEventListener("load", function () { layer.className = "tr-layer on reveal"; });
+      }
+    }
+
+    function trCelebrate(fromWin) {
+      const stage = document.getElementById("tr-stage");
+      if (!stage || trReduce()) { if (fromWin) { trChime(); say("Your tree is complete!"); } return; }
+      const old = stage.querySelector(".tr-party");
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+      const party = el("div", { class: "tr-party", "aria-hidden": "true" });
+      const colors = ["#ff4d4d", "#ffd24a", "#3ee07a", "#4da3ff", "#ff7ad9", "#fff"];
+      for (let i = 0; i < 22; i++) {
+        const d = document.createElement("i");
+        d.style.left = (4 + (i * 91 / 22) + (i % 4) * 1.5) + "%";
+        d.style.background = colors[i % colors.length];
+        d.style.animationDelay = d.style.webkitAnimationDelay = (i * 0.04) + "s";
+        party.appendChild(d);
+      }
+      stage.appendChild(party);
+      setTimeout(function () { if (party.parentNode) party.parentNode.removeChild(party); }, 1800);
+      if (fromWin) { trChime(); say("Your tree is complete! What a celebration!"); }
+    }
+
+    function trSimonStop(keepUi) {
+      clearTimeout(trSimonTimer);
+      tr.simon = null;
+      const card = document.getElementById("tr-card");
+      if (card) card.className = card.className.replace(/\s*tr-simon-on\b/g, "");
+      if (!keepUi) {
+        const box = document.getElementById("tr-simon");
+        if (box) box.innerHTML = "";
+      }
+    }
+
+    function trSimonStart(it) {
+      trSimonStop(true);
+      const box = document.getElementById("tr-simon");
+      const card = document.getElementById("tr-card");
+      if (!box || !card) return;
+      const len = trSimonLen(it.cost);
+      tr.simon = { it: it, pattern: [], step: 0, listening: false, len: len };
+      card.className = card.className.replace(/\s*tr-simon-on\b/g, "") + " tr-simon-on";
+      box.innerHTML = "";
+      box.appendChild(el("p", { class: "tr-simon-msg", id: "tr-simon-msg", text: "Watch the pattern!" }));
+      box.appendChild(el("p", { class: "tr-simon-sub", id: "tr-simon-sub", text: "Copy " + len + " glowing ornaments to hang the " + it.name + "." }));
+      const pad = el("div", { class: "tr-simon-pad" });
+      TR_SIMON_COLS.forEach(function (c) {
+        const b = el("button", { type: "button", class: "tr-simon-btn " + c.cls, "data-col": c.id, text: c.name, "aria-label": c.name });
+        b.addEventListener("click", function () { trSimonTap(c.id); });
+        pad.appendChild(b);
+      });
+      box.appendChild(pad);
+      trSimonNewPattern();
+      setTimeout(function () { trSimonPlayback(); }, 350);
+    }
+
+
+    function trSimonPeek() {
+      return tr.simon ? { pattern: tr.simon.pattern.slice(), listening: !!tr.simon.listening, id: tr.simon.it && tr.simon.it.id, step: tr.simon.step, len: tr.simon.len } : null;
+    }
+    function trSimonNewPattern() {
+      if (!tr.simon) return;
+      const pat = [];
+      let i, last = -1, n;
+      for (i = 0; i < tr.simon.len; i++) {
+        n = Math.floor(Math.random() * 4);
+        if (n === last) n = (n + 1 + Math.floor(Math.random() * 3)) % 4;
+        last = n;
+        pat.push(TR_SIMON_COLS[n].id);
+      }
+      tr.simon.pattern = pat;
+      tr.simon.step = 0;
+      tr.simon.listening = false;
+    }
+
+    function trSimonBtn(id) {
+      const box = document.getElementById("tr-simon");
+      return box ? box.querySelector('.tr-simon-btn[data-col="' + id + '"]') : null;
+    }
+    function trSimonFlash(id, on) {
+      const b = trSimonBtn(id);
+      if (!b) return;
+      const base = b.className.replace(/\s*\bon\b/g, "");
+      b.className = on ? base + " on" : base;
+    }
+    function trSimonMsg(main, sub) {
+      const m = document.getElementById("tr-simon-msg");
+      const s = document.getElementById("tr-simon-sub");
+      if (m) m.textContent = main;
+      if (s && sub) s.textContent = sub;
+    }
+    function trSimonCol(id) {
+      return TR_SIMON_COLS.filter(function (c) { return c.id === id; })[0];
+    }
+
+    function trSimonPlayback() {
+      if (!tr.simon) return;
+      tr.simon.listening = false;
+      trSimonMsg("Watch the pattern!", "Copy " + tr.simon.len + " glowing ornaments.");
+      let i = 0;
+      function next() {
+        if (!tr.simon) return;
+        if (i >= tr.simon.pattern.length) {
+          tr.simon.listening = true;
+          tr.simon.step = 0;
+          trSimonMsg("Your turn!", "Tap the ornaments in the same order.");
+          return;
+        }
+        const id = tr.simon.pattern[i];
+        const col = trSimonCol(id);
+        trSimonFlash(id, true);
+        if (col) trTone(col.freq);
+        trSimonTimer = setTimeout(function () {
+          trSimonFlash(id, false);
+          i += 1;
+          trSimonTimer = setTimeout(next, 220);
+        }, 520);
+      }
+      next();
+    }
+
+    function trSimonTap(id) {
+      if (!tr.simon || !tr.simon.listening) return;
+      if (Date.now() < trTouched) return;
+      trTouched = Date.now() + 120;
+      const col = trSimonCol(id);
+      trSimonFlash(id, true);
+      if (col) trTone(col.freq);
+      setTimeout(function () { trSimonFlash(id, false); }, 260);
+      const want = tr.simon.pattern[tr.simon.step];
+      if (id !== want) {
+        tr.simon.listening = false;
+        trSimonMsg("Try again!", "A new pattern is coming. You already paid \u2014 this try is free.");
+        say("Try again!");
+        trSimonTimer = setTimeout(function () {
+          if (!tr.simon) return;
+          trSimonNewPattern();
+          trSimonPlayback();
+        }, 900);
+        return;
+      }
+      tr.simon.step += 1;
+      if (tr.simon.step >= tr.simon.pattern.length) trSimonWin();
+    }
+
+    function trSimonWin() {
+      if (!tr.simon) return;
+      const it = tr.simon.it;
+      tr.simon.listening = false;
+      trSimonMsg("You did it!", it.name + " is on the tree!");
+      say("The " + it.name + " is on the tree!");
+      tr.data.pending = (tr.data.pending || []).filter(function (id) { return id !== it.id; });
+      if (!trIsOwned(it.id)) tr.data.owned.push(it.id);
+      trSave();
+      trReveal(it.id);
       trPaintShop();
-      trRefreshChrome();
-    }
-
-    function trAskRemove(pid) {
-      const p = (tr.data.items || []).filter(function (x) { return x.id === pid; })[0];
-      if (!p) return;
-      const it = trItem(p.k);
-      if (!it) return;
-      avConfirm("Take off the " + it.name + " and get " + shopCoinWords(it.cost) + " back?", "The coins go back to your bank.", function () {
-        tr.data.items = tr.data.items.filter(function (x) { return x.id !== pid; });
-        coinSet(coinGet() + it.cost);
-        try { coinPillUpdate(); } catch (e) {}
-        trSaveSoon();
-        trPaintPlaced();
-        trPaintShop();
+      const full = trIsFull();
+      trSimonTimer = setTimeout(function () {
+        trSimonStop();
         trRefreshChrome();
-        say("You got " + shopCoinWords(it.cost) + " back.");
-      }, "Yes, take it off");
-    }
-
-    function trPlaceHold(x, y, typWant) {
-      if (!tr.hold) return false;
-      const it = trItem(tr.hold);
-      if (!it) { tr.hold = null; return false; }
-      const typ = trType(it);
-      if (typWant && typ !== typWant) return false;
-      if (typ === "gift") {
-        trAdd(it, { x: trNum(x, 50), y: trNum(y, 70) });
-        say("You set down the " + it.name + ".");
-        trPaintStage(); trBindStage(document.getElementById("tr-stage"));
-        return true;
-      }
-      if (!trOnCanopy(x, y)) { say("Try a spot on the tree."); return false; }
-      trAdd(it, { x: x, y: y });
-      say("You hung the " + it.name + "!");
-      trPaintStage(); trBindStage(document.getElementById("tr-stage"));
-      return true;
-    }
-
-    function trLocalXY(el, pageX, pageY) {
-      const r = el.getBoundingClientRect();
-      const x = r.width ? ((pageX - r.left) / r.width) * 100 : 50;
-      const y = r.height ? ((pageY - r.top) / r.height) * 100 : 50;
-      return { x: trNum(x, 50), y: trNum(y, 50) };
-    }
-
-    function trBindStage(stage) {
-      if (!stage) return;
-      const canopy = document.getElementById("tr-canopy");
-      const gifts = document.getElementById("tr-gifts");
-      function tap(target, pageX, pageY) {
-        if (target && target.closest && (target.closest(".tr-bit") || target.closest(".tr-gift") || target.closest(".tr-drape"))) return;
-        if (!tr.hold) return;
-        const it = trItem(tr.hold);
-        if (!it) return;
-        if (trType(it) === "gift") {
-          if (!gifts) return;
-          const p = trLocalXY(gifts, pageX, pageY);
-          trPlaceHold(p.x, p.y, "gift");
-        } else if (canopy) {
-          const p = trLocalXY(canopy, pageX, pageY);
-          trPlaceHold(p.x, p.y, "ornament");
-        }
-      }
-      stage.addEventListener("click", function (e) { if (Date.now() < trTouched) return; tap(e.target, e.clientX, e.clientY); });
-    }
-
-    function trGhostShow(it, x, y) {
-      let g = document.getElementById("tr-ghost");
-      if (!g) { g = el("div", { id: "tr-ghost", class: "tr-ghost" }); document.body.appendChild(g); }
-      g.innerHTML = trItemPic(it.id);
-      g.className = "tr-ghost show";
-      g.style.left = x + "px";
-      g.style.top = y + "px";
-    }
-    function trGhostHide() {
-      const g = document.getElementById("tr-ghost");
-      if (g) g.className = "tr-ghost";
-    }
-
-    function trBindTile(tile, it) {
-      tile.addEventListener("click", function (e) {
-        if (Date.now() < trTouched) return;
-        if (tr.drag && tr.drag.moved) return;
-        trAskBuy(it);
-      });
-      let start = null;
-      function down(ev, pt) {
-        if (!pt) return;
-        start = { x: pt.clientX, y: pt.clientY, moved: false };
-        tr.drag = { it: it, moved: false };
-      }
-      function move(ev, pt) {
-        if (!start || !pt) return;
-        const dx = pt.clientX - start.x, dy = pt.clientY - start.y;
-        if (!start.moved && dx * dx + dy * dy > 64) {
-          start.moved = true; tr.drag.moved = true;
-          trGhostShow(it, pt.clientX, pt.clientY);
-        }
-        if (start.moved) {
-          if (ev.cancelable) ev.preventDefault();
-          trGhostShow(it, pt.clientX, pt.clientY);
-        }
-      }
-      function up(ev, pt) {
-        trGhostHide();
-        if (start && start.moved && pt) {
-          if (ev && ev.preventDefault) ev.preventDefault();
-          trTouched = Date.now() + 500;
-          const typ = trType(it);
-          const canopy = document.getElementById("tr-canopy");
-          const gifts = document.getElementById("tr-gifts");
-          if (typ === "gift" && gifts) {
-            const r = gifts.getBoundingClientRect();
-            if (pt.clientX >= r.left && pt.clientX <= r.right && pt.clientY >= r.top && pt.clientY <= r.bottom) {
-              const p = trLocalXY(gifts, pt.clientX, pt.clientY);
-              trAskBuy(it, p);
-            }
-          } else if (typ === "ornament" && canopy) {
-            const r = canopy.getBoundingClientRect();
-            if (pt.clientX >= r.left && pt.clientX <= r.right && pt.clientY >= r.top && pt.clientY <= r.bottom) {
-              const p = trLocalXY(canopy, pt.clientX, pt.clientY);
-              if (trOnCanopy(p.x, p.y)) trAskBuy(it, p);
-              else say("Drop it on the tree.");
-            }
-          } else if (typ === "lights" || typ === "garland" || typ === "topper") {
-            const stage = document.getElementById("tr-stage");
-            if (stage) {
-              const r = stage.getBoundingClientRect();
-              if (pt.clientX >= r.left && pt.clientX <= r.right && pt.clientY >= r.top && pt.clientY <= r.bottom) trAskBuy(it);
-            }
-          }
-        }
-        start = null;
-        setTimeout(function () { tr.drag = null; }, 50);
-      }
-      tile.addEventListener("touchstart", function (e) { trTouched = Date.now() + 700; down(e, e.touches[0]); }, { passive: true });
-      tile.addEventListener("touchmove", function (e) { move(e, e.touches[0]); }, { passive: false });
-      tile.addEventListener("touchend", function (e) { up(e, e.changedTouches[0]); }, { passive: false });
-      tile.addEventListener("mousedown", function (e) { if (e.button || Date.now() < trTouched) return; down(e, e);
-        function mm(ev) { move(ev, ev); }
-        function mu(ev) { document.removeEventListener("mousemove", mm); document.removeEventListener("mouseup", mu); up(ev, ev); }
-        document.addEventListener("mousemove", mm);
-        document.addEventListener("mouseup", mu);
-      });
+        if (full) trCelebrate(true);
+      }, 700);
     }
 
     loadSave();
