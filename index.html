@@ -3880,10 +3880,13 @@
     .ns-e-rainbow { background: linear-gradient(90deg, #ff5a5a, #ffd34e, #7ee07a, #4fd1e8, #b47cff, #ff5a5a); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: ns-rainbow 3.2s linear infinite; }
     .ns-e-sparkles { animation: ns-spark 1.4s ease-in-out infinite; }
     .ns-e-flames { animation: ns-flame .8s ease-in-out infinite; }
+    .ns-e-twinkle { -webkit-animation: ns-twinkle-lights 1.2s ease-in-out infinite; animation: ns-twinkle-lights 1.2s ease-in-out infinite; }
     @keyframes ns-glow { 0%, 100% { text-shadow: 0 0 4px currentColor; } 50% { text-shadow: 0 0 8px currentColor, 0 0 16px currentColor; } }
     @keyframes ns-rainbow { to { background-position: 220% 0; } }
     @keyframes ns-spark { 0%, 100% { text-shadow: 7px -5px 0 #fff, -6px 3px 0 transparent; } 50% { text-shadow: -5px -6px 0 #ffe14a, 6px 4px 0 #fff; } }
     @keyframes ns-flame { 0%, 100% { text-shadow: 0 2px 0 #ffd34e, 0 6px 8px #e23b4a; } 50% { text-shadow: 0 -1px 0 #fff6b0, 0 9px 12px #ff6a00; } }
+    @-webkit-keyframes ns-twinkle-lights { 0%, 100% { text-shadow: 7px -6px 0 #ffe14a, -6px 3px 0 #e8414f, 5px 6px 0 transparent, -7px -4px 0 #2f9e45; } 50% { text-shadow: -6px -7px 0 #e8414f, 7px 4px 0 #ffe14a, -5px 6px 0 #2f9e45, 6px -3px 0 transparent; } }
+    @keyframes ns-twinkle-lights { 0%, 100% { text-shadow: 7px -6px 0 #ffe14a, -6px 3px 0 #e8414f, 5px 6px 0 transparent, -7px -4px 0 #2f9e45; } 50% { text-shadow: -6px -7px 0 #e8414f, 7px 4px 0 #ffe14a, -5px 6px 0 #2f9e45, 6px -3px 0 transparent; } }
     .ns-box, .snd-box { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
     .ns-preview { min-height: 92px; display: grid; place-items: center; padding: 14px 12px; border-radius: 18px; background: linear-gradient(#2a1460, #120824); border: 3px solid #ffe58a; overflow: hidden; }
     .ns-preview .ns-name { font-size: 2rem; line-height: 1.2; max-width: 100%; overflow-wrap: anywhere; text-align: center; }
@@ -3899,6 +3902,7 @@
     .ns-sample.ns-e-glow { color: #ffe14a; }
     .ns-sample.ns-e-flames { color: #ffb020; }
     .ns-sample.ns-e-sparkles { color: #fff; }
+    .ns-sample.ns-e-twinkle { color: #ffe14a; }
     .snd-card { flex: 1 1 9rem; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 10px; border-radius: 16px; border: 3px solid rgba(255,255,255,.3); background: rgba(255,255,255,.08); color: #fff; }
     .snd-card.on { border-color: #7ee07a; }
     .snd-card b { font: 900 1rem/1.2 var(--ui-font); }
@@ -3908,10 +3912,11 @@
     .snd-get { background: linear-gradient(#ffe066, #ffc21a); color: #3a2400; }
     .snd-card.on .snd-get { background: #7ee07a; }
     @media (prefers-reduced-motion: reduce) {
-      .ns-e-glow, .ns-e-rainbow, .ns-e-sparkles, .ns-e-flames { animation: none; }
+      .ns-e-glow, .ns-e-rainbow, .ns-e-sparkles, .ns-e-flames, .ns-e-twinkle { -webkit-animation: none; animation: none; }
       .ns-e-glow { text-shadow: 0 0 8px currentColor; }
       .ns-e-sparkles { text-shadow: 6px -4px 0 #ffe14a; }
       .ns-e-flames { text-shadow: 0 4px 8px #e23b4a; }
+      .ns-e-twinkle { text-shadow: 6px -4px 0 #ffe14a, -5px 3px 0 #e8414f, 4px 5px 0 #2f9e45; }
     }
     .shp-chip { align-self: flex-start; min-height: 42px; padding: 0 1rem; border-radius: 999px; border: 0; background: rgba(255,255,255,.14); color: #fff; font: 800 1rem/1 var(--ui-font); }
     .shp-packs { display: grid; gap: 12px; }
@@ -8594,6 +8599,11 @@
       } else if (pack === "uke") {
         sndNoise(now, 0.03, 0.08 * g, 1500);
         (ok ? [262, 330, 392] : [196]).forEach(function (f) { sndTone(f, "triangle", now, 0.28, 0.12 * g); sndTone(f * 2, "sine", now, 0.14, 0.04 * g); });
+      } else if (pack === "jingle") {
+        (ok ? [659, 659, 784, 1047] : [392, 330]).forEach(function (f, i) {
+          sndTone(f, "sine", now + i * 0.1, 0.3, 0.12 * g);
+          sndTone(f * 2, "triangle", now + i * 0.1, 0.14, 0.04 * g);
+        });
       } else sndDefault(ok, now);
     }
     function sndHear(pack) {
@@ -11044,9 +11054,13 @@
       { id: "pmouse", slot: "pet", name: "Mouse", emoji: "\uD83D\uDC2D", pack: "ft" },
       { id: "explorer", slot: "hat", name: "Explorer hat", pack: "jg" }, { id: "leafvest", slot: "shirt", name: "Leaf vest", pack: "jg" },
       { id: "binocs", slot: "glasses", name: "Binoculars", pack: "jg" }, { id: "pmonkey", slot: "pet", name: "Monkey", emoji: "\uD83D\uDC12", pack: "jg" },
-      { id: "pjparrot", slot: "pet", name: "Jungle parrot", emoji: "\uD83E\uDD9C", pack: "jg" }, { id: "ptiger", slot: "pet", name: "Gold tiger", emoji: "\uD83D\uDC2F", pack: "jg", gold: true }
+      { id: "pjparrot", slot: "pet", name: "Jungle parrot", emoji: "\uD83E\uDD9C", pack: "jg" }, { id: "ptiger", slot: "pet", name: "Gold tiger", emoji: "\uD83D\uDC2F", pack: "jg", gold: true },
+      { id: "santa", slot: "hat", name: "Santa hat", pack: "xm" }, { id: "elfhat", slot: "hat", name: "Elf hat", pack: "xm" },
+      { id: "antlers", slot: "hat", name: "Reindeer antlers", pack: "xm" }, { id: "xsweater", slot: "shirt", name: "Ugly sweater", pack: "xm" },
+      { id: "xscarf", slot: "shirt", name: "Holiday scarf", pack: "xm" }, { id: "ccane", slot: "hand", name: "Candy cane", pack: "xm" },
+      { id: "preindeer", slot: "pet", name: "Reindeer", emoji: "\uD83E\uDD8C", pack: "xm" }, { id: "gbells", slot: "hand", name: "Gold bells", pack: "xm", gold: true }
     ];
-    const AV_PACKS = [["hw", "Halloween", "\uD83C\uDF83"], ["bh", "Beach & Hawai\u02BBi", "\uD83C\uDF3A"], ["sp", "Space", "\uD83D\uDE80"], ["sw", "Sports", "\uD83C\uDFC5"], ["tg", "Thanksgiving", "\uD83E\uDD83"],
+    const AV_PACKS = [["xm", "Christmas", "\uD83C\uDF84"], ["hw", "Halloween", "\uD83C\uDF83"], ["bh", "Beach & Hawai\u02BBi", "\uD83C\uDF3A"], ["sp", "Space", "\uD83D\uDE80"], ["sw", "Sports", "\uD83C\uDFC5"], ["tg", "Thanksgiving", "\uD83E\uDD83"],
       ["wz", "Wizard School", "\uD83E\uDE84"], ["bb", "Brick Builders", "\uD83E\uDDF1"], ["ft", "Fairy Tale Kingdom", "\uD83C\uDFF0"], ["jg", "Jungle", "\uD83C\uDF34"]];
     // Hand art is drawn for a hand at (76,82), then mirrored to the avatar's left hand.
     const AV_HAND_ART = {
@@ -11059,11 +11073,14 @@
       hball: '<circle cx="80" cy="69" r="9.5" fill="#fff" stroke="#22202c" stroke-width="1.5"/><path d="M80 64 L84.5 67 L83 72.5 L77 72.5 L75.5 67 Z" fill="#22202c"/><path d="M80 64 V60 M84.5 67 L89 65 M83 72.5 L86 77 M77 72.5 L74 77 M75.5 67 L71 65" stroke="#22202c" stroke-width="1.2"/>',
       htrophy: '<circle cx="80" cy="64" r="15" fill="#f5c542" opacity=".25"/><path d="M71 55 H89 V61 Q89 72 80 73 Q71 72 71 61 Z" fill="#f5c542" stroke="#a87412" stroke-width="1.5"/><path d="M71 58 Q65 58 66 63 Q67 66 71 65 M89 58 Q95 58 94 63 Q93 66 89 65" stroke="#a87412" stroke-width="1.5" fill="none"/><rect x="78" y="73" width="4" height="5" fill="#a87412"/><rect x="73" y="78" width="14" height="4" rx="1" fill="#a87412"/><text x="80" y="66" font-size="8" text-anchor="middle" fill="#fff6b0">\u2605</text>',
       spellwand: '<path d="M76 82 L88 50" stroke="#3a2210" stroke-width="3.2" stroke-linecap="round"/><circle cx="89" cy="47" r="2.4" fill="#fff6b0"/><path d="M93 38 l1.5 3 3 1.5 -3 1.5 -1.5 3 -1.5 -3 -3 -1.5 3 -1.5z M84 36 l1 2 2 1 -2 1 -1 2 -1 -2 -2 -1 2 -1z" fill="#ffd34e"/>',
-      fwand: '<path d="M76 82 L84 56" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M85 57 C77 50 79 41 85 45 C91 41 93 50 85 57 Z" fill="#ff7ab8" stroke="#d02a6a" stroke-width="1"/><circle cx="83" cy="47" r="1.3" fill="#fff"/><circle cx="92" cy="40" r="1.2" fill="#ffd34e"/><circle cx="78" cy="42" r="1" fill="#ffd34e"/>'
+      fwand: '<path d="M76 82 L84 56" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M85 57 C77 50 79 41 85 45 C91 41 93 50 85 57 Z" fill="#ff7ab8" stroke="#d02a6a" stroke-width="1"/><circle cx="83" cy="47" r="1.3" fill="#fff"/><circle cx="92" cy="40" r="1.2" fill="#ffd34e"/><circle cx="78" cy="42" r="1" fill="#ffd34e"/>',
+      ccane: '<path d="M76 86 L76 58 Q76 46 88 46 Q98 46 98 56" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M76 86 L76 58 Q76 46 88 46 Q98 46 98 56" fill="none" stroke="#e8414f" stroke-width="7" stroke-linecap="round" stroke-dasharray="4 5"/>',
+      gbells: '<circle cx="84" cy="66" r="16" fill="#f5c542" opacity=".25"/><ellipse cx="76" cy="68" rx="8" ry="9" fill="#f5c542" stroke="#a87412" stroke-width="1.3"/><rect x="73" y="58" width="6" height="4" rx="1" fill="#a87412"/><circle cx="76" cy="76" r="1.8" fill="#a87412"/><ellipse cx="92" cy="72" rx="7" ry="8" fill="#f5c542" stroke="#a87412" stroke-width="1.3"/><rect x="89" y="63" width="6" height="3.5" rx="1" fill="#a87412"/><circle cx="92" cy="79" r="1.6" fill="#a87412"/><path d="M76 58 Q84 50 92 63" stroke="#a87412" stroke-width="1.6" fill="none"/>'
     };
     const AV_PET_ART = {
       wingball: '<circle cx="88" cy="94" r="12" fill="#f5c542" opacity=".3"/><path d="M82 92 Q74 84 72 92 Q77 90 82 95 Z M94 92 Q102 84 104 92 Q99 90 94 95 Z" fill="#fff" stroke="#c9c9d6" stroke-width=".8"/><circle cx="88" cy="94" r="6" fill="#f5c542" stroke="#a87412" stroke-width="1.2"/><path d="M84 92 Q88 90 92 92" stroke="#fff6b0" stroke-width="1.2" fill="none"/>',
-      pbrick: '<rect x="78" y="90" width="20" height="10" rx="1.5" fill="#f2a65a" stroke="#a0602a"/><rect x="91" y="82" width="11" height="10" rx="1.5" fill="#f2a65a" stroke="#a0602a"/><rect x="80" y="100" width="4" height="4" fill="#a0602a"/><rect x="92" y="100" width="4" height="4" fill="#a0602a"/><rect x="74" y="88" width="5" height="3" fill="#a0602a"/><circle cx="98" cy="86" r="1.3" fill="#22202c"/><rect x="92" y="79" width="3" height="3" fill="#a0602a"/><rect x="83" y="87" width="4" height="3" fill="#f2a65a" stroke="#a0602a" stroke-width=".8"/>'
+      pbrick: '<rect x="78" y="90" width="20" height="10" rx="1.5" fill="#f2a65a" stroke="#a0602a"/><rect x="91" y="82" width="11" height="10" rx="1.5" fill="#f2a65a" stroke="#a0602a"/><rect x="80" y="100" width="4" height="4" fill="#a0602a"/><rect x="92" y="100" width="4" height="4" fill="#a0602a"/><rect x="74" y="88" width="5" height="3" fill="#a0602a"/><circle cx="98" cy="86" r="1.3" fill="#22202c"/><rect x="92" y="79" width="3" height="3" fill="#a0602a"/><rect x="83" y="87" width="4" height="3" fill="#f2a65a" stroke="#a0602a" stroke-width=".8"/>',
+      preindeer: '<ellipse cx="92" cy="98" rx="11" ry="7.5" fill="#8a4f1c"/><circle cx="80" cy="92" r="6.5" fill="#a8652a"/><path d="M76 88 L73 80 L80 86 Z" fill="#a8652a"/><path d="M77 86 Q73 78 70 74 M73 79 Q70 76 68 78" stroke="#7a4a22" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M83 85 Q87 76 90 72 M87 78 Q90 75 92 77" stroke="#7a4a22" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="80" cy="90" r="1.1" fill="#22202c"/><circle cx="76" cy="93.5" r="1.7" fill="#e8414f"/><rect x="86" y="104" width="2.4" height="5" rx=".6" fill="#7a4a22"/><rect x="96" y="104" width="2.4" height="5" rx=".6" fill="#7a4a22"/>'
     };
     function avHandSVG(id, size) {
       const art = AV_HAND_ART[id]; if (!art) return "";
@@ -11728,12 +11745,14 @@
     ];
     const NS_EFFECTS = [
       { id: "glow", name: "Glow", cost: 10 }, { id: "rainbow", name: "Rainbow shimmer", cost: 10 },
-      { id: "sparkles", name: "Sparkles", cost: 10 }, { id: "flames", name: "Flames", cost: 10 }
+      { id: "sparkles", name: "Sparkles", cost: 10 }, { id: "flames", name: "Flames", cost: 10 },
+      { id: "twinkle", name: "Twinkle lights", cost: 10 }
     ];
     const SND_PACKS = [
       { id: "drum", name: "Drum hit", cost: 3 }, { id: "laser", name: "Laser zap", cost: 3 },
       { id: "animals", name: "Animals", cost: 3 }, { id: "coin", name: "Video-game coin", cost: 3 },
-      { id: "magic", name: "Magic chime", cost: 3 }, { id: "uke", name: "Ukulele strum", cost: 3 }
+      { id: "magic", name: "Magic chime", cost: 3 }, { id: "uke", name: "Ukulele strum", cost: 3 },
+      { id: "jingle", name: "Jingle bells", cost: 3 }
     ];
     function nsIds(list, arr) {
       const out = [];
@@ -11955,7 +11974,7 @@
       // torso / shirt
       M.sr = p.length;
       const sh = w.shirt;
-      const shirtFill = { tee: "#e8414f", stripes: "#fff", stars: "#3550c8", aloha: "#1fb5a8", hoodie: "#3fa34d", goldjersey: "#f5c542", tux: "#22202c", rainbowtee: "url(#" + rb + ")", goldsuit: "#f5c542", cape: "#e8414f", ncape: "#2a1d3a", saloha: "#ff8a3d", jetpack: "#dfe6f0", jersey: "#3550c8", sweater: "#d2691e", robe: "#3a2a5a", brickarmor: "#3550c8", rcape: "#6f3cc4", leafvest: "#c9a66b" }[sh] || c;
+      const shirtFill = { tee: "#e8414f", stripes: "#fff", stars: "#3550c8", aloha: "#1fb5a8", hoodie: "#3fa34d", goldjersey: "#f5c542", tux: "#22202c", rainbowtee: "url(#" + rb + ")", goldsuit: "#f5c542", cape: "#e8414f", ncape: "#2a1d3a", saloha: "#ff8a3d", jetpack: "#dfe6f0", jersey: "#3550c8", sweater: "#d2691e", robe: "#3a2a5a", brickarmor: "#3550c8", rcape: "#6f3cc4", leafvest: "#c9a66b", xsweater: "#1a6b3a" }[sh] || c;
       if (sh === "cape") p.push('<path d="M30 64 L20 98 L80 98 L70 64 Z" fill="#b8202e"/>');
       if (sh === "robe") p.push('<path d="M29 62 L20 102 L80 102 L71 62 Z" fill="#2a1d4a"/>');
       if (sh === "rcape") p.push('<path d="M28 62 L16 102 L84 102 L72 62 Z" fill="#b8202e"/><path d="M16 102 L84 102 L83 98 L17 98 Z" fill="#fff"/>');
@@ -11982,6 +12001,8 @@
       if (sh === "brickarmor") p.push('<path d="M29 72 H71 M29 82 H71 M50 62 V72 M40 72 V82 M60 72 V82 M50 82 V94" stroke="#22308a" stroke-width="1.5"/><circle cx="37" cy="67" r="2.5" fill="#6f8cff"/><circle cx="63" cy="67" r="2.5" fill="#6f8cff"/>');
       if (sh === "rcape") p.push('<path d="M36 62 Q50 70 64 62 L64 66 Q50 74 36 66 Z" fill="#fff"/><circle cx="42" cy="66" r="1" fill="#22202c"/><circle cx="58" cy="66" r="1" fill="#22202c"/><circle cx="50" cy="78" r="2" fill="#f5c542"/><circle cx="50" cy="86" r="2" fill="#f5c542"/>');
       if (sh === "leafvest") p.push('<path d="M29 62 L42 62 L44 94 L29 94 Z M71 62 L58 62 L56 94 L71 94 Z" fill="#3f8a3a"/><path d="M33 70 Q37 66 40 70 Q37 74 33 70 Z M60 80 Q64 76 67 80 Q64 84 60 80 Z" fill="#7ee07a"/><circle cx="50" cy="80" r="1.5" fill="#5a3410"/>');
+      if (sh === "xsweater") p.push('<path d="M29 70 L35 66 L41 70 L47 66 L53 70 L59 66 L65 70 L71 66" fill="none" stroke="#e8414f" stroke-width="2.2"/><path d="M29 86 L35 82 L41 86 L47 82 L53 86 L59 82 L65 86 L71 82" fill="none" stroke="#ffd34e" stroke-width="2.2"/><path d="M50 72 L45 82 L55 82 Z" fill="#fff"/><rect x="48" y="82" width="4" height="4" fill="#7a4a22"/><circle cx="50" cy="74" r="1.3" fill="#e8414f"/>');
+      if (sh === "xscarf") p.push('<rect x="30" y="60" width="40" height="7" rx="3" fill="#e8414f"/><path d="M38 60 V67 M46 60 V67 M54 60 V67 M62 60 V67" stroke="#1a6b3a" stroke-width="3"/><rect x="56" y="64" width="8" height="22" rx="2" fill="#e8414f"/><path d="M56 70 H64 M56 76 H64 M56 82 H64" stroke="#fff" stroke-width="2.2"/><path d="M60 86 l1.2 2.4 2.6.4 -1.9 1.8 .4 2.6 -2.3 -1.2 -2.3 1.2 .4 -2.6 -1.9 -1.8 2.6 -.4z" fill="#ffd34e"/>');
       if (sh === "lei") [[33, 64, "#ff7ab8"], [39, 69, "#ffd34e"], [45, 72, "#ff5a5a"], [51, 73, "#b47cff"], [57, 71, "#ff7ab8"], [63, 68, "#ffd34e"], [68, 64, "#ff5a5a"]].forEach(function (q) { p.push('<circle cx="' + q[0] + '" cy="' + q[1] + '" r="3.6" fill="' + q[2] + '"/>'); });
       if (st === "robot" && !sh) p.push('<rect x="42" y="70" width="16" height="10" rx="2" fill="' + dk + '"/><circle cx="46" cy="75" r="1.6" fill="#7ef"/><circle cx="54" cy="75" r="1.6" fill="#f7a"/>');
       if (hw && sh !== "lei") p.push(avHwImg("lei"));
@@ -12105,6 +12126,9 @@
       if (h === "tcap") p.push('<path d="M27 26 Q28 10 50 9 Q72 10 73 26 Z" fill="#3550c8"/><path d="M27 26 Q14 26 12 30 Q24 31 40 28 Z" fill="#22308a"/><text x="54" y="23" font-size="9" font-weight="900" fill="#fff" text-anchor="middle">\u2605</text>');
       if (h === "pilgrim") p.push('<path d="M36 20 L38 -2 L62 -2 L64 20 Z" fill="#22202c"/><rect x="37" y="10" width="26" height="5" fill="#7a4a22"/><rect x="45" y="9" width="10" height="7" fill="none" stroke="#f5c542" stroke-width="2"/><rect x="24" y="18" width="52" height="5" rx="2.5" fill="#22202c"/>');
       if (h === "halo") p.push('<ellipse cx="50" cy="6" rx="16" ry="4.5" fill="none" stroke="#f5c542" stroke-width="3.5"/>');
+      if (h === "santa") p.push('<path d="M32 20 Q34 -2 52 0 Q66 2 62 16 Q78 8 88 2 Q90 10 80 18 Q68 24 50 24 Q34 24 32 20 Z" fill="#e8414f"/><rect x="28" y="18" width="44" height="8" rx="4" fill="#fff" stroke="#d0d0d8" stroke-width=".8"/><circle cx="88" cy="2" r="5.5" fill="#fff" stroke="#d0d0d8" stroke-width=".8"/>');
+      if (h === "elfhat") p.push('<path d="M32 22 Q36 -2 58 -16 Q64 -8 56 4 Q72 8 70 22 Z" fill="#1a6b3a"/><rect x="30" y="16" width="42" height="8" rx="3" fill="#e8414f"/><path d="M40 16 V24 M50 16 V24 M60 16 V24" stroke="#ffd34e" stroke-width="2"/><circle cx="58" cy="-16" r="4.5" fill="#e8414f"/>');
+      if (h === "antlers") p.push('<rect x="34" y="18" width="32" height="6" rx="3" fill="#7a4a22"/><path d="M38 18 Q28 6 20 0 M28 8 Q22 4 16 8 M28 10 Q34 2 36 0" stroke="#7a4a22" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M62 18 Q72 6 80 0 M72 8 Q78 4 84 8 M72 10 Q66 2 64 0" stroke="#7a4a22" stroke-width="3" fill="none" stroke-linecap="round"/>');
       // pet
       M.pt = p.length;
       const pet = w.pet && avItem(w.pet);
@@ -12517,7 +12541,7 @@
     const SHOP_TABS = [["style", "\uD83E\uDDE5", "Style"], ["color", "\uD83C\uDF08", "Color"], ["face", "\uD83D\uDE0A", "Face"], ["hair", "\uD83D\uDC87", "Hair"],
       ["hat", "\uD83C\uDFA9", "Hat"], ["shirt", "\uD83D\uDC55", "Shirt"], ["glasses", "\uD83D\uDD76\uFE0F", "Glass"], ["shoes", "\uD83D\uDC5F", "Shoes"],
       ["pet", "\uD83D\uDC36", "Pet"], ["hand", "\u270B", "Hand"], ["pack", "\u2B50", "Packs"], ["names", "\u2728", "Name"], ["sounds", "\uD83D\uDD0A", "Sound"]];
-    const SHOP_PACK_BG = { hw: "#ff8a1f,#5b2a8a", bh: "#1fb5a8,#ff8a3d", sp: "#22308a,#6f8cff", sw: "#3550c8,#e8414f", tg: "#a0522d,#f2a65a",
+    const SHOP_PACK_BG = { xm: "#e8414f,#1a6b3a", hw: "#ff8a1f,#5b2a8a", bh: "#1fb5a8,#ff8a3d", sp: "#22308a,#6f8cff", sw: "#3550c8,#e8414f", tg: "#a0522d,#f2a65a",
       wz: "#5a1020,#c9a24a", bb: "#e8414f,#ffb703", ft: "#ff7ab8,#6f8cff", jg: "#2f7d3a,#9ccc3a" };
     const AV_COLOR_NAMES = ["Orange", "Yellow", "Green", "Sky", "Blue", "Purple", "Pink", "Silver", "Red", "Peach", "Lime", "Teal", "Brown", "Cream"];
     const AV_HAIR_COLOR_NAMES = ["Black", "Brown", "Blonde", "Ginger", "Pink", "Blue", "Purple", "White"];
@@ -13120,13 +13144,23 @@
             const k = shopPack, open = shopPackOpen(k), pk = AV_PACKS.find(function (q) { return q[0] === k; });
             body.appendChild(el("button", { type: "button", class: "shp-chip", text: "\u2039 All packs", onClick: function () { shopPack = ""; paintAll(); } }));
             const ban = el("div", { class: "shp-pack big", style: "background:linear-gradient(135deg," + SHOP_PACK_BG[k] + ")" }, [el("span", { class: "shp-pack-art", text: pk[2] }),
-              el("span", { class: "shp-pack-txt" }, [el("b", { text: pk[1] }), el("small", { text: open ? "Open! Tap a piece to buy it." : "Open the pack to buy its pieces." })])]);
+              el("span", { class: "shp-pack-txt" }, [el("b", { text: pk[1] + (k === "xm" ? " \u00B7 NEW" : "") }), el("small", { text: open ? "Open! Tap a piece to buy it." : "Open the pack to buy its pieces." })])]);
             if (!open) { const ob = el("button", { type: "button", class: "shp-buy" + (coinGet() < AV_PACK_COST ? " poor" : "") }, [el("span", { class: "coin-ico", "aria-hidden": "true", text: "$" }), el("span", { text: AV_PACK_COST + " Open" })]); ob.onclick = function () { packOpen(k, ob); }; ban.appendChild(ob); }
             body.appendChild(ban);
             body.appendChild(grid(AV_ITEMS.filter(function (i) { return i.pack === k; })));
             return;
           }
           const list = el("div", { class: "shp-packs" });
+          const addThemePack = function (pk) {
+            const k = pk[0], open = shopPackOpen(k);
+            const names = AV_ITEMS.filter(function (i) { return i.pack === k; }).map(function (i) { return i.name; }).join(" · ");
+            const btn = open ? el("span", { class: "shp-st own", text: "\u2713 Open" })
+              : el("span", { class: "shp-buy" + (coinGet() < AV_PACK_COST ? " poor" : "") }, [el("span", { class: "coin-ico", "aria-hidden": "true", text: "$" }), el("span", { text: AV_PACK_COST + " Open" })]);
+            list.appendChild(el("button", { type: "button", class: "shp-pack", style: "background:linear-gradient(135deg," + SHOP_PACK_BG[k] + ")", "aria-label": pk[1] + (open ? ", open" : ", " + shopCoinWords(AV_PACK_COST) + " to open"),
+              onClick: function () { shopPack = k; paintAll(); window.scrollTo(0, Math.min(window.scrollY, card.offsetTop)); } },
+              [el("span", { class: "shp-pack-art", text: pk[2] }), el("span", { class: "shp-pack-txt" }, [el("b", { text: pk[1] + (k === "xm" ? " \u00B7 NEW" : "") }), el("small", { text: names }), btn])]));
+          };
+          AV_PACKS.forEach(function (pk) { if (pk[0] === "xm") addThemePack(pk); });
           const hdOpen = avatar.pk.indexOf("hd") >= 0;
           list.appendChild(el("button", { type: "button", class: "shp-pack hdpk", "aria-label": "HD avatar pack" + (hdOpen ? ", open" : ", " + shopCoinWords(HD_PACK_COST) + " to open"),
             onClick: function () {
@@ -13142,15 +13176,7 @@
             } }, [el("span", { class: "shp-pack-art", text: "\u2728" }), el("span", { class: "shp-pack-txt" }, [el("b", { text: "HD Avatar \u00B7 NEW" }),
               el("small", { text: "2 movie-style 3D characters. Wizard is free. Fairy is $" + HD_CHAR_COST + ". 20 items each, $" + HD_PIECE_COST + "." }),
               hdOpen ? el("span", { class: "shp-st own", text: "\u2713 Open \u00B7 Shop HD" }) : el("span", { class: "shp-buy" + (coinGet() < HD_PACK_COST ? " poor" : "") }, [el("span", { class: "coin-ico", "aria-hidden": "true", text: "$" }), el("span", { text: HD_PACK_COST + " Open" })])])]));
-          AV_PACKS.forEach(function (pk) {
-            const k = pk[0], open = shopPackOpen(k);
-            const names = AV_ITEMS.filter(function (i) { return i.pack === k; }).map(function (i) { return i.name; }).join(" \u00B7 ");
-            const btn = open ? el("span", { class: "shp-st own", text: "\u2713 Open" })
-              : el("span", { class: "shp-buy" + (coinGet() < AV_PACK_COST ? " poor" : "") }, [el("span", { class: "coin-ico", "aria-hidden": "true", text: "$" }), el("span", { text: AV_PACK_COST + " Open" })]);
-            list.appendChild(el("button", { type: "button", class: "shp-pack", style: "background:linear-gradient(135deg," + SHOP_PACK_BG[k] + ")", "aria-label": pk[1] + (open ? ", open" : ", " + shopCoinWords(AV_PACK_COST) + " to open"),
-              onClick: function () { shopPack = k; paintAll(); window.scrollTo(0, Math.min(window.scrollY, card.offsetTop)); } },
-              [el("span", { class: "shp-pack-art", text: pk[2] }), el("span", { class: "shp-pack-txt" }, [el("b", { text: pk[1] }), el("small", { text: names }), btn])]));
-          });
+          AV_PACKS.forEach(function (pk) { if (pk[0] !== "xm") addThemePack(pk); });
           body.appendChild(list);
           return;
         }
