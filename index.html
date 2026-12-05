@@ -3724,6 +3724,7 @@
     .shp-piece svg { display: block; filter: drop-shadow(0 3px 3px rgba(0,0,0,.35)); }
     .shp-hdthumb { display: grid; place-items: center; width: 100%; height: 120px; }
     .shp-hdthumb img { max-width: 92%; max-height: 120px; object-fit: contain; filter: drop-shadow(0 3px 3px rgba(0,0,0,.35)); }
+    .shp-hdthumb picture { display: flex; align-items: center; justify-content: center; width: 100%; height: 120px; }
     .shp-handpic { display: grid; place-items: center; height: 120px; }
     .shp-swatch { width: 72px; height: 72px; margin: 18px 0 10px; border-radius: 50%; border: 4px solid rgba(255,255,255,.8); }
     .shp-nm { font: 800 1rem/1.15 var(--ui-font); text-align: center; min-height: 2.2em; display: flex; align-items: center; }
@@ -11147,7 +11148,175 @@
       {"id":"fp2","slot":"pet","name":"Flower bunny","f":"f_p2","ch":"fairy","L":[60.16,71.91,29.3,23.47]},
       {"id":"fp3","slot":"pet","name":"Ladybug","f":"f_p3","ch":"fairy","L":[60.16,76.65,29.88,18.73]},
       {"id":"fp4","slot":"pet","name":"Fawn","f":"f_p4","ch":"fairy","L":[60.16,70.41,26.17,24.97]},
-      {"id":"fp5","slot":"pet","name":"Bluebird","f":"f_p5","ch":"fairy","L":[60.16,74.16,22.46,21.22]}
+      {"id":"fp5","slot":"pet","name":"Bluebird","f":"f_p5","ch":"fairy","L":[60.16,74.16,22.46,21.22]},
+      {"id":"xisl","slot":"look","name":"Island Surfer","f":"c_is","ch":"surfer","q":1},
+      {"id":"iso1","slot":"shirt","name":"Hibiscus rash guard","f":"is_o1","ch":"surfer","q":1},
+      {"id":"iso2","slot":"shirt","name":"Sunny wetsuit","f":"is_o2","ch":"surfer","q":1},
+      {"id":"iso3","slot":"shirt","name":"Plumeria sundress","f":"is_o3","ch":"surfer","q":1},
+      {"id":"iso4","slot":"shirt","name":"Lifeguard reds","f":"is_o4","ch":"surfer","q":1},
+      {"id":"iso5","slot":"shirt","name":"Hula lei outfit","f":"is_o5","ch":"surfer","q":1},
+      {"id":"ish1","slot":"hat","name":"Straw sun hat","f":"is_h1","ch":"surfer","q":1,"L":[25.65,15.47,50.0,18.64]},
+      {"id":"ish2","slot":"hat","name":"Haku flower crown","f":"is_h2","ch":"surfer","q":1,"L":[29.56,17.22,39.32,12.81]},
+      {"id":"ish3","slot":"hat","name":"Pineapple bucket hat","f":"is_h3","ch":"surfer","q":1,"L":[29.17,15.14,40.36,17.72]},
+      {"id":"ish4","slot":"hat","name":"Surf visor","f":"is_h4","ch":"surfer","q":1,"L":[32.29,16.97,33.59,13.06]},
+      {"id":"ish5","slot":"hat","name":"Shades + hibiscus","f":"is_h5","ch":"surfer","q":1,"L":[31.77,17.05,36.46,13.23]},
+      {"id":"iss1","slot":"shoes","name":"Blue slippers","f":"is_s1","ch":"surfer","q":1,"L":[33.59,88.52,32.29,5.82]},
+      {"id":"iss2","slot":"shoes","name":"Reef water shoes","f":"is_s2","ch":"surfer","q":1,"L":[32.81,86.61,33.33,8.24]},
+      {"id":"iss3","slot":"shoes","name":"Rainbow high-tops","f":"is_s3","ch":"surfer","q":1,"L":[31.38,80.28,35.03,15.06]},
+      {"id":"iss4","slot":"shoes","name":"Seashell sandals","f":"is_s4","ch":"surfer","q":1,"L":[33.2,86.86,33.2,7.82]},
+      {"id":"iss5","slot":"shoes","name":"Surf booties","f":"is_s5","ch":"surfer","q":1,"L":[32.03,78.54,34.77,15.89]},
+      {"id":"isp1","slot":"pet","name":"Honu turtle","f":"is_p1","ch":"surfer","q":1,"L":[66.15,76.96,23.96,16.56]},
+      {"id":"isp2","slot":"pet","name":"Hermit crab","f":"is_p2","ch":"surfer","q":1,"L":[66.8,80.28,22.53,13.73]},
+      {"id":"isp3","slot":"pet","name":"Gecko","f":"is_p3","ch":"surfer","q":1,"L":[65.89,77.87,27.99,18.22]},
+      {"id":"isp4","slot":"pet","name":"Nene gosling","f":"is_p4","ch":"surfer","q":1,"L":[67.19,69.3,21.88,24.29]},
+      {"id":"isp5","slot":"pet","name":"Lei puppy","f":"is_p5","ch":"surfer","q":1,"L":[62.76,68.8,29.56,24.71]},
+      {"id":"xcad","slot":"look","name":"Star Cadet","f":"c_ca","ch":"cadet","q":1},
+      {"id":"cao1","slot":"shirt","name":"Orange flight suit","f":"ca_o1","ch":"cadet","q":1},
+      {"id":"cao2","slot":"shirt","name":"Moonwalk suit","f":"ca_o2","ch":"cadet","q":1},
+      {"id":"cao3","slot":"shirt","name":"Galaxy hoodie","f":"ca_o3","ch":"cadet","q":1},
+      {"id":"cao4","slot":"shirt","name":"Silver pilot jacket","f":"ca_o4","ch":"cadet","q":1},
+      {"id":"cao5","slot":"shirt","name":"Star captain","f":"ca_o5","ch":"cadet","q":1},
+      {"id":"cah1","slot":"hat","name":"Pilot cap + goggles","f":"ca_h1","ch":"cadet","q":1,"L":[34.38,16.81,29.82,25.79]},
+      {"id":"cah2","slot":"hat","name":"Antenna headband","f":"ca_h2","ch":"cadet","q":1,"L":[34.64,12.06,28.12,17.97]},
+      {"id":"cah3","slot":"hat","name":"Star beanie","f":"ca_h3","ch":"cadet","q":1,"L":[35.55,16.06,27.21,14.23]},
+      {"id":"cah4","slot":"hat","name":"Comm headset","f":"ca_h4","ch":"cadet","q":1,"L":[33.85,17.64,30.86,19.13]},
+      {"id":"cah5","slot":"hat","name":"Red cone beanie","f":"ca_h5","ch":"cadet","q":1,"L":[35.94,13.39,26.56,17.14]},
+      {"id":"cas1","slot":"shoes","name":"Moon boots","f":"ca_s1","ch":"cadet","q":1,"L":[28.78,83.03,39.84,12.73]},
+      {"id":"cas2","slot":"shoes","name":"Rocket sneakers","f":"ca_s2","ch":"cadet","q":1,"L":[28.91,84.44,39.97,11.15]},
+      {"id":"cas3","slot":"shoes","name":"Mag boots","f":"ca_s3","ch":"cadet","q":1,"L":[29.69,83.94,38.41,10.4]},
+      {"id":"cas4","slot":"shoes","name":"Light-up kicks","f":"ca_s4","ch":"cadet","q":1,"L":[29.56,85.02,38.93,9.98]},
+      {"id":"cas5","slot":"shoes","name":"Comet slip-ons","f":"ca_s5","ch":"cadet","q":1,"L":[30.34,85.02,37.63,9.07]},
+      {"id":"cap1","slot":"pet","name":"Space pup","f":"ca_p1","ch":"cadet","q":1,"L":[63.41,71.38,24.87,23.96]},
+      {"id":"cap2","slot":"pet","name":"Alien buddy","f":"ca_p2","ch":"cadet","q":1,"L":[69.79,76.62,18.49,17.72]},
+      {"id":"cap3","slot":"pet","name":"Space kitten","f":"ca_p3","ch":"cadet","q":1,"L":[64.71,72.38,25.0,21.46]},
+      {"id":"cap4","slot":"pet","name":"Moon bunny","f":"ca_p4","ch":"cadet","q":1,"L":[66.67,69.63,21.74,24.13]},
+      {"id":"cap5","slot":"pet","name":"Orbit drone","f":"ca_p5","ch":"cadet","q":1,"L":[68.36,73.96,17.45,10.57]},
+      {"id":"xfox","slot":"look","name":"Shadow Fox","f":"c_fx","ch":"fox","q":1},
+      {"id":"fxo1","slot":"shirt","name":"Midnight ninja","f":"fx_o1","ch":"fox","q":1},
+      {"id":"fxo2","slot":"shirt","name":"Crimson ninja","f":"fx_o2","ch":"fox","q":1},
+      {"id":"fxo3","slot":"shirt","name":"Forest ninja","f":"fx_o3","ch":"fox","q":1},
+      {"id":"fxo4","slot":"shirt","name":"Snow ninja","f":"fx_o4","ch":"fox","q":1},
+      {"id":"fxo5","slot":"shirt","name":"Fox cloak","f":"fx_o5","ch":"fox","q":1},
+      {"id":"fxh1","slot":"hat","name":"Fox-ear headband","f":"fx_h1","ch":"fox","q":1,"L":[35.81,17.22,28.26,13.73]},
+      {"id":"fxh2","slot":"hat","name":"Red headband","f":"fx_h2","ch":"fox","q":1,"L":[37.24,16.97,34.77,26.37]},
+      {"id":"fxh3","slot":"hat","name":"Fox mask","f":"fx_h3","ch":"fox","q":1,"L":[36.59,17.05,30.34,16.81]},
+      {"id":"fxh4","slot":"hat","name":"Straw kasa hat","f":"fx_h4","ch":"fox","q":1,"L":[27.08,17.72,44.14,16.39]},
+      {"id":"fxh5","slot":"hat","name":"Moon ribbon","f":"fx_h5","ch":"fox","q":1,"L":[36.46,16.64,31.38,25.96]},
+      {"id":"fxs1","slot":"shoes","name":"Tabi boots","f":"fx_s1","ch":"fox","q":1,"L":[33.07,82.45,32.68,12.4]},
+      {"id":"fxs2","slot":"shoes","name":"Red ninja shoes","f":"fx_s2","ch":"fox","q":1,"L":[31.38,82.03,35.03,13.14]},
+      {"id":"fxs3","slot":"shoes","name":"Moccasins","f":"fx_s3","ch":"fox","q":1,"L":[31.25,85.11,35.55,9.9]},
+      {"id":"fxs4","slot":"shoes","name":"Strap trainers","f":"fx_s4","ch":"fox","q":1,"L":[31.38,85.11,34.9,9.9]},
+      {"id":"fxs5","slot":"shoes","name":"Zori + socks","f":"fx_s5","ch":"fox","q":1,"L":[31.12,83.36,35.16,12.23]},
+      {"id":"fxp1","slot":"pet","name":"Fox kit","f":"fx_p1","ch":"fox","q":1,"L":[64.06,72.13,25.91,21.55]},
+      {"id":"fxp2","slot":"pet","name":"Black kitten","f":"fx_p2","ch":"fox","q":1,"L":[67.06,74.71,21.22,19.22]},
+      {"id":"fxp3","slot":"pet","name":"Little owl","f":"fx_p3","ch":"fox","q":1,"L":[66.67,76.71,19.27,16.47]},
+      {"id":"fxp4","slot":"pet","name":"Red panda","f":"fx_p4","ch":"fox","q":1,"L":[64.32,70.63,28.91,22.88]},
+      {"id":"fxp5","slot":"pet","name":"Snow bunny","f":"fx_p5","ch":"fox","q":1,"L":[67.19,75.29,18.88,19.3]},
+      {"id":"xdin","slot":"look","name":"Dino Rider","f":"c_dn","ch":"dino","q":1},
+      {"id":"dno1","slot":"shirt","name":"Dig-site vest","f":"dn_o1","ch":"dino","q":1},
+      {"id":"dno2","slot":"shirt","name":"Dino hoodie","f":"dn_o2","ch":"dino","q":1},
+      {"id":"dno3","slot":"shirt","name":"Jungle ranger","f":"dn_o3","ch":"dino","q":1},
+      {"id":"dno4","slot":"shirt","name":"Volcano suit","f":"dn_o4","ch":"dino","q":1},
+      {"id":"dno5","slot":"shirt","name":"Cave kid tunic","f":"dn_o5","ch":"dino","q":1},
+      {"id":"dnh1","slot":"hat","name":"Safari helmet","f":"dn_h1","ch":"dino","q":1,"L":[29.82,17.64,38.67,16.89]},
+      {"id":"dnh2","slot":"hat","name":"T-rex beanie","f":"dn_h2","ch":"dino","q":1,"L":[33.33,16.06,31.77,17.8]},
+      {"id":"dnh3","slot":"hat","name":"Headlamp","f":"dn_h3","ch":"dino","q":1,"L":[33.07,17.14,31.9,14.98]},
+      {"id":"dnh4","slot":"hat","name":"Ranger hat","f":"dn_h4","ch":"dino","q":1,"L":[26.82,16.47,44.53,17.97]},
+      {"id":"dnh5","slot":"hat","name":"Bone bandana","f":"dn_h5","ch":"dino","q":1,"L":[31.9,17.05,36.46,22.38]},
+      {"id":"dns1","slot":"shoes","name":"Dino claw slippers","f":"dn_s1","ch":"dino","q":1,"L":[28.65,83.03,38.93,11.4]},
+      {"id":"dns2","slot":"shoes","name":"Rain boots","f":"dn_s2","ch":"dino","q":1,"L":[30.08,78.62,35.68,15.89]},
+      {"id":"dns3","slot":"shoes","name":"Stomp boots","f":"dn_s3","ch":"dino","q":1,"L":[28.65,81.45,37.89,13.56]},
+      {"id":"dns4","slot":"shoes","name":"Trail boots","f":"dn_s4","ch":"dino","q":1,"L":[29.17,82.28,37.37,12.81]},
+      {"id":"dns5","slot":"shoes","name":"Lava sneakers","f":"dn_s5","ch":"dino","q":1,"L":[27.86,84.69,39.97,10.9]},
+      {"id":"dnp1","slot":"pet","name":"Baby triceratops","f":"dn_p1","ch":"dino","q":1,"L":[63.28,68.97,28.78,24.38]},
+      {"id":"dnp2","slot":"pet","name":"Baby T-rex","f":"dn_p2","ch":"dino","q":1,"L":[65.1,71.05,25.91,22.55]},
+      {"id":"dnp3","slot":"pet","name":"Baby stegosaurus","f":"dn_p3","ch":"dino","q":1,"L":[64.71,75.87,29.3,17.55]},
+      {"id":"dnp4","slot":"pet","name":"Baby pterosaur","f":"dn_p4","ch":"dino","q":1,"L":[65.36,70.22,26.04,23.79]},
+      {"id":"dnp5","slot":"pet","name":"Hatchling","f":"dn_p5","ch":"dino","q":1,"L":[66.41,68.89,22.14,25.79]},
+      {"id":"xree","slot":"look","name":"Reef Explorer","f":"c_rf","ch":"reef","q":1},
+      {"id":"rfo1","slot":"shirt","name":"Scuba suit","f":"rf_o1","ch":"reef","q":1},
+      {"id":"rfo2","slot":"shirt","name":"Mermaid tail","f":"rf_o2","ch":"reef","q":1},
+      {"id":"rfo3","slot":"shirt","name":"Marine biologist","f":"rf_o3","ch":"reef","q":1},
+      {"id":"rfo4","slot":"shirt","name":"Sailor dress","f":"rf_o4","ch":"reef","q":1},
+      {"id":"rfo5","slot":"shirt","name":"Coral reef dress","f":"rf_o5","ch":"reef","q":1},
+      {"id":"rfh1","slot":"hat","name":"Dive mask","f":"rf_h1","ch":"reef","q":1,"L":[28.39,15.31,40.1,21.88]},
+      {"id":"rfh2","slot":"hat","name":"Seashell tiara","f":"rf_h2","ch":"reef","q":1,"L":[27.73,14.56,40.62,22.13]},
+      {"id":"rfh3","slot":"hat","name":"Captain's cap","f":"rf_h3","ch":"reef","q":1,"L":[29.04,13.81,39.32,18.3]},
+      {"id":"rfh4","slot":"hat","name":"Starfish clips","f":"rf_h4","ch":"reef","q":1,"L":[28.26,17.39,40.62,12.65]},
+      {"id":"rfh5","slot":"hat","name":"Wide sun hat","f":"rf_h5","ch":"reef","q":1,"L":[23.31,15.56,50.78,21.8]},
+      {"id":"rfs1","slot":"shoes","name":"Swim fins","f":"rf_s1","ch":"reef","q":1,"L":[25.78,86.86,41.28,10.82]},
+      {"id":"rfs2","slot":"shoes","name":"Reef booties","f":"rf_s2","ch":"reef","q":1,"L":[32.94,78.54,34.11,16.97]},
+      {"id":"rfs3","slot":"shoes","name":"Sea glass jellies","f":"rf_s3","ch":"reef","q":1,"L":[33.2,86.86,32.94,9.23]},
+      {"id":"rfs4","slot":"shoes","name":"Boat shoes","f":"rf_s4","ch":"reef","q":1,"L":[33.46,86.36,32.03,8.15]},
+      {"id":"rfs5","slot":"shoes","name":"Sparkle jellies","f":"rf_s5","ch":"reef","q":1,"L":[33.72,86.77,31.77,8.32]},
+      {"id":"rfp1","slot":"pet","name":"Baby octopus","f":"rf_p1","ch":"reef","q":1,"L":[53.78,75.87,38.28,22.13]},
+      {"id":"rfp2","slot":"pet","name":"Seal pup","f":"rf_p2","ch":"reef","q":1,"L":[65.1,70.38,31.12,24.96]},
+      {"id":"rfp3","slot":"pet","name":"Fishbowl friend","f":"rf_p3","ch":"reef","q":1,"L":[65.76,81.78,26.17,13.81]},
+      {"id":"rfp4","slot":"pet","name":"Penguin chick","f":"rf_p4","ch":"reef","q":1,"L":[64.84,72.8,21.61,20.05]},
+      {"id":"rfp5","slot":"pet","name":"Starfish buddy","f":"rf_p5","ch":"reef","q":1,"L":[65.23,79.28,22.14,14.73]},
+      {"id":"xstb","slot":"look","name":"Starbolt","f":"c_sb","ch":"starbolt","q":1},
+      {"id":"sbo1","slot":"shirt","name":"Starbolt suit","f":"sb_o1","ch":"starbolt","q":1},
+      {"id":"sbo2","slot":"shirt","name":"Night patrol suit","f":"sb_o2","ch":"starbolt","q":1},
+      {"id":"sbo3","slot":"shirt","name":"Blaze suit","f":"sb_o3","ch":"starbolt","q":1},
+      {"id":"sbo4","slot":"shirt","name":"Frost suit","f":"sb_o4","ch":"starbolt","q":1},
+      {"id":"sbo5","slot":"shirt","name":"Guardian armor","f":"sb_o5","ch":"starbolt","q":1},
+      {"id":"sbh1","slot":"hat","name":"Hero mask","f":"sb_h1","ch":"starbolt","q":1,"L":[35.16,17.05,28.78,15.31]},
+      {"id":"sbh2","slot":"hat","name":"Star helmet","f":"sb_h2","ch":"starbolt","q":1,"L":[31.9,16.39,35.81,14.48]},
+      {"id":"sbh3","slot":"hat","name":"Power headband","f":"sb_h3","ch":"starbolt","q":1,"L":[35.03,16.72,28.91,14.89]},
+      {"id":"sbh4","slot":"hat","name":"Star cap","f":"sb_h4","ch":"starbolt","q":1,"L":[35.55,16.39,28.26,15.31]},
+      {"id":"sbh5","slot":"hat","name":"Star crown","f":"sb_h5","ch":"starbolt","q":1,"L":[35.29,13.73,28.78,16.39]},
+      {"id":"sbs1","slot":"shoes","name":"Hero boots","f":"sb_s1","ch":"starbolt","q":1,"L":[27.47,79.28,41.93,18.14]},
+      {"id":"sbs2","slot":"shoes","name":"Rocket boots","f":"sb_s2","ch":"starbolt","q":1,"L":[26.43,78.62,44.01,20.97]},
+      {"id":"sbs3","slot":"shoes","name":"Bolt sneakers","f":"sb_s3","ch":"starbolt","q":1,"L":[24.87,86.36,46.09,10.4]},
+      {"id":"sbs4","slot":"shoes","name":"Winged boots","f":"sb_s4","ch":"starbolt","q":1,"L":[27.21,83.36,43.75,11.56]},
+      {"id":"sbs5","slot":"shoes","name":"Armor boots","f":"sb_s5","ch":"starbolt","q":1,"L":[27.21,82.95,43.62,12.23]},
+      {"id":"sbp1","slot":"pet","name":"Cape pup","f":"sb_p1","ch":"starbolt","q":1,"L":[66.15,73.38,29.56,24.21]},
+      {"id":"sbp2","slot":"pet","name":"Masked kitten","f":"sb_p2","ch":"starbolt","q":1,"L":[69.92,75.71,25.13,22.63]},
+      {"id":"sbp3","slot":"pet","name":"Eaglet","f":"sb_p3","ch":"starbolt","q":1,"L":[55.34,74.21,38.41,23.04]},
+      {"id":"sbp4","slot":"pet","name":"Super hamster","f":"sb_p4","ch":"starbolt","q":1,"L":[67.19,74.46,26.04,19.47]},
+      {"id":"sbp5","slot":"pet","name":"Sidekick bot","f":"sb_p5","ch":"starbolt","q":1,"L":[66.28,70.72,22.14,12.48]},
+      {"id":"xbot","slot":"look","name":"Bolt Bot","f":"c_bt","ch":"bolt","q":1},
+      {"id":"bto1","slot":"shirt","name":"Ruby plating","f":"bt_o1","ch":"bolt","q":1},
+      {"id":"bto2","slot":"shirt","name":"Gold plating","f":"bt_o2","ch":"bolt","q":1},
+      {"id":"bto3","slot":"shirt","name":"Camo rover","f":"bt_o3","ch":"bolt","q":1},
+      {"id":"bto4","slot":"shirt","name":"Hoodie bot","f":"bt_o4","ch":"bolt","q":1},
+      {"id":"bto5","slot":"shirt","name":"Astro armor","f":"bt_o5","ch":"bolt","q":1},
+      {"id":"bth1","slot":"hat","name":"Propeller cap","f":"bt_h1","ch":"bolt","q":1,"L":[22.14,7.15,55.34,27.87]},
+      {"id":"bth2","slot":"hat","name":"Antenna crown","f":"bt_h2","ch":"bolt","q":1,"L":[22.27,4.49,54.95,37.27]},
+      {"id":"bth3","slot":"hat","name":"DJ headphones","f":"bt_h3","ch":"bolt","q":1,"L":[16.41,12.06,67.32,30.28]},
+      {"id":"bth4","slot":"hat","name":"Top hat","f":"bt_h4","ch":"bolt","q":1,"L":[22.14,4.49,55.21,37.1]},
+      {"id":"bth5","slot":"hat","name":"Chef hat","f":"bt_h5","ch":"bolt","q":1,"L":[22.27,0.0,56.12,43.01]},
+      {"id":"bts1","slot":"shoes","name":"Rocket thrusters","f":"bt_s1","ch":"bolt","q":1,"L":[27.6,82.95,43.1,17.05]},
+      {"id":"bts2","slot":"shoes","name":"Roller wheels","f":"bt_s2","ch":"bolt","q":1,"L":[27.73,86.11,42.97,12.9]},
+      {"id":"bts3","slot":"shoes","name":"Tank treads","f":"bt_s3","ch":"bolt","q":1,"L":[27.73,86.11,44.01,13.06]},
+      {"id":"bts4","slot":"shoes","name":"Spring feet","f":"bt_s4","ch":"bolt","q":1,"L":[27.34,78.62,44.14,18.89]},
+      {"id":"bts5","slot":"shoes","name":"Magnet boots","f":"bt_s5","ch":"bolt","q":1,"L":[26.82,86.11,45.05,11.65]},
+      {"id":"btp1","slot":"pet","name":"Robo pup","f":"bt_p1","ch":"bolt","q":1,"L":[74.61,80.7,25.26,19.3]},
+      {"id":"btp2","slot":"pet","name":"Robo kitty","f":"bt_p2","ch":"bolt","q":1,"L":[74.35,80.12,18.75,18.47]},
+      {"id":"btp3","slot":"pet","name":"Mini drone","f":"bt_p3","ch":"bolt","q":1,"L":[71.35,82.95,27.86,8.32]},
+      {"id":"btp4","slot":"pet","name":"Robo bird","f":"bt_p4","ch":"bolt","q":1,"L":[74.22,80.2,22.53,17.89]},
+      {"id":"btp5","slot":"pet","name":"Little rover","f":"bt_p5","ch":"bolt","q":1,"L":[72.66,83.53,26.17,14.81]},
+      {"id":"xelf","slot":"look","name":"Holly Elf","f":"c_el","ch":"elf","q":1},
+      {"id":"elo1","slot":"shirt","name":"Workshop elf","f":"el_o1","ch":"elf","q":1},
+      {"id":"elo2","slot":"shirt","name":"Toymaker apron","f":"el_o2","ch":"elf","q":1},
+      {"id":"elo3","slot":"shirt","name":"Candy-cane dress","f":"el_o3","ch":"elf","q":1},
+      {"id":"elo4","slot":"shirt","name":"Snow parka","f":"el_o4","ch":"elf","q":1},
+      {"id":"elo5","slot":"shirt","name":"Velvet cloak","f":"el_o5","ch":"elf","q":1},
+      {"id":"elh1","slot":"hat","name":"Elf hat","f":"el_h1","ch":"elf","q":1,"L":[30.99,13.14,38.8,16.97]},
+      {"id":"elh2","slot":"hat","name":"Holiday hat","f":"el_h2","ch":"elf","q":1,"L":[30.99,13.48,43.36,18.64]},
+      {"id":"elh3","slot":"hat","name":"Antler headband","f":"el_h3","ch":"elf","q":1,"L":[27.6,7.74,41.02,22.38]},
+      {"id":"elh4","slot":"hat","name":"Holly crown","f":"el_h4","ch":"elf","q":1,"L":[28.91,14.89,40.76,15.22]},
+      {"id":"elh5","slot":"hat","name":"Earmuffs","f":"el_h5","ch":"elf","q":1,"L":[30.21,16.89,38.54,19.3]},
+      {"id":"els1","slot":"shoes","name":"Curly elf shoes","f":"el_s1","ch":"elf","q":1,"L":[30.73,78.62,38.41,16.06]},
+      {"id":"els2","slot":"shoes","name":"Snow boots","f":"el_s2","ch":"elf","q":1,"L":[31.51,79.37,36.33,15.31]},
+      {"id":"els3","slot":"shoes","name":"Ice skates","f":"el_s3","ch":"elf","q":1,"L":[31.38,80.28,36.46,15.72]},
+      {"id":"els4","slot":"shoes","name":"Jingle slippers","f":"el_s4","ch":"elf","q":1,"L":[32.42,78.7,36.46,15.89]},
+      {"id":"els5","slot":"shoes","name":"Peppermint boots","f":"el_s5","ch":"elf","q":1,"L":[32.55,79.7,35.29,15.06]},
+      {"id":"elp1","slot":"pet","name":"Reindeer calf","f":"el_p1","ch":"elf","q":1,"L":[66.67,64.56,25.26,29.28]},
+      {"id":"elp2","slot":"pet","name":"Scarf penguin","f":"el_p2","ch":"elf","q":1,"L":[64.71,72.05,24.61,21.55]},
+      {"id":"elp3","slot":"pet","name":"Snowy owl","f":"el_p3","ch":"elf","q":1,"L":[67.19,74.13,24.48,20.72]},
+      {"id":"elp4","slot":"pet","name":"Polar cub","f":"el_p4","ch":"elf","q":1,"L":[64.06,68.8,27.47,25.04]},
+      {"id":"elp5","slot":"pet","name":"Snow buddy","f":"el_p5","ch":"elf","q":1,"L":[66.02,76.96,23.18,17.05]}
     ];
     function hdItem(id) { return HD_ITEMS.find(function (i) { return i.id === id; }) || null; }
     // Pirate and Knight left the HD pack. Characters refund HD_CHAR_COST; a leftover character-specific item (none shipped) refunds $5.
@@ -11180,19 +11349,50 @@
     // renders of that exact character, so they sit at fixed spots (L = left, top, width, height in %). Others: body only.
     // Images load only when this is called, and only for the selected character.
     const HD_LAYER_ORDER = ["shoes", "pet", "hat"];
-    const HD_BODY = { wizard: "w_base", fairy: "f_base" };
+    const HD_BODY = { wizard: "w_base", fairy: "f_base", surfer: "is_base", cadet: "ca_base", fox: "fx_base", dino: "dn_base", reef: "rf_base", starbolt: "sb_base", bolt: "bt_base", elf: "el_base" };
+    // The 8 newer characters (q:1) have bodies cut at the hairline and the ankles: the plain hair top and feet are their own
+    // layers, drawn only when no hat or shoes are worn, so a hat or shoe fully replaces what is under it.
+    const HD_TF = {"surfer":{"c":"is","t":[32.16,17.39,34.9,12.65],"f":[33.2,88.1,33.59,6.49]},"cadet":{"c":"ca","t":[35.81,17.47,27.08,12.56],"f":[29.95,84.61,38.28,9.98]},"fox":{"c":"fx","t":[36.72,17.47,27.6,12.65],"f":[31.12,84.69,35.94,9.9]},"dino":{"c":"dn","t":[32.03,17.47,34.24,12.65],"f":[29.69,84.28,37.37,10.32]},"reef":{"c":"rf","t":[28.26,17.47,40.23,12.56],"f":[33.33,86.44,33.2,8.15]},"starbolt":{"c":"sb","t":[35.42,17.47,28.65,12.65],"f":[27.6,85.94,42.97,8.65]},"bolt":{"c":"bt","t":[22.27,17.39,55.73,12.73],"f":[28.52,85.69,42.58,8.9]},"elf":{"c":"el","t":[31.12,17.39,36.98,12.73],"f":[32.55,79.87,36.2,14.73]}};
+    const HD_NF = { rf_o2: 1 }; // mermaid tail: no feet and no shoes
+    // q:1 art comes in hd/ (768px) and sm/ (512px, for slow devices) as WebP, with a PNG copy in sm/ for browsers without WebP.
+    function hdQual() {
+      if (!hdQual.v) { let lite = false; try { lite = typeof trIsLite === "function" && trIsLite(); } catch (e) {} hdQual.v = lite ? "sm" : "hd"; }
+      return hdQual.v;
+    }
+    function hdSrc(x, png) { return x.q ? HD_DIR + (png ? "sm/" + x.f + ".png" : hdQual() + "/" + x.f + ".webp") : HD_DIR + x.f + ".webp"; }
+    function hdThumb(f, q, png) { return HD_DIR + "thumbs/" + f + (png && q ? ".png" : ".webp"); }
+    let hdWebpOk = null;
+    function hdWebp(cb) {
+      if (hdWebpOk !== null) { cb(hdWebpOk); return; }
+      const im = new Image();
+      im.onload = function () { hdWebpOk = im.width > 0; cb(hdWebpOk); };
+      im.onerror = function () { hdWebpOk = false; cb(false); };
+      im.src = "data:image/webp;base64,UklGRhoAAABXRUJQVlA4TA0AAAAvAAAAEAcQERGIiP4HAA==";
+    }
     function hdLayers(h) {
       const c = hdItem(h.b) || HD_ITEMS[0], body = HD_BODY[c.ch];
       const it = function (k) { const i = h.w && h.w[k] ? hdItem(h.w[k]) : null; return i && i.ch === c.ch ? i : null; };
       if (!body) return { r: 0.683, l: [{ f: c.f }] };
-      const o = it("shirt"), l = [{ f: o ? o.f : body }];
-      HD_LAYER_ORDER.forEach(function (k) { const i = it(k); if (i && i.L) l.push({ f: i.f, L: i.L }); });
-      return { r: 0.639, l: l };
+      const o = it("shirt"), bf = o ? o.f : body, t = HD_TF[c.ch];
+      if (!t) {
+        const l = [{ f: bf }];
+        HD_LAYER_ORDER.forEach(function (k) { const i = it(k); if (i && i.L) l.push({ f: i.f, L: i.L }); });
+        return { r: 0.639, l: l };
+      }
+      const s = it("shoes"), p = it("pet"), hat = it("hat"), l2 = [{ f: bf, q: 1 }];
+      if (!HD_NF[bf]) l2.push(s && s.L ? { f: s.f, L: s.L, q: 1 } : { f: t.c + "_feet", L: t.f, q: 1 });
+      if (p && p.L) l2.push({ f: p.f, L: p.L, q: 1 });
+      l2.push(hat && hat.L ? { f: hat.f, L: hat.L, q: 1 } : { f: t.c + "_top", L: t.t, q: 1 });
+      return { r: 0.639, l: l2 };
     }
     function hdNode(h, size) {
       const g = hdLayers(h), box = el("span", { class: "hd-av", style: "width:" + Math.round(size * g.r) + "px;height:" + size + "px" });
-      g.l.forEach(function (x) { const L = x.L; box.appendChild(el("img", { src: HD_DIR + x.f + ".webp", alt: "", decoding: "async", draggable: "false",
-        style: L ? "left:" + L[0] + "%;top:" + L[1] + "%;width:" + L[2] + "%;height:" + L[3] + "%" : "" })); });
+      g.l.forEach(function (x) {
+        const L = x.L, img = el("img", { src: x.q ? hdSrc(x, true) : hdSrc(x), alt: "", decoding: "async", draggable: "false",
+          style: L ? "left:" + L[0] + "%;top:" + L[1] + "%;width:" + L[2] + "%;height:" + L[3] + "%" : "" });
+        // <picture>: WebP where the browser has it, the small PNG otherwise. The img keeps its absolute spot inside .hd-av.
+        box.appendChild(x.q ? el("picture", {}, [el("source", { type: "image/webp", srcset: hdSrc(x) }), img]) : img);
+      });
       return box;
     }
     // Small flat HD picture for play screens and the leaderboard: the layers are drawn once onto a canvas at display size
@@ -11214,8 +11414,9 @@
       // Head-and-shoulders: the top band of the body frame, drawn square so it reads at leaderboard size.
       const C = head ? (g.r < 0.66 ? [0.18, 0.13, 0.64, 0.30] : [0.18, 0.04, 0.64, 0.33]) : [0, 0, 1, 1];
       const H = Math.round(px * dpr), W = head ? H : Math.round(H * g.r), FH = H / (head ? C[3] : 1), FW = FH * g.r, OX = -C[0] * FW, OY = -C[1] * FH;
-      Promise.all(g.l.map(function (x) { return new Promise(function (ok) { const im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { ok(null); }; im.src = HD_DIR + x.f + ".webp"; }); }))
-        .then(function (ims) {
+      new Promise(function (ok) { hdWebp(ok); }).then(function (wp) {
+        return Promise.all(g.l.map(function (x) { return new Promise(function (ok) { const im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { ok(null); }; im.src = x.q && !wp ? hdSrc(x, true) : hdSrc(x); }); }));
+      }).then(function (ims) {
           const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
           const cx = cv.getContext("2d");
           ims.forEach(function (im, i) { if (!im) return; const L = g.l[i].L; if (L) cx.drawImage(im, OX + L[0] / 100 * FW, OY + L[1] / 100 * FH, L[2] / 100 * FW, L[3] / 100 * FH); else cx.drawImage(im, OX, OY, FW, FH); });
@@ -13099,7 +13300,8 @@
         const name = shopName(it);
         let pic;
         if (it.swatch) pic = el("span", { class: "shp-swatch", style: "background:" + it.swatch });
-        else if (it.f) pic = el("span", { class: "shp-hdthumb" }, [el("img", { src: HD_DIR + "thumbs/" + it.f + ".webp", alt: "", decoding: "async", draggable: "false" })]);
+        else if (it.f) { const ti = el("img", { src: hdThumb(it.f, it.q, true), alt: "", decoding: "async", draggable: "false" });
+          pic = el("span", { class: "shp-hdthumb" }, [it.q ? el("picture", {}, [el("source", { type: "image/webp", srcset: hdThumb(it.f, it.q) }), ti]) : ti]); }
         else if (it.slot) { const a = { owned: [it.id], wear: {}, color: avatar.color, style: "buddy" }; a.wear[it.slot] = it.id; pic = avPieceNode(a, it.slot, it.id, 110); }
         else { const pv = avPreview(it); pv.wear = {}; pv.owned = avatar.owned.concat([it.id]); pic = avPieceNode(pv, "head", "look:" + it.id, 110); }
         const tag = on ? el("span", { class: "shp-st wear", text: hand ? "Holding" : "Wearing" })
@@ -13174,7 +13376,7 @@
                 shopTab = "style"; paintAll(true);
               });
             } }, [el("span", { class: "shp-pack-art", text: "\u2728" }), el("span", { class: "shp-pack-txt" }, [el("b", { text: "HD Avatar \u00B7 NEW" }),
-              el("small", { text: "2 movie-style 3D characters. Wizard is free. Fairy is $" + HD_CHAR_COST + ". 20 items each, $" + HD_PIECE_COST + "." }),
+              el("small", { text: "10 movie-style 3D characters. Wizard is free. The others are $" + HD_CHAR_COST + " each. 20 items each, $" + HD_PIECE_COST + "." }),
               hdOpen ? el("span", { class: "shp-st own", text: "\u2713 Open \u00B7 Shop HD" }) : el("span", { class: "shp-buy" + (coinGet() < HD_PACK_COST ? " poor" : "") }, [el("span", { class: "coin-ico", "aria-hidden": "true", text: "$" }), el("span", { text: HD_PACK_COST + " Open" })])])]));
           AV_PACKS.forEach(function (pk) { if (pk[0] !== "xm") addThemePack(pk); });
           body.appendChild(list);
