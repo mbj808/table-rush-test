@@ -3941,6 +3941,26 @@
     .shp-stage.hd .shp-hero { bottom: calc(var(--pb) + 4px); }
     .shp-mode { position: absolute; top: 10px; left: 10px; right: auto; z-index: 2; min-height: 44px; padding: 0 .9rem; border-radius: 999px; border: 3px solid #fff3a0; background: linear-gradient(#ff7ab8, #8a4dff); color: #fff; font: 900 .95rem/1 var(--ui-font); box-shadow: 0 3px 0 #4a2a9a; cursor: pointer; }
     .shp-mode[hidden] { display: none; }
+    /* Avatar sections: five big buttons plus Backgrounds, a chip for the avatar in use, and the green Use this one button. */
+    .shp-secs { margin: 0 0 8px; }
+    .shp-secrow { display: flex; margin: 0 -3px 6px; }
+    .shp-sec { flex: 1 1 0; min-width: 0; box-sizing: border-box; margin: 0 3px; padding: 6px 2px; border-radius: 16px; border: 2px solid #4b3c7a; background: #1a1438; color: #fff; font: 900 0.8rem/1.1 var(--ui-font); text-align: center; cursor: pointer; box-shadow: 0 2px 0 #0c081c, 0 6px 14px rgba(0,0,0,.3); }
+    .shp-sec i { display: block; font-style: normal; line-height: 1; margin: 0 0 3px; font-size: 1.2rem; }
+    .shp-sec span { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .shp-secrow.top .shp-sec { min-height: 3.4rem; font-size: 1.05rem; padding: 8px 4px; }
+    .shp-secrow.top .shp-sec i { display: inline-block; vertical-align: middle; font-size: 1.4rem; margin: 0 6px 0 0; }
+    .shp-secrow.top .shp-sec span { display: inline-block; vertical-align: middle; max-width: 70%; }
+    .shp-secrow.low .shp-sec { min-height: 3.2rem; font-size: 0.85rem; }
+    .shp-secrow.bgrow .shp-sec { min-height: 2.6rem; font-size: 0.9rem; padding: 6px 4px; }
+    .shp-secrow.bgrow .shp-sec i { display: inline-block; vertical-align: middle; font-size: 1.2rem; margin: 0 6px 0 0; }
+    .shp-secrow.bgrow .shp-sec span { display: inline-block; vertical-align: middle; max-width: 80%; }
+    .shp-sec.on { background: #ffd34e; color: #3a2400; border-color: #ffe566; box-shadow: 0 3px 0 #a87412; }
+    .shp-using { position: absolute; top: 10px; left: 10px; z-index: 2; max-width: 55%; box-sizing: border-box; padding: 6px 12px; border-radius: 999px; background: #fff3a0; color: #3a2400; font: 900 .8rem/1.1 var(--ui-font); box-shadow: 0 2px 0 rgba(0,0,0,.25); white-space: nowrap; }
+    .shp-use { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 3; min-height: 46px; padding: 0 1.4rem; border-radius: 999px; border: 3px solid #eaffd8; background: linear-gradient(#5be07a, #1fae4b); color: #06310f; font: 900 1.05rem/1 var(--ui-font); box-shadow: 0 4px 0 #0f7a31; cursor: pointer; white-space: nowrap; }
+    .shp-use[hidden] { display: none; }
+    .shp-stage.has-use .shp-hero { bottom: calc(var(--pb) + 56px); }
+    .shp-stage.hd.has-use .shp-hero { bottom: calc(var(--pb) + 48px); }
+    .shp-note { margin: 0 0 10px; padding: 8px 12px; border-radius: 14px; background: rgba(0,0,0,.28); color: #e2d8ff; font: 700 .9rem/1.3 var(--ui-font); }
     .shp-pack.hdpk { background: linear-gradient(135deg, #12c2e9, #c471ed 55%, #f64f59); box-shadow: 0 5px 0 rgba(0,0,0,.35), 0 0 18px rgba(196,113,237,.7); }
     .shp-card .hd-av { margin: 0 auto; }
     .av-shake { animation: avShake .4s ease; }
@@ -12818,10 +12838,15 @@
       const f = ov.querySelector(".pack-yes"); if (f) f.focus({ preventScroll: true });
     }
     // ---- Avatar page: one screen, category tabs, owned/wearing tiles, confirm before buy. ----
-    let shopTab = "style", shopPack = "";
+    let shopTab = "style", shopPack = "", shopSec = "";
+    // Avatar sections (big buttons) and the tabs inside Classic and HD Hero.
+    const SHOP_SECS_TOP = [["classic", "\uD83D\uDE0A", "Classic"], ["hd", "\uD83E\uDDD9", "HD Hero"]];
+    const SHOP_SECS_LOW = [["packs", "\u2B50", "Packs"], ["names", "\u2728", "Names"], ["sounds", "\uD83D\uDD0A", "Sounds"]];
+    const SHOP_SECS_BG = [["bgs", "\uD83C\uDF04", "Backgrounds"]];
     const SHOP_TABS = [["style", "\uD83E\uDDE5", "Style"], ["color", "\uD83C\uDF08", "Color"], ["face", "\uD83D\uDE0A", "Face"], ["hair", "\uD83D\uDC87", "Hair"],
-      ["hat", "\uD83C\uDFA9", "Hat"], ["shirt", "\uD83D\uDC55", "Shirt"], ["glasses", "\uD83D\uDD76\uFE0F", "Glass"], ["shoes", "\uD83D\uDC5F", "Shoes"],
-      ["pet", "\uD83D\uDC36", "Pet"], ["hand", "\u270B", "Hand"], ["pack", "\u2B50", "Packs"], ["names", "\u2728", "Name"], ["sounds", "\uD83D\uDD0A", "Sound"], ["bgs", "\uD83C\uDF04", "BGs"]];
+      ["hat", "\uD83C\uDFA9", "Hat"], ["shirt", "\uD83D\uDC55", "Shirt"], ["glasses", "\uD83D\uDD76\uFE0F", "Glasses"], ["shoes", "\uD83D\uDC5F", "Shoes"],
+      ["pet", "\uD83D\uDC36", "Pet"], ["hand", "\u270B", "Hand"]];
+    const SHOP_HD_TABS = [["style", "\uD83E\uDDD9", "Heroes"], ["shirt", "\uD83E\uDDE5", "Outfit"], ["hat", "\uD83C\uDFA9", "Hat"], ["shoes", "\uD83D\uDC5F", "Shoes"], ["pet", "\uD83D\uDC36", "Pet"]];
     const SHOP_PACK_BG = { xm: "#e8414f,#1a6b3a", hw: "#ff8a1f,#5b2a8a", bh: "#1fb5a8,#ff8a3d", sp: "#22308a,#6f8cff", sw: "#3550c8,#e8414f", tg: "#a0522d,#f2a65a",
       wz: "#5a1020,#c9a24a", bb: "#e8414f,#ffb703", ft: "#ff7ab8,#6f8cff", jg: "#2f7d3a,#9ccc3a" };
     const AV_COLOR_NAMES = ["Orange", "Yellow", "Green", "Sky", "Blue", "Purple", "Pink", "Silver", "Red", "Peach", "Lime", "Teal", "Brown", "Cream"];
@@ -12841,11 +12866,13 @@
     function shopCoinWords(n) { return n === 1 ? "1 coin" : n + " coins"; }
     function shopNeedMsg(need, have, why) { return "You need " + shopCoinWords(need) + (why ? " " + why : "") + ". You have " + have + "."; }
     function shopItems(tab) {
-      if (hdOn()) { const ch = (hdItem(avatar.hd.b) || HD_ITEMS[0]).ch; const slot = tab === "style" ? "look" : tab; return HD_ITEMS.filter(function (i) { return i.slot === slot && (slot === "look" || i.ch === ch); }); }
-      if (tab === "style") return AV_LOOK.filter(function (i) { return i.cat === "style" || i.cat === "animal"; });
-      if (tab === "color" || tab === "face") return AV_LOOK.filter(function (i) { return i.cat === tab; });
-      if (tab === "hair") return AV_LOOK.filter(function (i) { return i.cat === "hair" && avHairFits(i, avatar); });
-      return AV_ITEMS.filter(function (i) { return i.slot === tab; });
+      if (shopSec === "hd") { const ch = (hdItem(avatar.hd.b) || HD_ITEMS[0]).ch; const slot = tab === "style" ? "look" : tab; return HD_ITEMS.filter(function (i) { return i.slot === slot && (slot === "look" || i.ch === ch); }); }
+      // Classic tabs: pieces of a themed pack stay hidden until that pack is opened (they live in Packs).
+      const shown = function (i) { return !i.pack || shopPackOpen(i.pack) || avOwns(i.id); };
+      if (tab === "style") return AV_LOOK.filter(function (i) { return (i.cat === "style" || i.cat === "animal") && shown(i); });
+      if (tab === "color" || tab === "face") return AV_LOOK.filter(function (i) { return i.cat === tab && shown(i); });
+      if (tab === "hair") return AV_LOOK.filter(function (i) { return i.cat === "hair" && avHairFits(i, avatar) && shown(i); });
+      return AV_ITEMS.filter(function (i) { return i.slot === tab && shown(i); });
     }
     // ---- Color It page: scene picker + My Art + magic paints, and a color-by-number painter with zoom, hints and a finish party.
     let ciSceneId = "", ciView = "pick", ciPick = 0, ciFree = false, ciUid = 0, ciZ = { s: 1, x: 0, y: 0, id: "" };
@@ -13243,11 +13270,17 @@
         menu]));
       setTimeout(function () { avShowStatus(avStatus); }, 0);
       const hero = el("div", { class: "shp-hero" });
-      const modeBtn = el("button", { type: "button", class: "shp-mode", hidden: "", onClick: function () { avatar.hd.on = hdOn() ? 0 : 1; avSaveSoon(); say(hdOn() ? "HD avatar on!" : "Classic avatar on!"); paintAll(true); } });
-      const stage = el("div", { class: "shp-stage" + (scOn() ? " has-scene" : "") }, [el("div", { class: "shp-beam" }), el("div", { class: "shp-ped" }), hero, modeBtn, coins]);
+      if (!shopSec) shopSec = hdOn() ? "hd" : "classic";
+      const usingChip = el("span", { class: "shp-using", role: "status" });
+      // The green "Use this one" button is the ONLY thing that flips avatar.hd.on.
+      const useBtn = el("button", { type: "button", class: "shp-use", hidden: "", text: "Use this one", onClick: function () {
+        avatar.hd.on = shopSec === "hd" ? 1 : 0; avSaveSoon(); say(hdOn() ? "Using your HD Hero!" : "Using your Classic avatar!"); paintAll(true); } });
+      const stage = el("div", { class: "shp-stage" + (scOn() ? " has-scene" : "") }, [el("div", { class: "shp-beam" }), el("div", { class: "shp-ped" }), hero, usingChip, useBtn, coins]);
+      const secs = el("div", { class: "shp-secs", role: "tablist", "aria-label": "Avatar sections" });
       if (scOn()) stage.insertBefore(scView(avatar.sc), stage.firstChild);
       const tabs = el("div", { class: "shp-tabs", role: "tablist" });
       const body = el("div", { class: "shp-body" });
+      card.appendChild(secs);
       card.appendChild(el("div", { class: "shp-wrap" }, [stage, el("div", { class: "shp-main" }, [tabs, body])]));
       if (SIM_ON) {
         const pop = el("div", { class: "shp-sim", hidden: "" }, [simBar()]);
@@ -13346,12 +13379,17 @@
         box.appendChild(grid);
         return box;
       }
+      const hdPackOpen = function () { return avatar.pk.indexOf("hd") >= 0; };
       const paintHero = function (bounce) {
+        // Classic and HD Hero show the avatar being browsed; every other section shows the one in use.
+        const showHd = shopSec === "hd" ? hdPackOpen() : hdOn();
         hero.innerHTML = "";
-        hero.appendChild(hdOn() ? hdNode(avatar.hd, wide ? 330 : 250) : avNode(avatar, wide ? 300 : 230));
-        modeBtn.hidden = avatar.pk.indexOf("hd") < 0;
-        modeBtn.textContent = hdOn() ? "\u21BA Classic avatar" : "\u2728 HD avatar";
-        stage.classList.toggle("hd", hdOn());
+        hero.appendChild(showHd ? hdNode(avatar.hd, wide ? 330 : 250) : avNode(avatar, wide ? 300 : 230));
+        usingChip.textContent = hdOn() ? "Using HD Hero" : "Using Classic";
+        const canUse = hdPackOpen() && ((shopSec === "hd" && !hdOn()) || (shopSec === "classic" && hdOn()));
+        useBtn.hidden = !canUse;
+        stage.classList.toggle("hd", showHd);
+        stage.classList.toggle("has-use", canUse);
         if (bounce) { hero.classList.remove("bounce"); void hero.offsetWidth; hero.classList.add("bounce"); }
       };
       const packOpen = function (k, btn) {
@@ -13404,25 +13442,55 @@
       };
       const grid = function (list) { return el("div", { class: "shp-grid" }, list.map(cardFor)); };
       const paintTabs = function () {
+        secs.innerHTML = "";
+        [[SHOP_SECS_TOP, "top"], [SHOP_SECS_LOW, "low"], [SHOP_SECS_BG, "bgrow"]].forEach(function (row) {
+          const r = el("div", { class: "shp-secrow " + row[1] });
+          row[0].forEach(function (t) {
+            r.appendChild(el("button", { type: "button", role: "tab", class: "shp-sec s-" + t[0] + (shopSec === t[0] ? " on" : ""), "aria-selected": String(shopSec === t[0]), "aria-label": t[2],
+              onClick: function () {
+                shopSec = t[0]; shopPack = "";
+                const list = t[0] === "hd" ? SHOP_HD_TABS : SHOP_TABS;
+                if (!list.some(function (x) { return x[0] === shopTab; })) shopTab = "style";
+                paintAll();
+              } }, [el("i", { "aria-hidden": "true", text: t[1] }), el("span", { text: t[2] })]));
+          });
+          secs.appendChild(r);
+        });
         tabs.innerHTML = "";
-        const hd = hdOn();
-        if (hd && (shopTab === "color" || shopTab === "face" || shopTab === "hair" || shopTab === "glasses" || shopTab === "hand")) shopTab = "style";
-        SHOP_TABS.forEach(function (src) {
-          let t = src;
-          if (hd && (t[0] === "color" || t[0] === "face" || t[0] === "hair" || t[0] === "glasses" || t[0] === "hand")) return;
-          if (hd && t[0] === "shirt") t = ["shirt", "\uD83E\uDDE5", "Outfit"];
-          if (hd && t[0] === "style") t = ["style", "\uD83E\uDDD9", "Heroes"];
-          tabs.appendChild(el("button", { type: "button", role: "tab", class: "shp-tab" + (t[0] === "pack" ? " pk" : t[0] === "bgs" ? " bgtab" : "") + (shopTab === t[0] ? " on" : ""), "aria-selected": String(shopTab === t[0]), "aria-label": t[0] === "bgs" ? "Backgrounds" : t[2],
+        const list = shopSec === "hd" ? SHOP_HD_TABS : shopSec === "classic" ? SHOP_TABS : [];
+        tabs.style.display = (!list.length || (shopSec === "hd" && !hdPackOpen())) ? "none" : "";
+        if (!list.some(function (x) { return x[0] === shopTab; })) shopTab = "style";
+        list.forEach(function (t) {
+          tabs.appendChild(el("button", { type: "button", role: "tab", class: "shp-tab" + (shopTab === t[0] ? " on" : ""), "aria-selected": String(shopTab === t[0]), "aria-label": t[2],
             onClick: function () { shopTab = t[0]; shopPack = ""; paintAll(); } }, [el("i", { "aria-hidden": "true", text: t[1] }), el("span", { text: t[2] })]));
         });
+      };
+      const hdPackCard = function () {
+        const hdOpen = hdPackOpen();
+        return el("div", { class: "shp-packs" }, [el("button", { type: "button", class: "shp-pack hdpk", "aria-label": "HD avatar pack" + (hdOpen ? ", open" : ", " + shopCoinWords(HD_PACK_COST) + " to open"),
+            onClick: function () {
+              if (hdOpen) return;
+              const me2 = this;
+              if (coinGet() < HD_PACK_COST) { shake(me2); const msg = shopNeedMsg(HD_PACK_COST, coinGet(), "to open the HD pack"); say(msg); avAlert("Need more coins", msg); return; }
+              avConfirm("Open the HD avatar pack for " + shopCoinWords(HD_PACK_COST) + "?", "You get the Wizard free. More characters are " + shopCoinWords(HD_CHAR_COST) + ", and each HD item is " + shopCoinWords(HD_PIECE_COST) + ".", function () {
+                if (!coinSpend(HD_PACK_COST)) return;
+                if (avatar.pk.indexOf("hd") < 0) avatar.pk.push("hd");
+                avatar.made = true; avSaveSoon(); say("HD Hero pack is open! Tap Use this one to wear it.");
+                shopTab = "style"; paintAll(true);
+              });
+            } }, [el("span", { class: "shp-pack-art", text: "\u2728" }), el("span", { class: "shp-pack-txt" }, [el("b", { text: "HD Hero \u00B7 NEW" }),
+              el("small", { text: "10 movie-style 3D characters. Wizard is free. The others are $" + HD_CHAR_COST + " each. 20 items each, $" + HD_PIECE_COST + "." }),
+              hdOpen ? el("span", { class: "shp-st own", text: "\u2713 Open" }) : el("span", { class: "shp-buy" + (coinGet() < HD_PACK_COST ? " poor" : "") }, [el("span", { class: "coin-ico", "aria-hidden": "true", text: "$" }), el("span", { text: HD_PACK_COST + " Open" })])])])]);
       };
       const paintBody = function () {
         body.innerHTML = "";
         if (me && avLoading && avLoadedFor !== me.name) { body.appendChild(el("p", { class: "av-loading", text: "Loading your stuff\u2026" })); return; }
-        if (shopTab === "names") { body.appendChild(nsPanel()); return; }
-        if (shopTab === "sounds") { body.appendChild(sndPanel()); return; }
-        if (shopTab === "bgs") { body.appendChild(backgroundsCard()); return; }
-        if (shopTab === "pack") {
+        if (shopSec === "names") { body.appendChild(nsPanel()); return; }
+        if (shopSec === "sounds") { body.appendChild(sndPanel()); return; }
+        if (shopSec === "bgs") { body.appendChild(backgroundsCard()); return; }
+        if (shopSec === "hd" && !hdPackOpen()) { body.appendChild(hdPackCard()); return; }
+        if (shopSec === "packs") {
+          body.appendChild(el("p", { class: "shp-note", text: "Open a pack, then buy its pieces. Pack pieces show in Classic once the pack is open." }));
           if (shopPack) {
             const k = shopPack, open = shopPackOpen(k), pk = AV_PACKS.find(function (q) { return q[0] === k; });
             body.appendChild(el("button", { type: "button", class: "shp-chip", text: "\u2039 All packs", onClick: function () { shopPack = ""; paintAll(); } }));
@@ -13444,28 +13512,13 @@
               [el("span", { class: "shp-pack-art", text: pk[2] }), el("span", { class: "shp-pack-txt" }, [el("b", { text: pk[1] + (k === "xm" ? " \u00B7 NEW" : "") }), el("small", { text: names }), btn])]));
           };
           AV_PACKS.forEach(function (pk) { if (pk[0] === "xm") addThemePack(pk); });
-          const hdOpen = avatar.pk.indexOf("hd") >= 0;
-          list.appendChild(el("button", { type: "button", class: "shp-pack hdpk", "aria-label": "HD avatar pack" + (hdOpen ? ", open" : ", " + shopCoinWords(HD_PACK_COST) + " to open"),
-            onClick: function () {
-              if (hdOpen) { avatar.hd.on = 1; avSaveSoon(); shopTab = "style"; paintAll(true); return; }
-              const me2 = this;
-              if (coinGet() < HD_PACK_COST) { shake(me2); const msg = shopNeedMsg(HD_PACK_COST, coinGet(), "to open the HD pack"); say(msg); avAlert("Need more coins", msg); return; }
-              avConfirm("Open the HD avatar pack for " + shopCoinWords(HD_PACK_COST) + "?", "You get the Wizard free. More characters are " + shopCoinWords(HD_CHAR_COST) + ", and each HD item is " + shopCoinWords(HD_PIECE_COST) + ".", function () {
-                if (!coinSpend(HD_PACK_COST)) return;
-                if (avatar.pk.indexOf("hd") < 0) avatar.pk.push("hd");
-                avatar.hd.on = 1; avatar.made = true; avSaveSoon(); say("HD avatar pack is open!");
-                shopTab = "style"; paintAll(true);
-              });
-            } }, [el("span", { class: "shp-pack-art", text: "\u2728" }), el("span", { class: "shp-pack-txt" }, [el("b", { text: "HD Avatar \u00B7 NEW" }),
-              el("small", { text: "10 movie-style 3D characters. Wizard is free. The others are $" + HD_CHAR_COST + " each. 20 items each, $" + HD_PIECE_COST + "." }),
-              hdOpen ? el("span", { class: "shp-st own", text: "\u2713 Open \u00B7 Shop HD" }) : el("span", { class: "shp-buy" + (coinGet() < HD_PACK_COST ? " poor" : "") }, [el("span", { class: "coin-ico", "aria-hidden": "true", text: "$" }), el("span", { text: HD_PACK_COST + " Open" })])])]));
           AV_PACKS.forEach(function (pk) { if (pk[0] !== "xm") addThemePack(pk); });
           body.appendChild(list);
           return;
         }
         const all = shopItems(shopTab);
         if (!all.length) { body.appendChild(el("p", { class: "av-tip", text: "Nothing in this category yet." })); return; }
-        if (shopTab === "style" && !hdOn()) {
+        if (shopTab === "style" && shopSec !== "hd") {
           [["style", "Styles"], ["animal", "Animals"]].forEach(function (c) {
             const l = all.filter(function (i) { return i.cat === c[0]; });
             if (!l.length) return;
@@ -13474,7 +13527,7 @@
           });
           return;
         }
-        if (shopTab === "hair" && !hdOn()) {
+        if (shopTab === "hair" && shopSec !== "hd") {
           [["hair", "Hair"], ["hairColor", "Hair colors"]].forEach(function (c) {
             const l = all.filter(function (i) { return i.key === c[0]; });
             if (!l.length) return;
