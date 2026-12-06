@@ -13,5 +13,8 @@ Do NOT touch the live project (AKfycbwWw6Nk...) or live sheet 1F0-6YmYz... until
 4. Check: <exec>?action=version shows "version":10 ... "coins":true
 5. Try it: sign in on the test site, answer a few, wait ~6 s: a Coins row appears. Sign in as the same kid on another device: same total.
 
-LIVE later (only after the live client is built and pushed): same steps with /workspace/coins-work/Code.live.gs in the LIVE project
-(AKfycbwWw6Nk.../exec, sheet 1F0-6YmYz...). It is the current live script (q/locks-live/Code.gs) plus the same coins section.
+## LIVE (separate project, separate sheet; the live client is already pushed and waits for this)
+LIVE web app: https://script.google.com/macros/s/AKfycbwWw6Nk_gqn1hiJ7f_eFGqkxiR17uQWBo8LJgLFkl6d_MBaVksRmqQ1oC-68dTinm4w2Q/exec
+LIVE sheet: https://docs.google.com/spreadsheets/d/1F0-6YmYzTPT7MVZ5B79BpdLXEFuRJz3uQhz-MJ5Sgy0
+Same steps 1-5 in the LIVE project, but paste /workspace/coins-work/Code.live.gs (= table-rush/apps-script/Code.v10-coins.gs).
+It is the current live script (locks, SHEET_ID = live sheet) plus the same coins section. Edit the EXISTING deployment > New version, so the URL stays the same.
