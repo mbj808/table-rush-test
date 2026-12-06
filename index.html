@@ -12709,7 +12709,7 @@
     function avSaveSoon() { try { localStorage.setItem(AV_KEY, JSON.stringify(avatar)); } catch (e) {} clearTimeout(avSoonTimer); avSoonTimer = setTimeout(function () { avSave(); }, 700); }
     window.addEventListener("pagehide", function () { if (avSoonTimer) { clearTimeout(avSoonTimer); avSoonTimer = 0; avSave(); } });
     // TEST SITE ONLY: buying simulator. Shows only when the page path is /table-rush-test/, so a copy on the live site never shows it.
-    const SIM_ON = false; // test buying tools (+$10 / +$100) are off so kids cannot tap them in class
+    const SIM_ON = /\/table-rush-test(\/|$)/.test(location.pathname);
     function simBar() {
       if (!SIM_ON) return null;
       const redo = function () { const y = window.scrollY; render(); window.scrollTo(0, y); };
