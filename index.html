@@ -10380,7 +10380,7 @@
       if (c && !/^Class [A-J]$/.test(c.name)) return c.name; return own ? own.name : "Class " + id; }
     function lbClassOf(name) { const m = lb.board && lb.board.classOf; if (!m) return "A"; for (const k in m) if (k.toLowerCase() === String(name).toLowerCase()) return m[k]; return "A"; }
     function lbLocalCode(code) { const k = lbCodeKey(code); if (!k) return null; const hit = LB_CLASSES.filter(function (c) { return c.id.toLowerCase() === k || lbCodeForms(c.name).indexOf(k) >= 0; })[0]; return hit ? hit.id : null; }
-    function lbForget() { lbFlush(true); try { localStorage.removeItem(LB_KEY); localStorage.removeItem(LB_PTS_KEY); } catch (e) {} }
+    function lbForget() { lbFlush(true); try { localStorage.removeItem(LB_KEY); localStorage.removeItem(LB_PTS_KEY); } catch (e) {} try { coinPillUpdate(); } catch (e) {} }
     // ---- Points: 1 for each right answer, minus 1 for each wrong one. Sent in small batches. ----
     // lb.mode: "points" once the sheet script says it can total points (version 2), "streak" for the old script.
     const LB_PTS_KEY = "mad-facts-pts";
@@ -10789,6 +10789,7 @@
       lb.msg = ""; si.step = "class"; si.msg = "";
       if (avOwner() && avOwner() !== name) avSwitchKid(name);
       avPull(true); lbCaps(); lb.board = null;
+      try { coinPillUpdate(); } catch (e) {}
       goPage("menu");
     }
     // Not you? Send anything still waiting, then start this device clean (no mixing with the next kid).
@@ -12589,9 +12590,16 @@
       }, 0);
     }
     // ---- Coins (prototype): 1 coin every streak of 10; spend 1 coin on a beat or an avatar piece. Saved on this device. ----
-    const COIN_KEY = "mf-coins";
-    function coinGet() { try { return Math.max(0, parseInt(localStorage.getItem(COIN_KEY) || "0", 10) || 0); } catch (e) { return 0; } }
-    function coinSet(n) { try { localStorage.setItem(COIN_KEY, String(Math.max(0, n))); } catch (e) {} }
+    // Coins are saved per signed-in kid: "<base>:<lowercase name>". Signed out, the plain "<base>" key is the guest balance for this device.
+    // Nobody inherits the guest balance when they sign in: each kid starts at 0 (or their own saved total).
+    // Test site uses its own base so test coins never mix with live coins (both sites share one browser origin).
+    const COIN_KEY = "mf-test-coins";
+    function coinKeyFor(name) { const n = String(name || "").replace(/^\s+|\s+$/g, "").toLowerCase(); return n ? COIN_KEY + ":" + n : COIN_KEY; }
+    function coinWho() { const me = lbMe(); return me ? me.name : ""; }
+    function coinGetFor(who) { try { return Math.max(0, parseInt(localStorage.getItem(coinKeyFor(who)) || "0", 10) || 0); } catch (e) { return 0; } }
+    function coinSetFor(who, n) { try { localStorage.setItem(coinKeyFor(who), String(Math.max(0, n))); } catch (e) {} }
+    function coinGet() { return coinGetFor(coinWho()); }
+    function coinSet(n) { coinSetFor(coinWho(), n); }
     function coinSpend(amount) { const n = Math.max(1, Math.floor(Number(amount) || 1)), c = coinGet(); if (c < n) { say(n === 1 ? "You need a coin. Each right answer in Fact Challenge earns one." : "You need " + n + " coins. You have " + c + "."); return false; } coinSet(c - n); coinPillUpdate(); return true; }
     function coinPillUpdate() { const c = coinGet(), t = c + (c === 1 ? " coin" : " coins"); document.querySelectorAll(".coin-bank").forEach(function (b) { b.setAttribute("aria-label", t); const s = b.lastChild; if (s) s.textContent = b.getAttribute("data-short") ? String(c) : t; b.classList.remove("coin-bump"); void b.offsetWidth; b.classList.add("coin-bump"); }); }
     // One refund per removed id per kid. Reads the raw save (before hdClean drops unknown ids) and never pays twice.
@@ -12618,7 +12626,7 @@
       if (!changed) return 0;
       map[key] = done;
       try { localStorage.setItem(HD_REFUND_KEY, JSON.stringify(map)); } catch (e) {}
-      if (add) { coinSet(coinGet() + add); coinPillUpdate(); }
+      if (add) { const owner = key === "_" ? "" : key; coinSetFor(owner, coinGetFor(owner) + add); coinPillUpdate(); }
       return add;
     }
     function hdRawLeft(rawHd) {
@@ -12701,7 +12709,7 @@
     function avSaveSoon() { try { localStorage.setItem(AV_KEY, JSON.stringify(avatar)); } catch (e) {} clearTimeout(avSoonTimer); avSoonTimer = setTimeout(function () { avSave(); }, 700); }
     window.addEventListener("pagehide", function () { if (avSoonTimer) { clearTimeout(avSoonTimer); avSoonTimer = 0; avSave(); } });
     // TEST SITE ONLY: buying simulator. Shows only when the page path is /table-rush-test/, so a copy on the live site never shows it.
-    const SIM_ON = /\/table-rush-test(\/|$)/.test(location.pathname);
+    const SIM_ON = false; // test buying tools (+$10 / +$100) are off so kids cannot tap them in class
     function simBar() {
       if (!SIM_ON) return null;
       const redo = function () { const y = window.scrollY; render(); window.scrollTo(0, y); };
