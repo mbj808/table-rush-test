@@ -3983,6 +3983,11 @@
     @media (prefers-reduced-motion: reduce) { .tg-leaf { animation: none; display: none; } }
     .theme-pick { margin-bottom: .4rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
     body .theme-pick .lb-tab { min-width: 0; padding-left: .3rem; padding-right: .3rem; font-size: .85rem; white-space: normal; line-height: 1.15; }
+    .shp-tab.bgtab { background: linear-gradient(#4fd1e8, #2b6cff); color: #fff; }
+    .shp-tab.bgtab.on { background: #ffd34e; color: #3a2400; }
+    .shp-body .bgs-card { background: transparent; box-shadow: none; border: 0; padding: 0; }
+    .bg-keep { display: block; width: 100%; box-sizing: border-box; margin: 0.45rem 0 0.2rem; padding: 0.55rem 0.7rem; border-radius: 0.9rem; border: 2px solid #ffe566; background: #1a1438; color: #fff; font: 800 0.95rem/1.25 var(--ui-font); text-align: left; cursor: pointer; }
+    .bg-keep[aria-pressed="true"] { background: #2b6cff; border-color: #fff; }
     .tg-art { display: block; width: 100%; height: 100%; }
     .tg-tile-art { position: absolute; inset: 0; background: linear-gradient(180deg, #ffe2b0, #f2a65a); padding: 8% 22% 26%; box-sizing: border-box; }
     .beat-pill .pill-icon.tg-icon { background: #fff1dc; padding: 2px; box-sizing: border-box; }
@@ -6880,7 +6885,7 @@
         bestScore: state.best,
         quizBest: state.quizBest || 0,
         quizBestAllMs: state.quizBestAllMs || 0,
-        bgChoice: Number.isInteger(state.bgChoice) ? state.bgChoice : -1,
+        bgChoice: (typeof bgGuestReady !== "undefined" && bgGuestReady && typeof bgWho === "function" && bgWho() && Number.isInteger(bgGuestChoice)) ? bgGuestChoice : (Number.isInteger(state.bgChoice) ? state.bgChoice : -1),
         muted: state.muted,
         playMusicId: state.playMusicId || "",
         beatsUnlocked: beats,
@@ -9313,6 +9318,7 @@
         startAt: Date.now(), endAt: Date.now() + QUIZ_SECONDS * 1000, elapsedMs: 0, penaltyMs: 0, penaltyAt: 0, flash: null, lockUntil: 0, newBest: false };
       nextQuizFact();
       state.phase = "quiz";
+      if (typeof bgOnGameStart === "function") bgOnGameStart();
       window.scrollTo(0, 0);
       render();
       quizTimer = setInterval(tickQuiz, 100);
@@ -9516,9 +9522,15 @@
     // Every streak of BG_ROTATE_STEP in a row moves to the next background (wraps after the last unique scene in this theme).
     const BG_ROTATE_STEP = 10;
     function rotateBackground() {
-      const n = themeBackgroundCount();
-      state.bgChoice = (chosenBackgroundLevel() + 1) % n;
-      writeSave();
+      if (typeof bgKeep !== "undefined" && bgKeep) return;
+      if (typeof bgRandom !== "undefined" && bgRandom) bgPickRandom();
+      else {
+        const n = themeBackgroundCount();
+        state.bgChoice = (chosenBackgroundLevel() + 1) % n;
+      }
+      if (typeof bgSave === "function") bgSave();
+      else writeSave();
+      if (typeof applyTheme === "function") applyTheme();
       applyUnlockedBackground();
     }
     function unlockedBackgroundLevel() {
@@ -10792,6 +10804,7 @@
       if (avOwner() && avOwner() !== name) avSwitchKid(name);
       avPull(true); lbCaps(); lb.board = null;
       try { coinPillUpdate(); coinSync(true); } catch (e) {}
+      try { if (typeof bgOnSignChange === "function") bgOnSignChange(); } catch (e) {}
       goPage("menu");
     }
     // Not you? Send anything still waiting, then start this device clean (no mixing with the next kid).
@@ -10811,7 +10824,7 @@
       document.body.appendChild(wrap);
       no.focus();
     }
-    function siOut() { if (avPending()) avPush(); lbForget(); avSwitchKid(""); lb.board = null; render(); }
+    function siOut() { if (avPending()) avPush(); lbForget(); avSwitchKid(""); lb.board = null; try { if (typeof bgOnSignChange === "function") bgOnSignChange(); } catch (e) {} render(); }
     function siPickName(n) {
       si.name = n; si.step = "pw"; si.msg = ""; si.dir = "fwd"; render();
       setTimeout(function () { const i = document.querySelector(".si-input"); if (i) i.focus(); }, 50);
@@ -12808,7 +12821,7 @@
     let shopTab = "style", shopPack = "";
     const SHOP_TABS = [["style", "\uD83E\uDDE5", "Style"], ["color", "\uD83C\uDF08", "Color"], ["face", "\uD83D\uDE0A", "Face"], ["hair", "\uD83D\uDC87", "Hair"],
       ["hat", "\uD83C\uDFA9", "Hat"], ["shirt", "\uD83D\uDC55", "Shirt"], ["glasses", "\uD83D\uDD76\uFE0F", "Glass"], ["shoes", "\uD83D\uDC5F", "Shoes"],
-      ["pet", "\uD83D\uDC36", "Pet"], ["hand", "\u270B", "Hand"], ["pack", "\u2B50", "Packs"], ["names", "\u2728", "Name"], ["sounds", "\uD83D\uDD0A", "Sound"]];
+      ["pet", "\uD83D\uDC36", "Pet"], ["hand", "\u270B", "Hand"], ["pack", "\u2B50", "Packs"], ["names", "\u2728", "Name"], ["sounds", "\uD83D\uDD0A", "Sound"], ["bgs", "\uD83C\uDF04", "BGs"]];
     const SHOP_PACK_BG = { xm: "#e8414f,#1a6b3a", hw: "#ff8a1f,#5b2a8a", bh: "#1fb5a8,#ff8a3d", sp: "#22308a,#6f8cff", sw: "#3550c8,#e8414f", tg: "#a0522d,#f2a65a",
       wz: "#5a1020,#c9a24a", bb: "#e8414f,#ffb703", ft: "#ff7ab8,#6f8cff", jg: "#2f7d3a,#9ccc3a" };
     const AV_COLOR_NAMES = ["Orange", "Yellow", "Green", "Sky", "Blue", "Purple", "Pink", "Silver", "Red", "Peach", "Lime", "Teal", "Brown", "Cream"];
@@ -13399,7 +13412,7 @@
           if (hd && (t[0] === "color" || t[0] === "face" || t[0] === "hair" || t[0] === "glasses" || t[0] === "hand")) return;
           if (hd && t[0] === "shirt") t = ["shirt", "\uD83E\uDDE5", "Outfit"];
           if (hd && t[0] === "style") t = ["style", "\uD83E\uDDD9", "Heroes"];
-          tabs.appendChild(el("button", { type: "button", role: "tab", class: "shp-tab" + (t[0] === "pack" ? " pk" : "") + (shopTab === t[0] ? " on" : ""), "aria-selected": String(shopTab === t[0]),
+          tabs.appendChild(el("button", { type: "button", role: "tab", class: "shp-tab" + (t[0] === "pack" ? " pk" : t[0] === "bgs" ? " bgtab" : "") + (shopTab === t[0] ? " on" : ""), "aria-selected": String(shopTab === t[0]), "aria-label": t[0] === "bgs" ? "Backgrounds" : t[2],
             onClick: function () { shopTab = t[0]; shopPack = ""; paintAll(); } }, [el("i", { "aria-hidden": "true", text: t[1] }), el("span", { text: t[2] })]));
         });
       };
@@ -13408,6 +13421,7 @@
         if (me && avLoading && avLoadedFor !== me.name) { body.appendChild(el("p", { class: "av-loading", text: "Loading your stuff\u2026" })); return; }
         if (shopTab === "names") { body.appendChild(nsPanel()); return; }
         if (shopTab === "sounds") { body.appendChild(sndPanel()); return; }
+        if (shopTab === "bgs") { body.appendChild(backgroundsCard()); return; }
         if (shopTab === "pack") {
           if (shopPack) {
             const k = shopPack, open = shopPackOpen(k), pk = AV_PACKS.find(function (q) { return q[0] === k; });
@@ -14483,8 +14497,15 @@
     // Backgrounds: one tile per beat scene. Unlocks with its beat; tap to show it (tap again for newest).
     // ---- Theme: Halloween (default) or Thanksgiving. Saved on this device. Thanksgiving art is built only when picked. ----
     const THEME_KEY = "mad-facts-theme";
+    // Test site uses its own base so test background picks never mix with live (both sites share one browser origin).
+    // Signed-in: "mf-test-bg:<lowercase name>". Signed out: theme stays in THEME_KEY, tile in the device save, flags in "mf-test-bg".
+    const BG_PREF_KEY = "mf-test-bg";
+    const BG_THEME_IDS = ["halloween", "halloween2", "thanksgiving", "christmas", "wizard"];
     let siteTheme = "halloween";
     try { const sv = localStorage.getItem(THEME_KEY); if (sv === "thanksgiving" || sv === "halloween2" || sv === "christmas" || sv === "wizard") siteTheme = sv; } catch (e) {}
+    let bgRandom = false, bgKeep = false, bgGuestReady = false, bgGuestTheme = siteTheme, bgGuestChoice = -1;
+    function bgWho() { const me = typeof lbMe === "function" ? lbMe() : null; return me ? me.name : ""; }
+    function bgPrefKey(name) { const n = String(name || "").replace(/^\s+|\s+$/g, "").toLowerCase(); return n ? BG_PREF_KEY + ":" + n : BG_PREF_KEY; }
     function tgPumpkin(x, y, s) {
       return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><ellipse cx="-22" cy="0" rx="30" ry="34" fill="#e8741f"/><ellipse cx="22" cy="0" rx="30" ry="34" fill="#e8741f"/><ellipse cx="0" cy="0" rx="30" ry="36" fill="#f28a2e"/><path d="M0 -36 q4 -18 14 -22" stroke="#5a7a2a" stroke-width="7" fill="none" stroke-linecap="round"/></g>';
     }
@@ -14626,6 +14647,96 @@
       scene.firstChild.style.backgroundImage = "url(assets/bg/wizard/" + sc[0] + ".webp)";
       scene.firstChild.style.backgroundPosition = sc[1] + " 60%";
     }
+    function bgAllSlots() {
+      const themes = [
+        ["halloween", PLAY_TRACKS.length],
+        ["halloween2", TG_LOOKS.length],
+        ["thanksgiving", TG_LOOKS.length],
+        ["christmas", XM_SCENES.length],
+        ["wizard", WZ_SCENES.length]
+      ];
+      const out = [];
+      themes.forEach(function (t) { for (let i = 0; i < t[1]; i++) out.push({ theme: t[0], bg: i }); });
+      return out;
+    }
+    function bgPickRandom() {
+      const all = bgAllSlots();
+      if (!all.length) return;
+      let pick = all[Math.floor(Math.random() * all.length)];
+      const cur = typeof chosenBackgroundLevel === "function" ? chosenBackgroundLevel() : 0;
+      let tries = 0;
+      while (all.length > 1 && pick.theme === siteTheme && pick.bg === cur && tries < 10) {
+        pick = all[Math.floor(Math.random() * all.length)];
+        tries += 1;
+      }
+      siteTheme = pick.theme;
+      state.bgChoice = pick.bg;
+    }
+    function bgReadFlags(raw) {
+      if (!raw || typeof raw !== "object") return { random: false, keep: false };
+      return { random: !!raw.random, keep: !!raw.keep };
+    }
+    function bgLoadDeviceFlags() {
+      let rec = null;
+      try { rec = JSON.parse(localStorage.getItem(BG_PREF_KEY) || "null"); } catch (e) { rec = null; }
+      const f = bgReadFlags(rec);
+      bgRandom = f.random;
+      bgKeep = f.keep;
+    }
+    function bgApplyRec(rec) {
+      if (!rec || typeof rec !== "object") return false;
+      if (BG_THEME_IDS.indexOf(rec.theme) >= 0) siteTheme = rec.theme;
+      if (Number.isInteger(rec.bg)) state.bgChoice = rec.bg;
+      const f = bgReadFlags(rec);
+      bgRandom = f.random;
+      bgKeep = f.keep;
+      return true;
+    }
+    function bgSave() {
+      const rec = { theme: siteTheme, bg: Number.isInteger(state.bgChoice) ? state.bgChoice : -1, random: bgRandom ? 1 : 0, keep: bgKeep ? 1 : 0 };
+      const who = bgWho();
+      if (who) {
+        try { localStorage.setItem(bgPrefKey(who), JSON.stringify(rec)); } catch (e) {}
+        return;
+      }
+      bgGuestTheme = siteTheme;
+      bgGuestChoice = rec.bg;
+      try { localStorage.setItem(THEME_KEY, siteTheme); } catch (e) {}
+      try { localStorage.setItem(BG_PREF_KEY, JSON.stringify({ random: rec.random, keep: rec.keep })); } catch (e) {}
+      writeSave();
+    }
+    function bgLoadForWho() {
+      const who = bgWho();
+      if (!who) {
+        siteTheme = BG_THEME_IDS.indexOf(bgGuestTheme) >= 0 ? bgGuestTheme : "halloween";
+        state.bgChoice = Number.isInteger(bgGuestChoice) ? bgGuestChoice : -1;
+        bgLoadDeviceFlags();
+        return;
+      }
+      let rec = null;
+      try { rec = JSON.parse(localStorage.getItem(bgPrefKey(who)) || "null"); } catch (e) { rec = null; }
+      if (!bgApplyRec(rec)) {
+        bgSave();
+      }
+    }
+    function bgBoot() {
+      bgGuestChoice = Number.isInteger(state.bgChoice) ? state.bgChoice : -1;
+      bgGuestTheme = siteTheme;
+      bgLoadDeviceFlags();
+      bgGuestReady = true;
+      if (bgWho()) bgLoadForWho();
+    }
+    function bgOnSignChange() {
+      if (!bgGuestReady) bgBoot();
+      else bgLoadForWho();
+      applyTheme();
+    }
+    function bgOnGameStart() {
+      if (!bgRandom) return;
+      bgPickRandom();
+      bgSave();
+      applyTheme();
+    }
     function applyTheme() {
       const tg = siteTheme === "thanksgiving", hw2 = siteTheme === "halloween2", xm = siteTheme === "christmas", wz = siteTheme === "wizard";
       document.body.classList.toggle("theme-wz", wz);
@@ -14674,16 +14785,27 @@
       const card = el("div", { class: "card bgs-card" });
       card.appendChild(el("p", { class: "label", text: "Theme" }));
       const themes = el("div", { class: "lb-tabs theme-pick", role: "tablist", "aria-label": "Theme" });
-      [["halloween", "\uD83C\uDF83 Halloween"], ["halloween2", "\uD83D\uDC7B Halloween 2"], ["thanksgiving", "\uD83C\uDF42 Thanksgiving"], ["christmas", "\uD83C\uDF84 Christmas"], ["wizard", "\uD83C\uDFF0 Wizard World"]].forEach(function (t) {
-        themes.appendChild(el("button", { type: "button", role: "tab", class: "lb-tab" + (siteTheme === t[0] ? " on" : ""), "aria-selected": String(siteTheme === t[0]), text: t[1], onClick: function () {
-          siteTheme = t[0]; try { localStorage.setItem(THEME_KEY, t[0]); } catch (e) {} applyTheme(); render();
+      [["halloween", "\uD83C\uDF83 Halloween"], ["halloween2", "\uD83D\uDC7B Halloween 2"], ["thanksgiving", "\uD83C\uDF42 Thanksgiving"], ["christmas", "\uD83C\uDF84 Christmas"], ["wizard", "\uD83C\uDFF0 Wizard World"], ["random", "\uD83C\uDFB2 Random"]].forEach(function (t) {
+        const on = t[0] === "random" ? bgRandom : (!bgRandom && siteTheme === t[0]);
+        themes.appendChild(el("button", { type: "button", role: "tab", class: "lb-tab" + (on ? " on" : ""), "aria-selected": String(on), text: t[1], onClick: function () {
+          if (t[0] === "random") { bgRandom = true; }
+          else { bgRandom = false; siteTheme = t[0]; }
+          bgSave(); applyTheme(); render();
         } }));
       });
       card.appendChild(themes);
+      card.appendChild(el("button", { type: "button", class: "bg-keep", "aria-pressed": String(bgKeep),
+        text: bgKeep ? "Keeping this one \u2014 it won't change every 10 in a row" : "Keep this one",
+        onClick: function () { bgKeep = !bgKeep; bgSave(); render(); } }));
       if (scHasCustom()) {
         card.appendChild(el("button", { type: "button", class: "sc-bg-toggle", "aria-pressed": String(scOn()),
-          text: scOn() ? "My Scene is on — tap to show game backgrounds" : "Tap to show My Scene instead",
+          text: scOn() ? "My Scene is on \u2014 tap to show game backgrounds" : "Tap to show My Scene instead",
           onClick: function () { scToggleLive(); render(); } }));
+      }
+
+      if (bgRandom) {
+        card.appendChild(el("p", { class: "hint", text: "Random picks a surprise picture from every theme when a game starts" + (bgKeep ? "." : ", and every streak of 10 in a row.") }));
+        return card;
       }
 
       card.appendChild(el("p", { class: "label", text: "Backgrounds" }));
@@ -14707,7 +14829,9 @@
           tile.setAttribute("aria-pressed", String(current === i));
           tile.addEventListener("click", function () {
             state.bgChoice = i;
-            writeSave();
+            bgRandom = false;
+            bgSave();
+            applyTheme();
             render();
           });
         } else {
@@ -14717,7 +14841,7 @@
         grid.appendChild(tile);
       });
       card.appendChild(grid);
-      card.appendChild(el("p", { class: "hint", text: "Tap a background to use it. Every streak of 10 moves to the next one." }));
+      card.appendChild(el("p", { class: "hint", text: bgKeep ? "Tap a background to use it. Keep is on, so it stays until you pick another." : "Tap a background to use it. Every streak of 10 moves to the next one." }));
       return card;
     }
     function musicCard(includeReset, noPlayer) {
@@ -20374,6 +20498,7 @@
       state.gain = null;
       state.lockUntil = 0;
       say("Started.");
+      if (typeof bgOnGameStart === "function") bgOnGameStart();
       render();
     }
     function answer(choice) {
@@ -21091,6 +21216,7 @@
     }
 
     loadSave();
+    if (typeof bgBoot === "function") { bgBoot(); applyTheme(); }
     if (currentPage() !== "home") setTimeout(afterPageChange, 60);
     primeHomeMusicAutoplay();
     render();
