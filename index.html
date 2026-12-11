@@ -5177,7 +5177,7 @@
       { id: "moonwalk", label: "Moon Walk", file: "assets/audio/moonwalk.mp3", unlockAt: BEAT_UNLOCK_STEP },
       { id: "graveyard", label: "Graveyard", file: "assets/audio/graveyard.mp3", unlockAt: BEAT_UNLOCK_STEP },
       { id: "meglo", label: "Meglo", file: "assets/audio/meglo.mp3", unlockAt: BEAT_UNLOCK_STEP },
-      { id: "newbeat", label: "New Beat", file: "assets/audio/newbeat.mp3", unlockAt: BEAT_UNLOCK_STEP }
+      { id: "newbeat", label: "Cinematic Universe", file: "assets/audio/newbeat.mp3", unlockAt: BEAT_UNLOCK_STEP }
     ];
     // Mini games: one unlocks every streak of MINI_UNLOCK_STEP (20, 40 ... 160), separate from beats.
     // Keys stay as before (bitwave/bat/graveyard for the first three) so saved unlocks keep working.
@@ -9528,7 +9528,7 @@
       const track = PLAY_TRACKS[i];
       return !!track; // Every background is open now; beats no longer unlock them.
     }
-    // Backgrounds use the first 16 beats' scenes; beats added after that (New Beat) have no background of their own.
+    // Backgrounds use the first 16 beats' scenes; beats added after that (Cinematic Universe) have no background of their own.
     const BG_SCENE_COUNT = 16;
     function themeBackgroundCount() {
       if (siteTheme === "wizard") return WZ_SCENES.length;
