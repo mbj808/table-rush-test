@@ -5176,7 +5176,8 @@
       { id: "belfry", label: "Belfry", file: "assets/audio/belfry.mp3", unlockAt: BEAT_UNLOCK_STEP },
       { id: "moonwalk", label: "Moon Walk", file: "assets/audio/moonwalk.mp3", unlockAt: BEAT_UNLOCK_STEP },
       { id: "graveyard", label: "Graveyard", file: "assets/audio/graveyard.mp3", unlockAt: BEAT_UNLOCK_STEP },
-      { id: "meglo", label: "Meglo", file: "assets/audio/meglo.mp3", unlockAt: BEAT_UNLOCK_STEP }
+      { id: "meglo", label: "Meglo", file: "assets/audio/meglo.mp3", unlockAt: BEAT_UNLOCK_STEP },
+      { id: "newbeat", label: "New Beat", file: "assets/audio/newbeat.mp3", unlockAt: BEAT_UNLOCK_STEP }
     ];
     // Mini games: one unlocks every streak of MINI_UNLOCK_STEP (20, 40 ... 160), separate from beats.
     // Keys stay as before (bitwave/bat/graveyard for the first three) so saved unlocks keep working.
@@ -6795,7 +6796,7 @@
       best: 0,
       muted: false,
       playMusicId: "replay",
-      beatsUnlocked: { "replay": true, "rise": false, "spark": false, "square": false, "bitwave": false, "cry": false, "thunder": false, "howl": false, "cauldron": false, "bat": false, "bats": false, "spooked": false, "belfry": false, "moonwalk": false, "graveyard": false, "meglo": false },
+      beatsUnlocked: { "replay": true, "rise": false, "spark": false, "square": false, "bitwave": false, "cry": false, "thunder": false, "howl": false, "cauldron": false, "bat": false, "bats": false, "spooked": false, "belfry": false, "moonwalk": false, "graveyard": false, "meglo": false, "newbeat": false },
       beatJustUnlocked: "",
       newBest: false,
       drill: null,
@@ -9527,11 +9528,13 @@
       const track = PLAY_TRACKS[i];
       return !!track; // Every background is open now; beats no longer unlock them.
     }
+    // Backgrounds use the first 16 beats' scenes; beats added after that (New Beat) have no background of their own.
+    const BG_SCENE_COUNT = 16;
     function themeBackgroundCount() {
       if (siteTheme === "wizard") return WZ_SCENES.length;
       if (siteTheme === "christmas") return XM_SCENES.length;
       if (siteTheme === "thanksgiving" || siteTheme === "halloween2") return TG_LOOKS.length;
-      return PLAY_TRACKS.length;
+      return Math.min(PLAY_TRACKS.length, BG_SCENE_COUNT);
     }
     function chosenBackgroundLevel() {
       const n = themeBackgroundCount();
@@ -14702,7 +14705,7 @@
     }
     function bgAllSlots() {
       const themes = [
-        ["halloween", PLAY_TRACKS.length],
+        ["halloween", Math.min(PLAY_TRACKS.length, BG_SCENE_COUNT)],
         ["halloween2", TG_LOOKS.length],
         ["thanksgiving", TG_LOOKS.length],
         ["christmas", XM_SCENES.length],
