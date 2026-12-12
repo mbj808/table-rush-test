@@ -5178,7 +5178,7 @@
       { id: "graveyard", label: "Graveyard", file: "assets/audio/graveyard.mp3", unlockAt: BEAT_UNLOCK_STEP },
       { id: "meglo", label: "Meglo", file: "assets/audio/meglo.mp3", unlockAt: BEAT_UNLOCK_STEP },
       { id: "newbeat", label: "Cinematic Universe", file: "assets/audio/newbeat.mp3", unlockAt: BEAT_UNLOCK_STEP },
-      { id: "popped", label: "Popped", file: "assets/audio/popped.mp3", unlockAt: BEAT_UNLOCK_STEP }
+      { id: "popped", label: "Popped", file: "assets/audio/popped.mp3", unlockAt: BEAT_UNLOCK_STEP, gapless: { file: "assets/audio/popped-loop.mp3", start: 0.25, end: 16.25 } }
     ];
     // Mini games: one unlocks every streak of MINI_UNLOCK_STEP (20, 40 ... 160), separate from beats.
     // Keys stay as before (bitwave/bat/graveyard for the first three) so saved unlocks keep working.
@@ -8740,6 +8740,161 @@
       };
       return a;
     }
+    // Gapless beats (Popped): an <audio> loop on Safari leaves a small gap or hiccup at every repeat (MP3 encoder padding),
+    // so a beat with a `gapless` entry in PLAY_TRACKS is decoded once with Web Audio and looped with loopStart/loopEnd.
+    // The loop file has 0.25 s of the loop's own end in front of the loop and its start after it, so both loop points sit
+    // inside the audio and stay seamless however a browser trims MP3 padding. This object answers the same calls the game
+    // makes on an <audio> element (play, pause, paused, volume, currentTime, removeAttribute). If Web Audio or the decode
+    // is not available it plays the plain file (track.file) in an <audio> element instead.
+    var gaplessBuffers = {};
+    function gaplessSupported() {
+      if (!(window.AudioContext || window.webkitAudioContext) || typeof fetch !== "function") return false;
+      // The iPhone silent switch mutes Web Audio but not <audio>. iOS 16.4+ can override that with navigator.audioSession;
+      // older iPhones keep the <audio> element.
+      var ua = navigator.userAgent || "";
+      if (/iPhone|iPod/.test(ua) && !navigator.audioSession) return false;
+      return true;
+    }
+    function gaplessDecode(ac, url) {
+      if (gaplessBuffers[url]) return gaplessBuffers[url];
+      var p = fetch(url).then(function (r) {
+        if (!r.ok) throw new Error("beat");
+        return r.arrayBuffer();
+      }).then(function (ab) {
+        return new Promise(function (res, rej) {
+          var q = ac.decodeAudioData(ab, res, rej);
+          if (q && q.then) q.then(res, rej);
+        });
+      });
+      gaplessBuffers[url] = p;
+      p.catch(function () { if (gaplessBuffers[url] === p) delete gaplessBuffers[url]; });
+      return p;
+    }
+    function gaplessRunning(ac) {
+      if (ac.state === "running") return Promise.resolve();
+      return new Promise(function (res, rej) {
+        var done = false;
+        function fail() {
+          if (done) return;
+          done = true;
+          var err = new Error("audio is locked"); err.name = "NotAllowedError";
+          rej(err);
+        }
+        var timer = setTimeout(fail, 600);
+        try {
+          var r = ac.resume();
+          if (r && r.then) r.then(function () {
+            if (done) return;
+            if (ac.state !== "running") { clearTimeout(timer); fail(); return; }
+            done = true; clearTimeout(timer); res();
+          }, function () { clearTimeout(timer); fail(); });
+        } catch (e) { clearTimeout(timer); fail(); }
+      });
+    }
+    function gaplessMusic(meta, plainUrl, loopUrl) {
+      var g = meta.gapless, a = g.start, b = g.end, len = b - a;
+      var vol = 0.55, paused = true, dead = false, ac = null, src = null, gain = null, buf = null, fb = null;
+      var t0 = 0, off0 = a, pos = a, token = 0;
+      function cur() {
+        if (!src || !ac) return pos;
+        return a + (((off0 - a) + (ac.currentTime - t0)) % len);
+      }
+      function session(on) {
+        try { if (navigator.audioSession) navigator.audioSession.type = on ? "playback" : "auto"; } catch (e) {}
+      }
+      function halt() {
+        if (!src) return;
+        pos = cur();
+        try { src.stop(0); } catch (e) {}
+        try { src.disconnect(); } catch (e) {}
+        try { gain.disconnect(); } catch (e) {}
+        src = null; gain = null;
+      }
+      function begin() {
+        src = ac.createBufferSource();
+        src.buffer = buf;
+        src.loop = true;
+        src.loopStart = a;
+        src.loopEnd = b;
+        gain = ac.createGain();
+        gain.gain.value = vol;
+        src.connect(gain);
+        gain.connect(ac.destination);
+        t0 = ac.currentTime; off0 = pos;
+        src.start(0, pos);
+        session(true);
+      }
+      function abort() { var e = new Error("The play() request was interrupted"); e.name = "AbortError"; return e; }
+      function useFallback() {
+        fb = lazyAudio(plainUrl);
+        fb.loop = true; fb.volume = vol; fb.playsInline = true;
+        fb.setAttribute("playsinline", ""); fb.setAttribute("webkit-playsinline", "");
+        paused = true;
+        return fb.play();
+      }
+      var self = {
+        loop: true,
+        playsInline: true,
+        get paused() { return fb ? fb.paused : paused; },
+        get muted() { return fb ? fb.muted : false; },
+        set muted(v) { if (fb) fb.muted = v; },
+        get volume() { return fb ? fb.volume : vol; },
+        set volume(v) { vol = v; if (gain) gain.gain.value = v; if (fb) fb.volume = v; },
+        get currentTime() { return fb ? fb.currentTime : cur() - a; },
+        set currentTime(v) {
+          if (fb) { fb.currentTime = v; return; }
+          var was = !!src;
+          if (was) halt();
+          pos = a;
+          if (was && buf) begin();
+        },
+        play: function () {
+          if (fb) return fb.play();
+          if (dead) return Promise.reject(abort());
+          if (!paused) return Promise.resolve();
+          if (!userGestured) {
+            var err = new Error("waiting for first tap"); err.name = "NotAllowedError";
+            return Promise.reject(err);
+          }
+          ac = (audioCtx && audioCtx.state === "running") ? audioCtx : sndUnlockNow();
+          if (!ac) return useFallback();
+          paused = false;
+          var my = ++token;
+          return gaplessDecode(ac, loopUrl).then(function (decoded) {
+            if (my !== token) throw abort();
+            if (!decoded || !(decoded.duration > b + 0.05)) throw new Error("beat length");
+            buf = decoded;
+            return gaplessRunning(ac);
+          }).then(function () {
+            if (my !== token) throw abort();
+            begin();
+          }).catch(function (e) {
+            if (my !== token) throw abort();
+            paused = true;
+            if (e && e.name === "NotAllowedError") throw e;
+            return useFallback();
+          });
+        },
+        pause: function () {
+          if (fb) { fb.pause(); return; }
+          token++;
+          halt();
+          paused = true;
+          session(false);
+        },
+        load: function () {},
+        getAttribute: function (n) { return n === "src" ? loopUrl : null; },
+        setAttribute: function () {},
+        removeAttribute: function (n) {
+          if (n !== "src") return;
+          dead = true; token++;
+          halt();
+          session(false);
+          if (fb) { try { fb.pause(); fb.removeAttribute("src"); fb.load(); } catch (e) {} }
+        }
+      };
+      return self;
+    }
     function homeMusicSrc() {
       try {
         return new URL("assets/audio/home.mp3", document.baseURI || window.location.href).href;
@@ -9025,7 +9180,13 @@
       if (playMusic && playMusicTrackId === state.playMusicId) return playMusic;
       disposePlayMusic();
       playMusicTrackId = state.playMusicId;
-      playMusic = lazyAudio(playMusicSrc());
+      if (meta.gapless && gaplessSupported()) {
+        var loopUrl = meta.gapless.file;
+        try { loopUrl = new URL(meta.gapless.file, document.baseURI || window.location.href).href; } catch (_) {}
+        playMusic = gaplessMusic(meta, playMusicSrc(), loopUrl);
+      } else {
+        playMusic = lazyAudio(playMusicSrc());
+      }
       playMusic.loop = true;
       playMusic.volume = 0.55;
       playMusic.playsInline = true;
