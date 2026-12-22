@@ -3318,6 +3318,8 @@
     @keyframes bbFade { from { opacity: 1; } to { opacity: 0; } }
     /* Sign in */
     .si-bar { display: flex; align-items: center; justify-content: center; gap: 0.6rem; flex-wrap: wrap; margin: 0 auto 0.4rem; color: #fff; font-family: var(--ui-font); }
+    .si-guest-note { flex: 0 0 100%; width: 100%; max-width: 24rem; box-sizing: border-box; margin: 0.45rem auto 0; padding: 0 0.5rem; text-align: center;
+      font: 700 0.85rem/1.35 var(--ui-font); color: #fff7ea; text-shadow: 0 1px 3px rgba(0,0,0,0.85), 0 0 8px rgba(0,0,0,0.6); }
     .si-in, .si-out { min-height: 2.75rem; padding: 0 1rem; border-radius: 999px; border: 2px solid rgba(255,255,255,0.7); background: #1d1736; color: #fff; font: 800 1.05rem/1 var(--ui-font); cursor: pointer; }
     .si-out { min-height: 2.5rem; font-size: 0.95rem; background: transparent; }
     .si-hi { font: 800 1.2rem/1.1 var(--ui-font); text-shadow: 0 1px 3px rgba(0,0,0,0.7); }
@@ -11118,7 +11120,9 @@
       ]);
       }
       return el("div", { class: "si-bar" }, [
-        el("button", { type: "button", class: "si-in", onClick: siOpen }, [el("span", { class: "si-in-ico", "aria-hidden": "true", text: "\uD83D\uDC64" }), el("span", { text: "Sign in" }), el("span", { class: "si-in-sub", text: "save your points" })])
+        el("button", { type: "button", class: "si-in", onClick: siOpen }, [el("span", { class: "si-in-ico", "aria-hidden": "true", text: "\uD83D\uDC64" }), el("span", { text: "Sign in" }), el("span", { class: "si-in-sub", text: "save your points" })]),
+        // Guests (visitors outside the class): tell them nothing is lost without signing in.
+        el("p", { class: "si-guest-note", text: "Not in Mr. Johnson\u2019s class? No sign-in needed. Your coins, beats and avatar save on this device." })
       ]);
     }
     function leaderboardCard() {
