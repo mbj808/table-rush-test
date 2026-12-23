@@ -1,7 +1,7 @@
-Globe Explorer assets
+World Explorer assets
 =====================
 
-Earth textures (earth-1k.jpg, earth-2k.jpg, earth-4k.jpg)
+Earth textures (earth-1k.jpg, earth-2k.jpg)
 ---------------------------------------------------------
 NASA Visible Earth — Blue Marble: land surface, ocean color, and sea ice (2002).
 Credit: NASA Goddard Space Flight Center, image by Reto Stöckli (land surface,
@@ -14,8 +14,7 @@ Source: https://visibleearth.nasa.gov/images/57730/the-blue-marble-land-surface-
 
 The 2048×1024 JPEG is the official NASA file hosted on Wikimedia Commons as
 “Land ocean ice 2048.jpg” and is bundled as earth-2k.jpg. The official 8192×4096
-file “Nasa land ocean ice 8192.jpg” was resized to 4096×2048 (earth-4k.jpg) and
-1024×512 (earth-1k.jpg) for this game.
+file “Nasa land ocean ice 8192.jpg” was resized to 1024×512 (earth-1k.jpg) for this game.
 
 NASA media is generally not subject to copyright in the United States. NASA is
 acknowledged as the source; no endorsement is implied.
@@ -35,26 +34,15 @@ near 60°E (the Ural Mountains) into Europe and Asia. Hawaii is treated as
 Pacific islands, not as part of the North American or Australian continent.
 French Guiana is South America.
 
-3D library
-----------
-three.js r160 (MIT), already vendored at assets/vendor/three/ for Brick by Brick,
-is reused for the globe.
+Country map (countries.json, country-ids.png)
+---------------------------------------------
+Derived from Natural Earth 1:50m admin-0 countries (public domain). countries.json
+holds simplified outlines used to draw borders and highlight answers;
+country-ids.png is a 2048×1024 gray lookup (value = country number) used for tap
+detection. French overseas areas are listed separately from France. Borders are
+simplified for classroom use.
 
-Country id map (country-map.png)
---------------------------------
-Derived from the same Natural Earth 110m admin-0 countries data (public domain)
-as the continent id map. It is a 2048×1024 lookup of about 40 well-known
-countries, used for Fly To and Mystery Place taps. Overseas territories of
-France and the United Kingdom are left off so a tap in Europe counts as that
-country. Hawaii, when present in the source, stays with the United States.
-
-Landmark facts, mystery clues, animal and landmark icons, and passport stamps
-are original to this game (simple flat SVG drawings, not photographs).
-
-City lights / Black Marble
---------------------------
-Day and Night draws a real sunlight terminator from the current time and an
-approximate sun position. A public-domain NASA Black Marble night-lights
-texture of a reasonable size was not available to bundle here, so the night
-side is kept readable by dimming the daytime Blue Marble instead of adding
-city lights.
+Riddles, routes, facts, flag drawings and icons
+-----------------------------------------------
+Written and drawn for this game as simple flat SVG. National flags themselves are
+public symbols; the drawings here are simplified.
