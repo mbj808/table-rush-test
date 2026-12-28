@@ -5147,7 +5147,8 @@
       { id: "meglo", label: "Meglo", file: "assets/audio/meglo.mp3", unlockAt: BEAT_UNLOCK_STEP },
       { id: "newbeat", label: "Cinematic Universe", file: "assets/audio/newbeat.mp3", unlockAt: BEAT_UNLOCK_STEP, gapless: { file: "assets/audio/newbeat-loop.mp3", start: 0.25, end: 48.25 } },
       { id: "popped", label: "Popped", file: "assets/audio/popped.mp3", unlockAt: BEAT_UNLOCK_STEP, gapless: { file: "assets/audio/popped-loop.mp3", start: 0.25, end: 16.25 } },
-      { id: "chiptune", label: "Chiptune", file: "assets/audio/chiptune.mp3", unlockAt: BEAT_UNLOCK_STEP, gapless: { file: "assets/audio/chiptune-loop.mp3", start: 0.25, end: 48.25 } }
+      { id: "chiptune", label: "Chiptune", file: "assets/audio/chiptune.mp3", unlockAt: BEAT_UNLOCK_STEP, gapless: { file: "assets/audio/chiptune-loop.mp3", start: 0.25, end: 48.25 } },
+      { id: "groove", label: "Groove", file: "assets/audio/groove.mp3", unlockAt: BEAT_UNLOCK_STEP, gapless: { file: "assets/audio/groove-loop.mp3", start: 0.25, end: 8.977278911564627 } }
     ];
     // Mini games: one unlocks every streak of MINI_UNLOCK_STEP (20, 40 ... 160), separate from beats.
     // Keys stay as before (bitwave/bat/graveyard for the first three) so saved unlocks keep working.
@@ -6766,7 +6767,7 @@
       best: 0,
       muted: false,
       playMusicId: "replay",
-      beatsUnlocked: { "replay": true, "rise": false, "spark": false, "square": false, "bitwave": false, "cry": false, "thunder": false, "howl": false, "cauldron": false, "bat": false, "bats": false, "spooked": false, "belfry": false, "moonwalk": false, "graveyard": false, "meglo": false, "newbeat": false, "popped": false, "chiptune": false },
+      beatsUnlocked: { "replay": true, "rise": false, "spark": false, "square": false, "bitwave": false, "cry": false, "thunder": false, "howl": false, "cauldron": false, "bat": false, "bats": false, "spooked": false, "belfry": false, "moonwalk": false, "graveyard": false, "meglo": false, "newbeat": false, "popped": false, "chiptune": false, "groove": false },
       beatJustUnlocked: "",
       newBest: false,
       drill: null,
@@ -8709,7 +8710,7 @@
       };
       return a;
     }
-    // Gapless beats (Popped, Cinematic Universe, Chiptune): an <audio> loop on Safari leaves a small gap or hiccup at every repeat (MP3 encoder padding),
+    // Gapless beats (Popped, Cinematic Universe, Chiptune, Groove): an <audio> loop on Safari leaves a small gap or hiccup at every repeat (MP3 encoder padding),
     // so a beat with a `gapless` entry in PLAY_TRACKS is decoded once with Web Audio and looped with loopStart/loopEnd.
     // The loop file has 0.25 s of the loop's own end in front of the loop and its start after it, so both loop points sit
     // inside the audio and stay seamless however a browser trims MP3 padding. This object answers the same calls the game
@@ -9659,7 +9660,7 @@
       const track = PLAY_TRACKS[i];
       return !!track; // Every background is open now; beats no longer unlock them.
     }
-    // Backgrounds use the first 16 beats' scenes; beats added after that (Cinematic Universe, Popped, Chiptune) have no background of their own.
+    // Backgrounds use the first 16 beats' scenes; beats added after that (Cinematic Universe, Popped, Chiptune, Groove) have no background of their own.
     const BG_SCENE_COUNT = 16;
     function themeBackgroundCount() {
       if (siteTheme === "wizard") return WZ_SCENES.length;
